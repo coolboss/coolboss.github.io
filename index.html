@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>coolboss · free tools</title>
+<meta name="description" content="Free browser tools for Indian clinics, households and learners. No sign-up, no tracking.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='5' fill='%23c2410c'/%3E%3Ccircle cx='6' cy='6' r='3' fill='%230f766e'/%3E%3Ccircle cx='26' cy='6' r='3' fill='%23a16207'/%3E%3Ccircle cx='6' cy='26' r='3' fill='%231d4ed8'/%3E%3Ccircle cx='26' cy='26' r='3' fill='%237c3aed'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#faf8f4; --ink:#1c1b19; --soft:#5f5b54; --line:#e4dfd6; --chip:#f1ede6;
+  --med:#0f766e; --money:#a16207; --home:#1d4ed8; --learn:#7c3aed; --hub:#c2410c;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#151413; --ink:#f2efe9; --soft:#a8a29a; --line:#2f2c29; --chip:#211f1d;
+    --med:#2dd4bf; --money:#fbbf24; --home:#60a5fa; --learn:#a78bfa; --hub:#fb923c;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:760px;margin:0 auto;padding:28px 18px 60px}
+a{color:inherit}
+header h1{font-size:1.9rem;line-height:1.15;margin:0 0 6px;letter-spacing:-.01em}
+header p{margin:0;color:var(--soft)}
+.promise{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0 0;padding:0;list-style:none;font-size:.9rem;color:var(--soft)}
+.promise li{display:flex;align-items:center;gap:6px}
+.promise svg{width:16px;height:16px;stroke:var(--hub);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* hub map */
+.map{margin:26px 0 8px}
+.map svg{width:100%;height:auto;display:block}
+.map .grp{cursor:pointer}
+.map .grp:focus{outline:none}
+.map .grp:focus .ring,.map .grp:hover .ring{stroke-width:3}
+.map text{font-family:inherit}
+.maphint{text-align:center;font-size:.82rem;color:var(--soft);margin:0}
+
+/* sections */
+section{margin-top:38px;scroll-margin-top:12px}
+section>h2{display:flex;align-items:center;gap:10px;font-size:1.15rem;margin:0 0 4px}
+section>h2 .dot{width:12px;height:12px;border-radius:50%;background:var(--c)}
+section>.sub{margin:0 0 10px;color:var(--soft);font-size:.92rem}
+.tool{border-top:1px solid var(--line)}
+.tool:last-child{border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:14px 0 6px}
+.glyph{width:44px;height:44px}
+.glyph svg{width:44px;height:44px;stroke:var(--c);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.glyph .fill{fill:var(--c);stroke:none}
+.name{font-weight:650;font-size:1.02rem;line-height:1.25}
+.line{color:var(--soft);font-size:.9rem;line-height:1.35}
+.open{display:inline-flex;align-items:center;gap:4px;text-decoration:none;font-weight:600;font-size:.9rem;
+  color:var(--bg);background:var(--c);padding:8px 13px;border-radius:999px;white-space:nowrap}
+.open svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.4}
+details{margin:0 0 10px 56px}
+summary{cursor:pointer;list-style:none;font-size:.85rem;color:var(--c);font-weight:600;padding:4px 0;display:inline-flex;align-items:center;gap:6px;user-select:none}
+summary::-webkit-details-marker{display:none}
+summary .chev{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.5;transition:transform .2s}
+details[open] summary .chev{transform:rotate(90deg)}
+details[open] summary .more{display:none}
+summary .less{display:none}
+details[open] summary .less{display:inline}
+.detail{font-size:.9rem;color:var(--soft);padding:4px 0 6px}
+.detail ul{margin:4px 0 8px;padding-left:18px}
+.detail li{margin:2px 0}
+.detail a{color:var(--ink)}
+.sublinks{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
+.sublinks a{font-size:.85rem;text-decoration:none;background:var(--chip);border:1px solid var(--line);padding:5px 10px;border-radius:999px;color:var(--ink)}
+.code{font-size:.82rem}
+footer{margin-top:46px;font-size:.82rem;color:var(--soft);border-top:1px solid var(--line);padding-top:14px}
+footer a{color:var(--soft)}
+@media (max-width:420px){
+  header h1{font-size:1.6rem}
+  .row{grid-template-columns:38px 1fr auto;gap:10px}
+  .glyph,.glyph svg{width:38px;height:38px}
+  details{margin-left:48px}
+  .open{padding:7px 11px}
+}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <h1>Free tools for Indian homes, clinics and learners</h1>
+  <p>Each one runs in your browser. Open it and use it.</p>
+  <ul class="promise">
+    <li><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>No sign-up</li>
+    <li><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>No ads or tracking</li>
+    <li><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Your data stays on your device</li>
+  </ul>
+</header>
+
+<!-- Hub map: tap a group to jump to it -->
+<div class="map" aria-label="Map of tools by group">
+<svg viewBox="0 0 360 250" role="img">
+  <!-- spokes -->
+  <g stroke="var(--line)" stroke-width="2">
+    <line x1="180" y1="125" x2="70" y2="60"/>
+    <line x1="180" y1="125" x2="290" y2="60"/>
+    <line x1="180" y1="125" x2="70" y2="190"/>
+    <line x1="180" y1="125" x2="290" y2="190"/>
+  </g>
+  <!-- satellites: one dot per tool -->
+  <g fill="var(--med)">
+    <circle cx="22" cy="40" r="5"/><circle cx="22" cy="62" r="5"/><circle cx="22" cy="84" r="5"/>
+  </g>
+  <g fill="var(--money)">
+    <circle cx="338" cy="24" r="5"/><circle cx="338" cy="42" r="5"/><circle cx="338" cy="60" r="5"/><circle cx="338" cy="78" r="5"/><circle cx="338" cy="96" r="5"/>
+  </g>
+  <g fill="var(--home)">
+    <circle cx="22" cy="168" r="5"/><circle cx="22" cy="190" r="5"/><circle cx="22" cy="212" r="5"/>
+  </g>
+  <g fill="var(--learn)">
+    <circle cx="338" cy="168" r="5"/><circle cx="338" cy="190" r="5"/><circle cx="338" cy="212" r="5"/>
+  </g>
+  <g stroke-width="1.5" stroke-dasharray="2 3">
+    <line x1="27" y1="62" x2="36" y2="60" stroke="var(--med)"/>
+    <line x1="333" y1="60" x2="324" y2="60" stroke="var(--money)"/>
+    <line x1="27" y1="190" x2="36" y2="190" stroke="var(--home)"/>
+    <line x1="333" y1="190" x2="324" y2="190" stroke="var(--learn)"/>
+  </g>
+  <!-- centre -->
+  <circle cx="180" cy="125" r="34" fill="var(--hub)"/>
+  <text x="180" y="122" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg)">14 tools</text>
+  <text x="180" y="137" text-anchor="middle" font-size="10" fill="var(--bg)">all free</text>
+  <!-- groups -->
+  <a class="grp" href="#medicine" tabindex="0">
+    <circle class="ring" cx="70" cy="60" r="32" fill="var(--bg)" stroke="var(--med)" stroke-width="2"/>
+    <path d="M62 56h16M70 48v16" stroke="var(--med)" stroke-width="3" stroke-linecap="round"/>
+    <text x="70" y="108" text-anchor="middle" font-size="12" font-weight="650" fill="var(--ink)">Medicine · 3</text>
+  </a>
+  <a class="grp" href="#money" tabindex="0">
+    <circle class="ring" cx="290" cy="60" r="32" fill="var(--bg)" stroke="var(--money)" stroke-width="2"/>
+    <text x="290" y="68" text-anchor="middle" font-size="24" font-weight="700" fill="var(--money)">₹</text>
+    <text x="290" y="108" text-anchor="middle" font-size="12" font-weight="650" fill="var(--ink)">Money · 5</text>
+  </a>
+  <a class="grp" href="#home" tabindex="0">
+    <circle class="ring" cx="70" cy="190" r="32" fill="var(--bg)" stroke="var(--home)" stroke-width="2"/>
+    <path d="M58 194l12-11 12 11M61 191v10h18v-10" fill="none" stroke="var(--home)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="70" y="238" text-anchor="middle" font-size="12" font-weight="650" fill="var(--ink)">Home · 3</text>
+  </a>
+  <a class="grp" href="#learn" tabindex="0">
+    <circle class="ring" cx="290" cy="190" r="32" fill="var(--bg)" stroke="var(--learn)" stroke-width="2"/>
+    <path d="M278 184h8a8 8 0 0 1 0 16h-8zM294 192h8M270 188h8M270 196h8" fill="none" stroke="var(--learn)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="290" y="238" text-anchor="middle" font-size="12" font-weight="650" fill="var(--ink)">Learn &amp; everyday · 3</text>
+  </a>
+</svg>
+<p class="maphint">Tap a group to jump to it</p>
+</div>
+
+<!-- ============ MEDICINE ============ -->
+<section id="medicine" style="--c:var(--med)">
+  <h2><span class="dot"></span>Medicine</h2>
+  <p class="sub">For doctors, students and patients</p>
+
+  <div class="tool">
+    <div class="row">
+      <div class="glyph"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="17"/><path d="M22 5v17l12 12M22 22L8 30"/><circle class="fill" cx="22" cy="22" r="2.5"/></svg></div>
+      <div><div class="name">Nutrition suite</div><div class="line">Indian diet, protein and weight tools · English, ગુજરાતી, हिन्दी</div></div>
+      <a class="open" href="https://coolboss.github.io/madhuvan-nutrition/">Open<svg viewBox="0 0 16 16"><path d="M5 3l5 5-5 5"/></svg></a>
+    </div>
+    <details>
+      <summary><svg class="chev" viewBox="0 0 12 12"><path d="M4 2l4 4-4 4"/></svg><span class="more">5 apps inside</span><span class="less">Hide</span></summary>
+      <div class="detail">
+        <div class="sublinks">
+          <a href="https://coolboss.github.io/madhuvan-nutrition/">Workstation · clinic desk</a>
+          <a href="https://coolboss.github.io/madhuvan-nutrition/protein/">Protein Planner</a>
+          <a href="https://coolboss.github.io/madhuvan-nutrition/me/">Aahar · for anyone</a>
+          <a href="https://coolboss.github.io/madhuvan-nutrition/lifestyle/">Lifestyle Rx · weight loss</a>
+          <a href="https://coolboss.github.io/madhuvan-nutrition/bmi/">BMI &amp; pregnancy weight</a>
+        </div>
+        Built on ICMR–NIN food tables and the 2024 Dietary Guidelines for Indians. Works offline once opened. <a class="code" href="https://github.com/coolboss/madhuvan-nutrition">Code</a>
+      </div>
+    </details>
+  </div>
+
+  <div class="tool">
+    <div class="row">
+      <div class="glyph"><svg viewBox="0 0 44 44"><path d="M22 37C10 28 5 21 5 14a8 8 0 0 1 17-3 8 8 0 0 1 17 3c0 7-5 14-17 23z"/><path d="M13 20h6l2-4 3 8 2-4h5"/></svg></div>
+      <div><div class="name">Three Roads – Fetal Heart Atlas</div><div class="line">Congenital heart disease for anomaly-scan doctors</div></div>
+      <a class="open" href="https://coolboss.github.io/fetal-heart-three-roads/">Open<svg viewBox="0 0 16 16"><path d="M5 3l5 5-5 5"/></svg></a>
+    </div>
+    <details>
+      <summary><svg class="chev" viewBox="0 0 12 12"><path d="M4 2l4 4-4 4"/></svg><span class="more">More</span><span class="less">Hide</span></summary>
+      <div class="detail">
+        Sorts heart defects into three easy-to-remember roads:
+        <ul>
+          <li>Duct feeds the body: grey baby, needs prostaglandin</li>
+          <li>Duct feeds the lungs: blue baby, needs prostaglandin</li>
+          <li>Tight atrial door: needs a procedure, not a drug</li>
+        </ul>
+        <a class="code" href="https://github.com/coolboss/fetal-heart-three-roads">Code</a>
+      </div>
+    </details>
+  </div>
+
+  <div class="tool">
+    <div class="row">
+      <div class="glyph"><svg viewBox="0 0 44 44"><path d="M4 26c4 0 4-12 8-12s4 12 8 12 4-12 8-12 4 12 8 12 4-6 4-6"/><path d="M4 34h36"/></svg></div>
+      <div><div class="name">Breath by Breath</div><div class="line">Ventilators, CPAP and BiPAP from first principles</div></div>
+      <a class="open" href="https://coolboss.github.io/understanding-ventilation-and-ventilators/">Open<svg viewBox="0 0 16 16"><path d="M5 3l5 5-5 5"/></svg></a>
+    </div>
+    <details>
+      <summary><svg class="chev" viewBox="0 0 12 12"><path d="M4 2l4 4-4 4"/></svg><span class="more">More</span><span class="less">Hide</span></summary>
+      <div class="detail">
+        An interactive course for obstetricians, residents and nurses. Starts with oxygen in and CO₂ out, then moves to settings at the bedside. Diagrams have parts you tap to open.
+        <a class="code" href="https://github.com/coolboss/understanding-ventilation-and-ventilators">Code</a>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ============ MONEY ============ -->
+<section id="money" style="--c:var(--money)">
+  <h2><span class="dot"></span>Money</h2>
+  <p class="sub">Tax, savings, retirement and stocks, for Indian households</p>
+
+  <div class="tool">
+    <div class="row">
+      <div class="glyph"><svg viewBox="0 0 44 44"><rect x="7" y="5" width="30" height="34" rx="3"/><path d="M15 14h14M15 19h14M23 19c0 5-4 6-8 6l10 8"/></svg></div>
+      <div><div class="name">Rupee Desk</div><div class="line">Full household finance planner: tax, gains, goals</div></div>
+      <a class="open" href="https://coolboss.github.io/rupee-desk/">Open<svg viewBox="0 0 16 16"><path d="M5 3l5 5-5 5"/></svg></a>
+    </div>
+    <details>
+      <summary><svg class="chev" viewBox="0 0 12 12"><path d="M4 2l4 4-4 4"/></svg><span class="more">More</span><span class="less">Hide</span></summary>
+      <div class="detail">
+        A two-minute setup builds a ten-step plan for your age, income and job.
+        <ul>
+          <li>Income tax in both regimes, with advance tax</li>
+          <li>Capital gains book and a "sell now or in April?" planner</li>
+          <li>Net worth, goals, loans, insurance, retirement</li>
+        </ul>
+        It grew out of the older <a href="https://github.com/coolboss/Indian-income-tax-calculator">Tax Desk</a> calculator. <a class="code" href="https://github.com/coolboss/rupee-desk">Code</a>
+      </div>
+    </details>
+  </div>
+
+  <div class="tool">
+    <div class="row">
+      <div class="glyph"><svg viewBox="0 0 44 44"><path d="M5 38h34"/><path d="M8 32l9-8 7 5 13-15"/><path d="M30 14h7v7"/></svg></div>
+      <div><div class="name">Retirement Runway &amp; Rupee for Life</div><div class="line">How long savings last · every investment option, after tax</div></div>
+      <a class="open" href="https://coolboss.github.io/retire-and-invest-india/">Open<svg viewBox="0 0 16 16"><path d="M5 3l5 5-5 5"/></svg></a>
+    </div>
+    <details>
+      <summary><svg class="chev" viewBox="0 0 12 12"><path d="M4 2l4 4-4 4"/></svg><span class="more">2 apps inside</span><span class="less">Hide</span></summary>
+      <div class="detail">
+        <div class="sublinks">
+          <a href="https://coolboss.github.io/retire-and-invest-india/retirement-runway/">Retirement Runway</a>
+          <a href="https://coolboss.github.io/retire-and-invest-india/rupee-for-life/">Rupee for Life</a>
+        </div>
+        Runway runs 1,000 possible futures at your spending. Rupee for Life is a 22-chapter trainer with quizzes and family cases. <a class="code" href="https://github.com/coolboss/retire-and-invest-india">Code</a>
+      </div>
+    </details>
+  </div>
+
+  <div class="tool">
+    <div class="row">
+      <div class="glyph"><svg viewBox="0 0 44 44"><path d="M7 36V26M13 36V20M19 36V24"/><circle cx="28" cy="17" r="8"/><path d="M34 23l6 6"/></svg></div>
+      <div><div class="name">Screen &amp; Deep Dive</div><div class="line">Stock research from Screener.in exports, with a plain verdict</div></div>
+      <a class="open" href="https://coolboss.github.io/screen-and-deep-dive/">Open<svg viewBox="0 0 16 16"><path d="M5 3l5 5-5 5"/></svg></a>
+    </div>
+    <details>
+      <summary><svg class="chev" viewBox="0 0 12 12"><path d="M4 2l4 4-4 4"/></svg><span class="more">More</span><span class="less">Hide</span></summary>
+      <div class="detail">
+        Reads Screener.in Excel exports, values each company with an engine for its sector, and gives a verdict for your holding period and target return. Works on phones too. <a class="code" href="https://github.com/coolboss/screen-and-deep-dive">Code</a>
+      </div>
+    </details>
+  </div>
+
+  <div class="tool">
+    <div class="row">
+      <div class="glyph"><svg viewBox="0 0 44 44"><rect x="4" y="10" width="36" height="24" rx="4"/><path d="M4 17h36"/><path d="M10 27h8"/></svg></div>
+      <div><div class="name">India Credit Card Desk</div><div class="line">152 cards compared by what they really pay back</div></div>
+      <a class="open" href="https://coolboss.github.io/india-credit-card-knowledgebase/">Open<svg viewBox="0 0 16 16"><path d="M5 3l5 5-5 5"/></svg></a>
+    </div>
+    <details>
+      <summary><svg class="chev" viewBox="0 0 12 12"><path d="M4 2l4 4-4 4"/></svg><span class="more">More</span><span class="less">Hide</span></summary>
+      <div class="detail">
+        <ul>
+          <li>Turn "N points per ₹X" into a real % back</li>
+          <li>Compare any three cards side by side</li>
+          <li>Enter a month of spending, get the best 1, 2 or 3 cards after fees</li>
+        </ul>
+        <a class="code" href="https://github.com/coolboss/india-credit-card-knowledgebase">Code</a>
+      </div>
+    </details>
+  </div>
+
+  <div class="tool">
+    <div class="row">
+      <div class="glyph"><svg viewBox="0 0 44 44"><rect x="6" y="6" width="32" height="32" rx="3"/><path d="M6 15h32M6 24h32M6 33h32M17 6v32"/></svg></div>
+      <div><div class="name">Household Portfolio Tracker</div><div class="line">Google Sheets file: net worth and capital-gains tax for two</div></div>
+      <a class="open" href="https://github.com/coolboss/household-portfolio-tracker">Get<svg viewBox="0 0 16 16"><path d="M5 3l5 5-5 5"/></svg></a>
+    </div>
+    <details>
+      <summary><svg class="chev" viewBox="0 0 12 12"><path d="M4 2l4 4-4 4"/></svg><span class="more">More</span><span class="less">Hide</span></summary>
+      <div class="detail">
+        A spreadsheet, not a web app. Download the .xlsx and open it in Google Sheets. It shows what you own, what it is worth, tax due, and what you can still do before the year ends. No scripts or add-ons.
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ============ HOME ============ -->
+<section id="home" style="--c:var(--home)">
+  <h2><span class="dot"></span>Home</h2>
+  <p class="sub">Cooling, solar and cars, worked out for Indian conditions</p>
+
+  <div class="tool">
+    <div class="row">
+      <div class="glyph"><svg viewBox="0 0 44 44"><path d="M22 4v36M6.4 13l31.2 18M6.4 31l31.2-18"/><path d="M17 7l5 5 5-5M17 37l5-5 5 5"/></svg></div>
+      <div><div class="name">AC Tonnage India</div><div class="line">Right AC size for each room, from real heat load</div></div>
+      <a class="open" href="https://coolboss.github.io/ac-tonnage-india/">Open<svg viewBox="0 0 16 16"><path d="M5 3l5 5-5 5"/></svg></a>
+    </div>
+    <details>
+      <summary><svg class="chev" viewBox="0 0 12 12"><path d="M4 2l4 4-4 4"/></svg><span class="more">More</span><span class="less">Hide</span></summary>
+      <div class="detail">
+        Replaces the dealer's "1 ton per 120 sq ft" rule. Uses ASHRAE 2021 weather for 83 Indian cities, plus your walls, roof, windows, people and appliances. Quick mode takes seven questions. <a class="code" href="https://github.com/coolboss/ac-tonnage-india">Code</a>
+      </div>
+    </details>
+  </div>
+
+  <div class="tool">
+    <div class="row">
+      <div class="glyph"><svg viewBox="0 0 44 44"><circle cx="34" cy="9" r="5"/><path d="M4 38l6-18h26l-6 18z"/><path d="M7 29h26M20 20l-3 18"/></svg></div>
+      <div><div class="name">Solar Layout Planner</div><div class="line">Panels, wiring, no-drill ballast and shade on your roof</div></div>
+      <a class="open" href="https://coolboss.github.io/solar-layout-planner/">Open<svg viewBox="0 0 16 16"><path d="M5 3l5 5-5 5"/></svg></a>
+    </div>
+    <details>
+      <summary><svg class="chev" viewBox="0 0 12 12"><path d="M4 2l4 4-4 4"/></svg><span class="more">More</span><span class="less">Hide</span></summary>
+      <div class="detail">
+        Draw your roof, choose a size. It lays out the panels, checks shade from tanks, walls and trees across the year, and gives cost, subsidy and a one-page brief to send to vendors. <a class="code" href="https://github.com/coolboss/solar-layout-planner">Code</a>
+      </div>
+    </details>
+  </div>
+
+  <div class="tool">
+    <div class="row">
+      <div class="glyph"><svg viewBox="0 0 44 44"><rect x="5" y="14" width="26" height="16" rx="5"/><path d="M31 19h4v6h-4M10 30v5M26 30v5"/><path d="M19 17l-4 6h6l-4 5"/></svg></div>
+      <div><div class="name">EV Raasta</div><div class="line">First-time electric car buyer's guide for India</div></div>
+      <a class="open" href="https://coolboss.github.io/EV-CARS-INDIA/">Open<svg viewBox="0 0 16 16"><path d="M5 3l5 5-5 5"/></svg></a>
+    </div>
+    <details>
+      <summary><svg class="chev" viewBox="0 0 12 12"><path d="M4 2l4 4-4 4"/></svg><span class="more">More</span><span class="less">Hide</span></summary>
+      <div class="detail">
+        Battery basics, 72 cars, home and public charging, a charger map, a trip planner, and owning vs Battery-as-a-Service costs. Prices change often, so check with the dealer. <a class="code" href="https://github.com/coolboss/EV-CARS-INDIA">Code</a>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ============ LEARN ============ -->
+<section id="learn" style="--c:var(--learn)">
+  <h2><span class="dot"></span>Learn &amp; everyday</h2>
+  <p class="sub">How things work, plus one handy travel tool</p>
+
+  <div class="tool">
+    <div class="row">
+      <div class="glyph"><svg viewBox="0 0 44 44"><path d="M12 10h10a12 12 0 0 1 0 24H12z"/><path d="M4 16h8M4 28h8M34 22h6"/></svg></div>
+      <div><div class="name">Bit by Bit</div><div class="line">From a single switch to a working computer</div></div>
+      <a class="open" href="https://coolboss.github.io/Logic-Gates/">Open<svg viewBox="0 0 16 16"><path d="M5 3l5 5-5 5"/></svg></a>
+    </div>
+    <details>
+      <summary><svg class="chev" viewBox="0 0 12 12"><path d="M4 2l4 4-4 4"/></svg><span class="more">More</span><span class="less">Hide</span></summary>
+      <div class="detail">
+        A free course in digital logic. No background needed. 22 sheets and 152 exercises, ending with wiring logic chips on a virtual breadboard. <a class="code" href="https://github.com/coolboss/Logic-Gates">Code</a>
+      </div>
+    </details>
+  </div>
+
+  <div class="tool">
+    <div class="row">
+      <div class="glyph"><svg viewBox="0 0 44 44"><path d="M25 3L11 24h10l-3 17 15-22H23z"/></svg></div>
+      <div><div class="name">Ghar Ki Bijli</div><div class="line">Electricity from substation to your socket, in 7 steps</div></div>
+      <a class="open" href="https://coolboss.github.io/-ghar-ki-bijli-/">Open<svg viewBox="0 0 16 16"><path d="M5 3l5 5-5 5"/></svg></a>
+    </div>
+    <details>
+      <summary><svg class="chev" viewBox="0 0 12 12"><path d="M4 2l4 4-4 4"/></svg><span class="more">More</span><span class="less">Hide</span></summary>
+      <div class="detail">
+        Switch on a bulb, fan or AC and see the current at every stage. Cause an overload or short circuit and see what trips. <a class="code" href="https://github.com/coolboss/-ghar-ki-bijli-">Code</a>
+      </div>
+    </details>
+  </div>
+
+  <div class="tool">
+    <div class="row">
+      <div class="glyph"><svg viewBox="0 0 44 44"><rect x="4" y="12" width="36" height="25" rx="4"/><path d="M15 12l3-5h8l3 5"/><circle cx="22" cy="24" r="7"/></svg></div>
+      <div><div class="name">Stamp</div><div class="line">Camera that burns date, time and place into each photo</div></div>
+      <a class="open" href="https://coolboss.github.io/IOS-PHOTO-TIMESTAMP/">Open<svg viewBox="0 0 16 16"><path d="M5 3l5 5-5 5"/></svg></a>
+    </div>
+    <details>
+      <summary><svg class="chev" viewBox="0 0 12 12"><path d="M4 2l4 4-4 4"/></svg><span class="more">More</span><span class="less">Hide</span></summary>
+      <div class="detail">
+        No ads and no in-app purchases. The stamp is part of the picture, so it survives WhatsApp and screenshots. On iPhone, open in Safari and choose Add to Home Screen. <a class="code" href="https://github.com/coolboss/IOS-PHOTO-TIMESTAMP">Code</a>
+      </div>
+    </details>
+  </div>
+</section>
+
+<footer>
+  Medical and money tools are for learning and planning, not personal advice. Rates and rules change, so check before you act.<br>
+  All code is public at <a href="https://github.com/coolboss">github.com/coolboss</a>.
+</footer>
+
+</main>
+</body>
+</html>
