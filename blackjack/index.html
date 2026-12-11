@@ -10,6 +10,18 @@
 <meta name="theme-color" content="#0c0b0a">
 <meta name="format-detection" content="telephone=no">
 <title>Emerald Blackjack</title>
+<meta name="description" content="Free blackjack with a coach that teaches basic strategy as you play. No ads, play money, works offline on iPhone.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://coolboss.github.io/blackjack/">
+<meta property="og:title" content="Emerald Blackjack">
+<meta property="og:description" content="Learn basic strategy as you play. A coach flags every wrong move, and why. Free, no ads, works offline.">
+<meta property="og:image" content="https://coolboss.github.io/blackjack/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Emerald Blackjack">
+<meta name="twitter:description" content="Learn basic strategy as you play. A coach flags every wrong move, and why. Free, no ads, works offline.">
+<meta name="twitter:image" content="https://coolboss.github.io/blackjack/preview.jpg">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -222,6 +234,7 @@ button{font-family:inherit}
 </footer>
 </div>
 <div id="fx"></div>
+<div id="viewer" hidden><header><span>Tap the sheet to zoom</span><button class="ib" id="vclose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><div id="vs"><img id="vimg" alt="Cheat sheet"></div></div>
 
 <style>
 #sheet{position:fixed;inset:0;z-index:100;display:grid;align-items:end;justify-items:center}
@@ -323,13 +336,27 @@ details>div p{margin:6px 0}
 .setrow span{font-size:13.5px;color:var(--mut)}
 .rules{columns:2 220px;gap:24px;padding-left:18px;color:#d6ddd3;font-size:14.5px}
 .rules li{margin:4px 0;break-inside:avoid}
+.sheets{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin:10px 0}
+.shc{display:flex;flex-direction:column;gap:6px}
+.sh{appearance:none;border:1px solid rgba(216,178,92,.35);border-radius:14px;padding:0;overflow:hidden;background:#0d4a33;cursor:pointer;aspect-ratio:3/4}
+.sh img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.shc b{font:700 16px 'Playfair Display',Georgia,serif;color:var(--ivory)}
+.shc span{font-size:13.5px;color:var(--mut);line-height:1.35}
+.shc em{font-style:normal;font-size:13.5px;color:#ffc27a;line-height:1.35}
+#viewer{position:fixed;inset:0;z-index:130;background:#03100a;display:flex;flex-direction:column}
+#viewer[hidden]{display:none}
+#viewer header{display:flex;align-items:center;gap:8px;padding:calc(6px + env(safe-area-inset-top)) 10px 6px 16px;border-bottom:1px solid rgba(216,178,92,.3)}
+#viewer header span{flex:1;font-size:14px;color:var(--mut)}
+#vs{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding-bottom:env(safe-area-inset-bottom)}
+#vimg{display:block;width:100%;max-width:900px;margin:0 auto;cursor:zoom-in}
+#vimg.big{width:220%;max-width:none;cursor:zoom-out}
 </style>
 <div id="sheet" hidden>
  <div class="scrim" data-close></div>
  <section class="pane" role="dialog" aria-modal="true" aria-labelledby="shTitle">
   <header><h2 id="shTitle">Learn</h2><button class="ib" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
   <nav class="tabs" id="tabs">
-   <button class="tab" data-sub="basics">Basics</button><button class="tab" data-sub="moves">Your moves</button><button class="tab" data-sub="strategy">Strategy chart</button><button class="tab" data-sub="tips">Tips</button><button class="tab" data-sub="drill">Drill</button>
+   <button class="tab" data-sub="basics">Basics</button><button class="tab" data-sub="moves">Your moves</button><button class="tab" data-sub="strategy">Strategy chart</button><button class="tab" data-sub="tips">Tips</button><button class="tab" data-sub="sheets">Cheat sheets</button><button class="tab" data-sub="drill">Drill</button>
   </nav>
   <div class="sbody" id="sbody">
 
@@ -460,6 +487,16 @@ details>div p{margin:6px 0}
      <details><summary>"Third base must take the dealer's bust card"</summary><div><p>Same idea. The order of the cards is random, so nobody can steal or save your hand.</p></div></details>
      <details><summary>"Never bust: stand on 12 or more"</summary><div><p>It feels safe, but it turns a 0.4% edge into about 4%.</p></div></details>
      <details><summary>"A hot or cold shoe"</summary><div><p>Without counting cards, each hand is as good as a fresh shuffle for your decisions.</p></div></details>
+    </div>
+   </div>
+
+   <div class="sub" data-sub="sheets">
+    <h3>Cheat sheets</h3>
+    <p>Tap one to open it full size. They work offline too.</p>
+    <div class="sheets">
+     <div class="shc"><button class="sh" data-src="sheets/memory-card.jpg" aria-label="Open the memory card"><img src="sheets/memory-card-thumb.jpg" alt=""></button><b>Memory card</b><span>The four ideas, matched to this table's rules.</span></div>
+     <div class="shc"><button class="sh" data-src="sheets/strategy-cheat-sheet.jpg" aria-label="Open the strategy cheat sheet"><img src="sheets/strategy-cheat-sheet-thumb.jpg" alt=""></button><b>Strategy cheat sheet</b><span>Splits, doubles, stiff hands and surrender on one page.</span><em>Shortcut: soft doubles are narrower. A,2 and A,3 double only against 5 or 6; A,4 and A,5 against 4 to 6; A,6 and A,7 against 3 to 6. The "split 6s" picture shows a 5.</em></div>
+     <div class="shc"><button class="sh" data-src="sheets/double-down.jpg" aria-label="Open the double down sheet"><img src="sheets/double-down-thumb.jpg" alt=""></button><b>Double down</b><span>When to double, how to signal it, and when never to.</span><em>Same soft double shortcut. Two example hands are wrong: 8 + Ace under Hard 11 is soft 19, and 6 + 5 under Hard 10 is 11.</em></div>
     </div>
    </div>
 
@@ -818,7 +855,7 @@ function coachLine(){const h=G.hands[G.active];
  if(G.phase==='bet'){if(st.bank+G.pending<MIN)coachText('Out of chips. Refill to keep playing.');else coachText(G.pending?`Bet <em>${fmt(G.pending)}</em>. Add chips or deal.`:st.lastBet?`Tap chips to bet, or <em>Rebet</em> to repeat ${fmt(st.lastBet)}.`:'Tap chips to place a bet, then <em>Deal</em>.');return}
  if(G.phase==='ins'){coachText(st.set.coach===2?'Best move: <em>No thanks</em>. Insurance is a losing side bet.':'Dealer shows an Ace. Insure your bet against blackjack?');return}
  if(G.phase==='play'&&h){const{t,soft}=tot(h.cards),u=G.dealer.cards[0];const pre=G.hands.length>1?`Hand ${G.active+1} of ${G.hands.length}: `:'';const two=h.cards.length===2&&cv(h.cards[0].r)===cv(h.cards[1].r);
-  let s=`${pre}your ${two?'pair of '+(h.cards[0].r==='A'?'Aces':cv(h.cards[0].r)+'s'):(soft?'soft ':'hard ')+t} against the dealer's ${u.r==='A'?'Ace':pv(u.r)}.`;
+  let s=`${pre}${pre?'your':'Your'} ${two?'pair of '+(h.cards[0].r==='A'?'Aces':cv(h.cards[0].r)+'s'):(soft?'soft ':'hard ')+t} against the dealer's ${u.r==='A'?'Ace':pv(u.r)}.`;
   if(st.set.coach===2)s+=` Best: <em>${NAME[advice(h).c]}</em>.`;coachText(s)}}
 function hint(){if(G.phase==='ins'){toast('No insurance',INS_WHY);$('#bInsNo').focus();return}
  if(G.phase==='bet'){toast('Betting tip','Keep each bet around 1–2% of your bank. Here that is about '+fmt(Math.max(10,Math.round(st.bank*.015/10)*10))+'.');return}
@@ -893,13 +930,16 @@ function bind(){
  $$('.tab').forEach(t=>t.onclick=()=>showSub(t.dataset.sub));
  $('#drBtns').onclick=e=>{const b=e.target.closest('.btn');if(b&&!b.disabled)drillAnswer(b.dataset.a)};
  $('#drNext').onclick=drillNew;
+ $$('.sh').forEach(b=>b.onclick=()=>{const im=$('#vimg');im.src=b.dataset.src;im.classList.remove('big');$('#viewer').hidden=false;$('#vs').scrollTop=0;SFX.tap()});
+ $('#vimg').onclick=()=>$('#vimg').classList.toggle('big');
+ $('#vclose').onclick=()=>{$('#viewer').hidden=true};
  $$('#drMode button').forEach(b=>b.onclick=()=>{dr.mode=b.dataset.m;$$('#drMode button').forEach(x=>x.setAttribute('aria-pressed',x===b));drillNew()});
  $('#sSound').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.set.sound=b.dataset.v==='1';if(st.set.sound)SFX.unlock();renderSet();refresh();save()};
  $('#sCoach').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.set.coach=+b.dataset.v;renderSet();refresh();coachLine();save()};
  $('#sSpeed').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.set.speed=+b.dataset.v;document.documentElement.style.setProperty('--sp',SP());renderSet();save()};
  $('#bReset').onclick=()=>{if(G.phase!=='bet'||G.busy){toast('Finish the hand first','');return}if(G.pending){G.stake-=G.pending;G.pending=0;drawStack(G.betStack,0)}st.bank=START;showBank();save();refresh();coachLine();toast('Bank reset','Back to ₹10,000.')};
  let armed=false;$('#bResetStats').onclick=e=>{if(!armed){armed=true;e.target.textContent='Tap again to reset';setTimeout(()=>{armed=false;e.target.textContent='Reset stats'},2500);return}armed=false;e.target.textContent='Reset stats';st.stats=freshStats();st.stats.hist=[st.bank];st.stats.best=st.bank;save();renderStats()};
- document.addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;if(!$('#sheet').hidden){if(e.key==='Escape')closeSheet();return}
+ document.addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;if(!$('#viewer').hidden){if(e.key==='Escape')$('#viewer').hidden=true;return}if(!$('#sheet').hidden){if(e.key==='Escape')closeSheet();return}
   const k=e.key.toLowerCase();if(G.phase==='play'&&'hsdpr'.includes(k)&&k.length===1){act(k.toUpperCase());e.preventDefault()}
   else if(G.phase==='bet'&&(k==='enter'||k===' ')){deal();e.preventDefault()}else if(G.phase==='bet'&&k==='c')clearBet();
   else if(G.phase==='ins'&&(k==='n'||k==='y'))ansIns(k==='y');else if(k==='?')hint()});
@@ -921,7 +961,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 document.addEventListener('touchend',()=>SFX.unlock(),{passive:true});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')save()});
-document.addEventListener('gesturestart',e=>e.preventDefault());
+document.addEventListener('gesturestart',e=>{if(document.getElementById('viewer').hidden)e.preventDefault()});
 }
 </script>
 </body>
