@@ -1,0 +1,1384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Free offline-first Indian Will drafting assistant with AES-256 encrypted checkpoints, legal risk triage, zero-library Word (.docx) export, Lawyer Brief, and Signing Handover checklist. English & Hindi.">
+<title>My Will · India · v3.1.1</title>
+<style>
+:root{
+  --bg:#f4f5f2;--paper:#ffffff;--docbg:#fffdf8;--panel:#eaece7;--ink:#13211d;--muted:#53625c;--line:#d3dcd7;
+  --accent:#165b4a;--accent-soft:#dff0ea;--blue:#224088;--blue-bg:#e5ecfa;--on:#ffffff;
+  --g:#166c3e;--gb:#dcf2e5;--a:#8d5306;--ab:#fcf0d6;--r:#b32017;--rb:#fce8e6;
+  --shadow:0 4px 20px rgba(16,33,28,.06);
+  --serif:Georgia,"Noto Serif Devanagari","Times New Roman",serif;
+  --sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans Devanagari","Nirmala UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme=light]){
+    --bg:#0e1518;--paper:#152024;--docbg:#19252a;--panel:#1c2a2f;--ink:#e7eff1;--muted:#9cb0b6;--line:#2d3f46;
+    --accent:#67c9ae;--accent-soft:#193930;--blue:#8fb0ff;--blue-bg:#1c2944;--on:#0b1315;
+    --g:#63d492;--gb:#153422;--a:#f2ba62;--ab:#362912;--r:#ff7a70;--rb:#3d1d1b;
+    --shadow:none;
+  }
+}
+:root[data-theme=dark]{
+  --bg:#0e1518;--paper:#152024;--docbg:#19252a;--panel:#1c2a2f;--ink:#e7eff1;--muted:#9cb0b6;--line:#2d3f46;
+  --accent:#67c9ae;--accent-soft:#193930;--blue:#8fb0ff;--blue-bg:#1c2944;--on:#0b1315;
+  --g:#63d492;--gb:#153422;--a:#f2ba62;--ab:#362912;--r:#ff7a70;--rb:#3d1d1b;
+  --shadow:none;
+}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:68px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 var(--sans);overflow-x:clip}
+a{color:var(--blue);text-underline-offset:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.14;margin:0}
+h1{font-size:clamp(32px,5.5vw,48px);letter-spacing:-.025em}
+h2{font-size:clamp(22px,3.2vw,30px);letter-spacing:-.015em}
+h3{font-size:18px}
+p{margin:0}
+p+p{margin-top:8px}
+small,.mut{color:var(--muted);font-size:13.5px}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.w{max-width:1080px;margin:0 auto;padding-inline:16px}
+.topbar{background:var(--paper);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-block:8px}
+.brand-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.brand{background:var(--accent);color:var(--on);font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;padding:5px 11px;border-radius:5px;text-decoration:none}
+.vault-pill{font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.vault-pill.ok{background:var(--gb);color:var(--g);border-color:transparent}
+.vault-pill.warn{background:var(--ab);color:var(--a);border-color:transparent}
+.controls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.pill-btn{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:13.5px;font-weight:600}
+.pill-btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+nav.steps{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.03)}
+.steps-in{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+.steps button{display:grid;justify-items:center;gap:3px;padding:7px 2px 6px;border:0;background:transparent;color:var(--muted);font-size:12.5px;font-weight:600;border-bottom:3px solid transparent;min-height:52px;cursor:pointer}
+.steps button i{font-style:normal;width:23px;height:23px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;background:var(--panel);color:var(--ink)}
+.steps button.ok i{background:var(--g);color:#fff}
+.steps button[aria-current=page]{color:var(--ink);border-bottom-color:var(--accent)}
+.steps button[aria-current=page] i{outline:2px solid var(--accent);outline-offset:1px}
+@media(max-width:680px){.steps-in{display:flex;overflow-x:auto}.steps button{flex:none;padding:7px 10px}}
+
+.status-bar{background:var(--panel);border-bottom:1px solid var(--line);padding-block:6px;font-size:13px;color:var(--muted)}
+.status-in{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+
+main{padding-block:20px 46px;display:grid;gap:20px}
+@media(max-width:860px){main{padding-bottom:96px}}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:24px;align-items:center}
+@media(max-width:820px){.hero{grid-template-columns:1fr;gap:16px}}
+.hero p.lead{margin-top:10px;font-size:16.5px;max-width:48ch}
+.hero-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+
+.path{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px;box-shadow:var(--shadow);display:grid}
+.path button{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:0 12px;background:transparent;border:0;text-align:left;color:var(--ink);align-items:start;cursor:pointer;padding:0}
+.path .rail{display:flex;flex-direction:column;align-items:center;align-self:stretch}
+.path .dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13.5px;background:var(--bg);border:2px solid var(--line);flex:none}
+.path .ln{flex:1;width:3px;background:var(--line);min-height:14px}
+.path button:last-child .ln{visibility:hidden}
+.path button.ok .dot{background:var(--g);border-color:var(--g);color:#fff}
+.path button.ok .ln{background:var(--g)}
+.path button.nx .dot{border-color:var(--accent);color:var(--accent)}
+.path b{display:block;font-size:15.5px;padding-top:3px}
+.path span.d{display:block;font-size:13.5px;color:var(--muted);padding-bottom:10px}
+
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:var(--shadow);display:grid;gap:12px}
+.card.soft{background:var(--panel);box-shadow:none}
+.sec{display:grid;gap:12px}
+.shead{display:grid;gap:4px}
+.shead .k{font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent)}
+
+.guide{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:720px){.guide{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.guide details.tg[open]{grid-column:1/-1}
+
+details.tg{border:1px solid var(--line);border-radius:9px;padding:0 12px;background:var(--paper)}
+details.tg>summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:9px;list-style:none}
+details.tg>summary::-webkit-details-marker{display:none}
+details.tg>summary::after{content:"▾";margin-left:auto;font-size:13px;color:var(--accent)}
+details.tg[open]>summary::after{transform:rotate(180deg)}
+details.tg>p{padding-bottom:12px;font-size:14.5px}
+details.tg.r{border-color:var(--r);background:var(--rb)}
+details.tg.a{border-color:transparent;background:var(--ab)}
+details.tg.i{border-color:transparent;background:var(--blue-bg)}
+
+.btn{min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--on);font-weight:700;cursor:pointer;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:hover{filter:brightness(1.06)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn2{min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-weight:600;cursor:pointer;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn2:hover{border-color:var(--accent)}
+.btn2:disabled{opacity:.45;cursor:not-allowed}
+.btn2.danger{color:var(--r)}
+.btn2.armed{background:var(--r);color:#fff;border-color:var(--r)}
+.btn-sm{min-height:34px;padding:0 10px;font-size:13px;border-radius:7px}
+
+.pill{font:700 12px var(--sans);padding:3px 9px;border-radius:999px;white-space:nowrap}
+.pill.g{background:var(--gb);color:var(--g)}
+.pill.a{background:var(--ab);color:var(--a)}
+.pill.r{background:var(--rb);color:var(--r)}
+.pill.b{background:var(--accent);color:var(--on)}
+.pill.n{background:var(--panel);color:var(--muted)}
+
+.banner{padding:12px 14px;border-radius:10px;border:1px solid var(--line);border-left:4px solid var(--accent);background:var(--paper);font-size:14.5px}
+.banner.warn{border-left-color:var(--a);background:var(--ab)}
+.banner.bad{border-left-color:var(--r);background:var(--rb)}
+.banner.ok{border-left-color:var(--g);background:var(--gb)}
+
+.fld{display:grid;gap:5px}
+.fld>span,.lab{font-weight:600;font-size:14.5px}
+input.t,select.t,textarea.t{width:100%;min-height:44px;padding:8px 11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:15.5px}
+textarea.t{min-height:74px;resize:vertical}
+.seg,.chips{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.chip{min-height:40px;padding:6px 13px;border-radius:8px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:14.5px}
+.seg button[aria-pressed=true],.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.chip{border-radius:999px}
+.chip.add{border-style:dashed;color:var(--accent);font-weight:600;background:var(--paper)}
+
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:740px){.two,.tri{grid-template-columns:1fr}}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.prow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,.9fr) auto auto;gap:8px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:9px}
+@media(max-width:760px){.prow{grid-template-columns:1fr auto}.prow>.w2{grid-column:1/-1}}
+.subcard{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:12px;display:grid;gap:9px}
+.x{min-width:38px;min-height:38px;border:0;background:transparent;color:var(--r);font-weight:700;cursor:pointer;font-size:17px}
+.ck{display:flex;gap:10px;align-items:flex-start;min-height:40px;padding-block:5px;font-size:14.5px;cursor:pointer}
+.ck input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--accent)}
+.ck span{flex:1}
+
+.bar{display:flex;height:20px;border-radius:5px;overflow:hidden;gap:2px;background:var(--line)}
+.bar i{display:block;height:100%}
+.leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13.5px}
+.leg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px}
+.tot{font-weight:700}.tot.bad{color:var(--r)}.tot.good{color:var(--g)}
+
+#paper{background:var(--docbg);border:1px solid var(--line);border-radius:6px;padding:clamp(18px,4vw,42px);font:400 15.5px/1.62 var(--serif);box-shadow:0 2px 12px rgba(0,0,0,.06);display:grid;gap:10px;overflow-wrap:anywhere}
+#paper .t{text-align:center;font-weight:700;font-size:19.5px;letter-spacing:.03em}
+#paper .h{font-weight:700;margin-top:6px}
+#paper .s{white-space:pre-wrap}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.status-msg{min-height:1.2em;font-size:13.5px;color:var(--accent);font-weight:600}
+textarea.note{width:100%;min-height:180px;font:14px/1.5 var(--sans);padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg)}
+
+.navb{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:6px}
+@media(max-width:860px){.navb{display:none}}
+.dock{display:none}
+@media(max-width:860px){
+  .dock:not([hidden]){
+    display:flex;position:fixed;left:0;right:0;bottom:0;z-index:25;gap:10px;justify-content:space-between;align-items:center;
+    background:var(--paper);border-top:1px solid var(--line);padding:8px 14px calc(8px + env(safe-area-inset-bottom,0px));
+    box-shadow:0 -4px 14px rgba(0,0,0,.08);
+  }
+  footer{padding-bottom:96px}
+}
+footer{border-top:1px solid var(--line);padding-block:18px 28px;font-size:13px;color:var(--muted);background:var(--paper)}
+
+dialog{border:1px solid var(--line);border-radius:14px;padding:22px;width:min(480px,calc(100% - 24px));background:var(--paper);color:var(--ink);box-shadow:0 14px 40px rgba(0,0,0,.22)}
+dialog::backdrop{background:rgba(12,24,22,.6)}
+.err{color:var(--r);font-size:14px;font-weight:600;min-height:1.2em}
+
+#printout{display:none}
+@media print{
+  body{background:#fff;color:#000}
+  .topbar,nav.steps,.status-bar,main,footer,.dock,dialog{display:none!important}
+  #printout{display:block!important;font:12pt/1.58 Georgia,"Times New Roman",serif;color:#000}
+  #printout .pt{text-align:center;font-weight:700;font-size:15pt;margin-bottom:14pt;letter-spacing:.03em}
+  #printout .ph{font-weight:700;margin-top:12pt;margin-bottom:4pt;break-after:avoid}
+  #printout .pp{margin:0 0 8pt;text-align:justify}
+  #printout .ps{white-space:pre-wrap;margin:12pt 0;break-inside:avoid}
+  #printout .pkeep{break-inside:avoid;margin-top:14pt}
+  @page{margin:20mm}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="w topbar-in">
+    <div class="brand-row">
+      <a class="brand" href="#home" data-go="home">My Will · India · v3.1</a>
+      <button type="button" class="vault-pill" id="vaultPill" data-modal="hub"></button>
+    </div>
+    <div class="controls">
+      <button type="button" class="pill-btn" id="demoTop" data-i="demo">Example</button>
+      <div role="group" aria-label="Language" style="display:flex;gap:4px">
+        <button type="button" class="pill-btn" id="lEn" aria-pressed="true">English</button>
+        <button type="button" class="pill-btn" id="lHi" aria-pressed="false">हिंदी</button>
+      </div>
+      <button type="button" class="pill-btn" id="themeBtn" aria-label="Toggle theme">◐</button>
+    </div>
+  </div>
+</header>
+
+<div id="navTop"></div>
+<nav class="steps" aria-label="Will stages"><div class="w steps-in" id="nav"></div></nav>
+<div class="status-bar"><div class="w status-in"><span id="globalStatus" role="status" aria-live="polite"></span><button type="button" class="btn2 btn-sm" data-modal="hub" data-i="vaultBtn">Save / Backup</button></div></div>
+
+<main class="w" id="app" tabindex="-1"></main>
+<div class="dock" id="dock" hidden></div>
+<footer><div class="w"><p style="margin-bottom:8px"><a href="../be-prepared/" target="_blank" rel="noopener" data-i="compLink">Companion app: Be Prepared</a> · <a href="../" target="_blank" rel="noopener" data-i="bothLink">Both apps</a></p><div id="foot"></div></div></footer>
+<datalist id="dlP"></datalist><datalist id="dlA"></datalist>
+<div id="printout"></div>
+
+<dialog id="modal">
+  <div id="modalBody" style="display:grid;gap:12px"></div>
+</dialog>
+<input type="file" id="fileIn" accept=".json,application/json" hidden>
+
+<script>
+'use strict';
+(()=>{
+const KEY='mywill.india.v3.enc';
+const AAD=new TextEncoder().encode('My Will India v3 AES-256-GCM');
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clean=v=>String(v??'').trim();
+const norm=v=>clean(v).toLowerCase().replace(/\s+/g,' ');
+const clone=v=>JSON.parse(JSON.stringify(v));
+const uid=()=>crypto?.randomUUID?crypto.randomUUID().slice(0,8):Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const num=x=>{const v=parseFloat(x);return Number.isFinite(v)?v:0};
+
+/* ---------- Bilingual Dictionary ---------- */
+const T={
+tag:["Free · India · Zero servers · AES-256 encrypted saves","मुफ़्त · भारत · कोई सर्वर नहीं · AES-256 एन्क्रिप्टेड सेव"],
+h1:["Write your Will, one calm stage at a time","अपनी वसीयत लिखें, एक-एक शांत चरण में"],
+intro:["Six guided stages with Indian legal risk screening, a ready Word (.docx) draft with per-page signature footers, or a structured Lawyer Brief for complex cases.","छह सरल चरण, भारतीय क़ानूनी जाँच, हर पन्ने पर दस्तख़त वाले Word (.docx) मसौदे या जटिल मामलों के लिए वकील ब्रीफ़ के साथ।"],
+start:["Start drafting","लिखना शुरू करें"],
+cont:["Continue: Stage","जारी रखें: चरण"],
+demo:["Try example","उदाहरण देखें"],
+vaultBtn:["Encrypted Save / Backup","एन्क्रिप्टेड सेव / बैकअप"],
+done:["Done","पूरा"],next:["Next","अगला"],later:["Later","बाद में"],
+home:["Home","होम"],back:["Back","पीछे"],nextB:["Next","आगे"],
+why:["Why","क्यों"],what:["What","क्या"],how:["How","कैसे"],when:["When","कब"],
+yes:["Yes","हाँ"],no:["No","नहीं"],uns:["Unsure","पता नहीं"],
+compLink:["Companion app: Be Prepared (nominees, family file, claims) ↗","साथी ऐप: Be Prepared (नॉमिनी, फ़ैमिली फ़ाइल, दावे) ↗"],
+bothLink:["Both apps ↗","दोनों ऐप ↗"],
+sure:["Tap again to confirm","पुष्टि के लिए फिर टैप करें"],
+fixIt:["Fix this →","यहाँ ठीक करें →"],
+factsH:["Six essential facts about Wills in India","भारत में वसीयत की छह ज़रूरी बातें"],
+factsS:["Verified 15 Dec 2026 against ISA 1925, BSA 2023, Repealing Act 2025 & IT Act 2000.","15 दिसंबर 2026 को जाँचा गया। हर बिंदु पर टैप करें।"],
+srcH:["Legal Sources & Scope","क़ानूनी स्रोत और सीमा"],
+foot:["My Will · India · v3.1 · Free, offline-capable, zero-tracking educational drafting assistant. Legal references checked 15 Dec 2026 — not legal advice. Never enter Aadhaar, PAN, passwords or full account numbers. Only ink signatures with two witnesses make a Will valid.","My Will · India · v3.1 · मुफ़्त, ऑफ़लाइन शैक्षिक उपकरण। 15 दिसंबर 2026 को जाँची गई जानकारी — क़ानूनी सलाह नहीं। आधार, PAN, पासवर्ड या खाता नंबर न डालें। केवल काग़ज़ पर दो गवाहों के साथ स्याही के दस्तख़त से ही वसीयत वैध होती है।"]
+};
+const L=x=>Array.isArray(x)?(S.lang==='hi'&&x[1]?x[1]:x[0]):x;
+const t=k=>L(T[k]||[k]);
+
+/* ---------- Stage Metadata + 4-Card Micro-Guides ---------- */
+const ST=[
+ {id:'scope',short:['Scope','दायरा'],n:['Scope & legal route','दायरा और क़ानूनी मार्ग'],d:['Check if an ordinary Will fits or needs a lawyer brief','जाँचें कि सामान्य वसीयत चलेगी या वकील की सलाह चाहिए'],
+  g:[['Personal laws and state codes differ across India. Screening upfront prevents signing a partially void Will.','भारत में पर्सनल लॉ और राज्य क़ानून अलग हैं। पहले जाँचने से ग़लत वसीयत पर दस्तख़त करने से बचाव होता है।'],
+     ['Your religion, residence (India, Goa, Uttarakhand, NRI), age, free will, and special-risk flags.','आपका धर्म, निवास स्थान, उम्र, स्वतंत्र इच्छा, और विशेष जोखिम बिंदु।'],
+     ['Answer honestly. High-risk cases (Muslim personal law, Goa, disputed titles, trusts) unlock a Lawyer Brief instead of a generic execution copy.','ईमानदारी से जवाब दें। जटिल मामलों में सामान्य वसीयत की जगह वकील के लिए व्यवस्थित ब्रीफ़ बनता है।'],
+     ['Any adult (18+) of sound mind can make a Will. The best time is while healthy and unhurried.','18+ और स्वस्थ मन वाला कोई भी वयस्क वसीयत बना सकता है। स्वस्थ रहते हुए बनाना सबसे अच्छा है।']]},
+ {id:'you',short:['You','आप'],n:['You & your people','आप और आपके लोग'],d:['Your identity, language needs, and family/beneficiaries','आपकी पहचान, भाषा और परिवार/लाभार्थी'],
+  g:[['Clear identity and naming close family prevents confusion and reduces suspicious-circumstances challenges.','साफ़ पहचान और क़रीबी परिवार का उल्लेख विवाद और संदेह की गुंजाइश कम करता है।'],
+     ['Full legal name, father/husband/spouse name, age, address, English reading comfort, and your people.','पूरा नाम, पिता/पति/पत्नी का नाम, उम्र, पता, अंग्रेज़ी पढ़ने की सुविधा, और आपके लोग।'],
+     ['Add spouse, children and parents even if they receive nothing. Never enter Aadhaar, PAN or full account numbers.','पति/पत्नी, बच्चे और माता-पिता को जोड़ें, भले उन्हें कुछ न मिले। आधार, PAN या खाता नंबर न लिखें।'],
+     ['Make an individual Will for each spouse — avoid joint or mutual Wills unless drafted by a lawyer.','पति और पत्नी दोनों की अलग-अलग वसीयत होनी चाहिए।']]},
+ {id:'assets',short:['Assets','संपत्ति'],n:['Assets & specific gifts','संपत्ति और ख़ास उपहार'],d:['Optional asset schedule & specific item gifts','वैकल्पिक संपत्ति सूची और विशिष्ट उपहार'],
+  g:[['Your Will covers all disposable property even without a list — a Schedule simply helps your family locate it.','सूची के बिना भी वसीयत आपकी सारी संपत्ति पर लागू है — सूची परिवार को ढूँढ़ने में मदद करती है।'],
+     ['Optional asset descriptions (no account numbers) and optional specific gifts (e.g. a flat or jewellery to one person).','वैकल्पिक संपत्ति विवरण (बिना खाता नंबर) और ख़ास उपहार।'],
+     ['Confirm that every specific gift is your legally disposable interest. Joint or HUF entries cover your share only.','पुष्टि करें कि ख़ास उपहार कानूनी रूप से आपका है। संयुक्त या HUF में केवल आपका हिस्सा लागू होता है।'],
+     ['You do not need to rewrite the Will for every new investment: the residue clause covers future assets automatically.','हर नई ख़रीद पर वसीयत बदलने की ज़रूरत नहीं: अवशेष धारा नई संपत्ति पर भी लागू होती है।']]},
+ {id:'wishes',short:['Wishes','इच्छा'],n:['Who gets what & executor','किसे क्या और एग्ज़ीक्यूटर'],d:['Main plan, lapse fallback, executor, guardian & extras','मुख्य योजना, विकल्प, एग्ज़ीक्यूटर, अभिभावक'],
+  g:[['Without a clear residuary plan and fallback, failed gifts fall back to intestate succession law.','स्पष्ट अवशेष योजना और विकल्प न हो तो असफल हिस्सा उत्तराधिकार क़ानून से बँटता है।'],
+     ['Either Everything to One Person (+ backup) OR Percentage Shares (100%), plus Executor, Guardian (if minor kids), Witnesses & Extras.','सब कुछ एक व्यक्ति को (+ विकल्प) या प्रतिशत हिस्से (100%), एग्ज़ीक्यूटर, अभिभावक और गवाह।'],
+     ['Use percentages rather than fixed rupee amounts since asset values change. Ask your executor before naming them.','रुपयों के बजाय प्रतिशत (%) चुनें। एग्ज़ीक्यूटर से पहले अनुमति लें।'],
+     ['Review again after marriage, divorce, a birth, a death, or buying major property.','शादी, तलाक़, जन्म, मृत्यु या बड़ी ख़रीद के बाद दोबारा देखें।']]},
+ {id:'draft',short:['Draft','मसौदा'],n:['Legal checks & ready draft','क़ानूनी जाँच और मसौदा'],d:['Automated red/amber audit, Word (.docx), Print & Brief','स्वचालित जाँच, Word (.docx), प्रिंट और ब्रीफ़'],
+  g:[['Checking the actual text catches witness conflicts, missing fallbacks and Section 69 marriage-revocation traps before printing.','असली मसौदा पढ़ने से गवाहों की ग़लती, छूटे विकल्प और क़ानूनी चूक पहले ही पकड़ी जाती हैं।'],
+     ['An audit verdict, a complete English Will (or Lawyer Brief if specialist-flagged), plus Word (.docx) with per-page signature footers.','जाँच परिणाम, तैयार अंग्रेज़ी वसीयत (या वकील ब्रीफ़), और हर पन्ने पर दस्तख़त वाला Word (.docx)।'],
+     ['Fix all red items, read every line, tick the review confirmation, then download .docx or print. Never edit a printed Will by hand.','लाल बातें ठीक करें, हर पंक्ति पढ़ें, फिर .docx डाउनलोड या प्रिंट करें। छपी वसीयत पर हाथ से बदलाव न करें।'],
+     ['Nothing in this app is legally binding until printed on paper and signed in ink before two witnesses.','काग़ज़ पर दो गवाहों के सामने स्याही से दस्तख़त होने तक कुछ भी अंतिम या वैध नहीं है।']]},
+ {id:'sign',short:['Sign','दस्तख़त'],n:['Sign, store & hand over','दस्तख़त, सुरक्षा और सौंपना'],d:['Signing-day checklist, handover sheet & .ics reminder','दस्तख़त सूची, हैंडओवर शीट और रिमाइंडर'],
+  g:[['Most failed Wills in Indian courts fail at execution or witness proof (BSA Sec 67), not wording.','भारतीय अदालतों में अधिकतर वसीयतें दस्तख़त या गवाह के सबूत (BSA धारा 67) में विफल होती हैं।'],
+     ['Step-by-step signing checklist, separate printable Handover Sheet, and annual calendar reminder (.ics).','दस्तख़त की चेकलिस्ट, अलग हैंडओवर शीट, और वार्षिक कैलेंडर रिमाइंडर (.ics)।'],
+     ['Sign in front of two independent adult witnesses; never put the sole original inside a solo bank locker; never write passwords in the Will.','दो स्वतंत्र गवाहों के सामने दस्तख़त करें; मूल प्रति केवल अपने लॉकर में न रखें; पासवर्ड वसीयत में न लिखें।'],
+     ['Execute soon after printing, then align bank/demat/MF/insurance nominations with the Will.','छापने के तुरंत बाद दस्तख़त करें और बैंक/डीमैट/बीमा नॉमिनी वसीयत के अनुरूप करें।']]}
+];
+
+const HARD_FLAGS=[
+  ['dispute',['Disputed title, ongoing litigation, or contested family status','विवादित संपत्ति, अदालत में मामला, या पारिवारिक विवाद']],
+  ['trust',['Need a private trust, life interest, or conditional/staged inheritance (beyond age 18)','प्राइवेट ट्रस्ट, आजीवन अधिकार (life interest), या 18 के बाद शर्त आधारित विरासत']],
+  ['mutual',['Existing joint/mutual Will or contractual promise about inheritance','पहले से बनी संयुक्त/पारस्परिक वसीयत या अनुबंध']],
+  ['biz',['Complex business succession, shareholder transfer restrictions, or foreign Will coordination','जटिल व्यापार उत्तराधिकार या विदेशी वसीयत का समन्वय']]
+];
+const ADV_FLAGS=[
+  ['huf',['HUF, coparcenary, or ancestral property share (covered only to your legally disposable share)','HUF या पैतृक संपत्ति में हिस्सा (केवल आपका कानूनी हिस्सा शामिल होगा)']],
+  ['nri',['Overseas assets or foreign domicile (enable India-only scope in Stage 4 to avoid revoking a foreign Will)','विदेशी संपत्ति या विदेश निवास (चरण 4 में केवल-भारत विकल्प चुनें)']]
+];
+
+const FACTS=[
+ [['Plain white paper is enough','सादा सफ़ेद काग़ज़ काफ़ी है'],['No stamp paper, no stamp duty, and no notary is required for an ordinary Indian Will. Typed or handwritten both work; proper ink execution is what counts.','स्टाम्प पेपर, स्टाम्प शुल्क या नोटरी की ज़रूरत नहीं। टाइप या हस्तलिखित दोनों मान्य हैं; सही दस्तख़त सबसे ज़रूरी है।']],
+ [['Two witnesses & BSA Sec 67 proof','दो गवाह और BSA धारा 67 प्रमाण'],['Under Sec 63 ISA, you sign before two independent adults and each signs in your presence. Under Sec 67 of the Bharatiya Sakshya Adhiniyam, 2023, even a registered Will must be proved in court by at least one attesting witness if challenged — choose younger, reliable witnesses.','धारा 63 ISA के तहत दो स्वतंत्र वयस्क गवाह ज़रूरी हैं। भारतीय साक्ष्य अधिनियम 2023 की धारा 67 के अनुसार पंजीकृत वसीयत को भी विवाद होने पर कम से कम एक गवाह से साबित करना पड़ता है — छोटे और भरोसेमंद गवाह चुनें।']],
+ [['Registration is optional (1908 Act)','पंजीकरण वैकल्पिक है (1908 अधिनियम)'],['An unregistered Will is fully valid. Optional registration at the Sub-Registrar (Sections 18, 27, 40–45) or sealed-cover deposit makes forgery claims harder, but never cures defective witnessing. Uttarakhand also offers online UCC Will registration.','अपंजीकृत वसीयत भी पूरी तरह वैध है। सब-रजिस्ट्रार में पंजीकरण विवाद कम करता है, पर गवाहों की कमी नहीं भरता।']],
+ [['Mandatory probate abolished (Dec 2025)','अनिवार्य प्रोबेट समाप्त (दिसंबर 2025)'],['The Repealing and Amending Act, 2025 omitted Section 213 of ISA. Probate is no longer compulsory in Mumbai, Kolkata or Chennai, though voluntary probate may still be sought if a Will is disputed or an institution demands court proof.','दिसंबर 2025 में ISA की धारा 213 हटा दी गई। मुंबई, कोलकाता और चेन्नई में भी प्रोबेट अनिवार्य नहीं रहा, पर विवाद होने पर उपयोगी है।']],
+ [['No e-Wills or Aadhaar eSign yet','ई-वसीयत या आधार ई-साइन मान्य नहीं'],['First Schedule of the Information Technology Act, 2000 excludes Wills from electronic signatures. Digital drafts, PDFs or videos alone are not valid Wills — print and sign in ink.','IT अधिनियम 2000 की पहली अनुसूची वसीयत को ई-सिग्नेचर से बाहर रखती है। काग़ज़ पर स्याही के दस्तख़त अनिवार्य हैं।']],
+ [['Marriage can revoke a Will (Sec 69)','शादी से वसीयत रद्द हो सकती है (धारा 69)'],['Upheld by the Kerala High Court in Oct 2026: marriage automatically revokes a prior Will for Christians, Parsis and Jews (Sec 69 ISA), though not for Hindus, Sikhs, Jains or Buddhists (Sec 57 proviso). Always make a fresh Will after marriage.','अक्टूबर 2026 में केरल हाई कोर्ट ने धारा 69 को बरकरार रखा: ईसाई, पारसी व यहूदियों में शादी से पुरानी वसीयत रद्द हो जाती है। शादी के बाद हमेशा नई वसीयत बनाएँ।']]
+];
+
+const SOURCES=[
+ ['Indian Succession Act, 1925','Sections 57–63, 67–73, 105–109, 211, 213 (omitted)','https://www.indiacode.nic.in/handle/123456789/2385'],
+ ['Repealing and Amending Act, 2025 (Act 37 of 2025)','Second Schedule: Omission of Section 213 (mandatory probate removed Dec 2025)','https://prsindia.org/files/bills_acts/bills_parliament/2025/Repealing_And_Amending_Bill,2025.pdf'],
+ ['Bharatiya Sakshya Adhiniyam, 2023 (Section 67)','Proof of attested documents — registered Wills are not exempt from attesting-witness proof','https://www.indiacode.nic.in/handle/123456789/20063'],
+ ['Kerala High Court (8 Oct 2026 · 2026:KER:77525)','Upheld Section 69 ISA automatic revocation of Christian Wills upon marriage','https://indiankanoon.org/doc/121441187/'],
+ ['Hindu Succession Act, 1956 (Section 30)','Testamentary disposition of self-acquired & undivided Mitakshara coparcenary interest','https://www.indiacode.nic.in/handle/123456789/1713'],
+ ['Information Technology Act, 2000 (Sec 1(4) & First Schedule)','Wills and testamentary dispositions excluded from electronic signatures','https://www.indiacode.nic.in/handle/123456789/1999'],
+ ['Registration Act, 1908 (Sections 18, 27, 40–45)','Optional Will registration & sealed-cover deposit (2025 Registration Bill remains a draft)','https://www.indiacode.nic.in/bitstream/123456789/19013/1/the_registration_act%2C_1908.pdf'],
+ ['Special Marriage Act, 1954 (Sections 21 & 21A)','Effect of Special Marriage Act on applicable succession law','https://www.indiacode.nic.in/handle/123456789/1387'],
+ ['Uttarakhand UCC Portal','State civil code & online Will registration services','https://ucc.uk.gov.in/'],
+ ['Goa Succession, Special Notaries and Inventory Proceeding Act','Special mandatory-heir & notary framework in Goa','https://www.indiacode.nic.in/handle/123456789/22176'],
+ ['NALSA (National Legal Services Authority)','Free legal aid eligibility and assistance across India','https://nalsa.gov.in/']
+];
+
+const FAITH=[
+ ['Hindu','हिंदू','hsa'],['Sikh','सिख','hsa'],['Jain','जैन','hsa'],['Buddhist','बौद्ध','hsa'],
+ ['Christian','ईसाई','isa'],['Parsi','पारसी','isa'],['Muslim','मुस्लिम','mus'],['Special Marriage / Unsure','विशेष विवाह / अनिश्चित','sma']
+];
+const REL=[
+ ['wife','पत्नी'],['husband','पति'],['son','बेटा'],['daughter','बेटी'],['mother','माँ'],['father','पिता'],
+ ['brother','भाई'],['sister','बहन'],['grandchild','पोता/पोती, नाती/नातिन'],['relative','रिश्तेदार'],['friend','मित्र'],['charity','संस्था / ट्रस्ट']
+];
+const AT=[
+ ['home',['House or flat','घर या फ़्लैट'],'Flat 4B, Green Park Society, Vadodara'],
+ ['land',['Land or plot','ज़मीन या प्लॉट'],'Survey No. 45, Village Rampur, Taluka & District'],
+ ['bank',['Bank accounts & FDs','बैंक खाते और FD'],'All my savings accounts & FDs with HDFC Bank'],
+ ['invest',['Shares, Mutual Funds & Bonds','शेयर, म्यूचुअल फ़ंड और बॉन्ड'],'All my demat holdings and mutual fund folios'],
+ ['ret',['PPF, EPF, NPS & Insurance','PPF, EPF, NPS और बीमा'],'My PPF account, NPS PRAN and term life policies'],
+ ['gold',['Gold, silver & valuables','सोना, चाँदी और गहने'],'All my individually owned gold jewellery & coins'],
+ ['car',['Vehicle','वाहन'],'Car make and model (GJ-01-XX-XXXX)'],
+ ['biz',['Business / clinic / practice','व्यापार / क्लिनिक हिस्सा'],'My capital & interest in ABC Clinic / firm'],
+ ['other',['Anything else / receivables','अन्य संपत्ति / बकाया'],'Security deposits and loans recoverable by me']
+];
+const OWN={sole:['mine alone','केवल मेरा'],joint:['my share in joint property','संयुक्त में मेरा हिस्सा'],huf:['my disposable share in HUF / ancestral property','HUF / पैतृक में मेरा हिस्सा']};
+
+const SIGN={
+ p:[
+  ['p1',['Print on plain white A4 paper, single-sided. Leave no blank gaps except place, date and signatures.','सादे सफ़ेद A4 काग़ज़ पर एक तरफ़ छापें। स्थान, तारीख़ और दस्तख़त के अलावा ख़ाली जगह न छोड़ें।']],
+  ['p2',['Choose two independent adult witnesses (not beneficiaries, and not married to any beneficiary). Younger than you is wise (BSA Sec 67).','दो स्वतंत्र वयस्क गवाह चुनें (जो लाभार्थी या उनके पति/पत्नी न हों)। आपसे छोटे हों तो बेहतर (BSA धारा 67)।']],
+  ['p3',['If 70+ or unwell, obtain a same-day doctor’s mental-soundness note (or ask your doctor to attest as a witness).','70+ या अस्वस्थ हों तो उसी दिन का डॉक्टर फ़िटनेस नोट लें या डॉक्टर को गवाह बनाएँ।']],
+  ['p4',['Keep self-attested ID copies of yourself and both witnesses with the Will (optional, helpful if ever verified).','अपनी और दोनों गवाहों के पहचान पत्र की प्रति साथ रखें (वैकल्पिक, पर उपयोगी)।']]
+ ],
+ s:[
+  ['s1',['Testator and both witnesses stay together in the room until all ink signatures are finished.','जब तक सभी के स्याही से दस्तख़त पूरे न हो जाएँ, तीनों एक साथ रहें।']],
+  ['s2',['Write the actual signing place and date by hand in ink.','असली स्थान और तारीख़ हाथ से स्याही में लिखें।']],
+  ['s3',['Initial/sign the footer of EVERY page, and sign in full at the end. (Thumb impression is valid if unable to sign.)','हर पन्ने के नीचे दस्तख़त करें और अंत में पूरे दस्तख़त करें।']],
+  ['s4',['Each witness signs in your presence and writes their full name, father/husband name, age and address.','हर गवाह आपके सामने दस्तख़त करे और अपना नाम, उम्र व पता लिखे।']],
+  ['s5',['No beneficiary should arrange or direct the signing. A short phone video of signing helps prevent future disputes.','कोई भी लाभार्थी दस्तख़त का संचालन न करे। दस्तख़त का छोटा वीडियो भविष्य के विवाद रोकता है।']]
+ ],
+ h:[
+  ['h1',['Store the ONE signed original safely (fire/water protected) — NOT solely inside a bank locker only you can open.','एकमात्र मूल प्रति सुरक्षित रखें — केवल ऐसे बैंक लॉकर में नहीं जिसे सिर्फ़ आप खोल सकें।']],
+  ['h2',['Tell your executor where the original is stored (you do not need to disclose its contents).','एग्ज़ीक्यूटर को बताएँ कि मूल वसीयत कहाँ रखी है।']],
+  ['h3',['Optional: register at the Sub-Registrar (1908 Act) or deposit in a sealed cover. Remember registration does not replace witnessing.','वैकल्पिक: सब-रजिस्ट्रार में पंजीकरण कराएँ या सीलबंद लिफ़ाफ़े में जमा करें।']],
+  ['h4',['Align nominations in banks (max 4), demat/MF (max 3), EPF, NPS and life insurance with this Will.','बैंक, डीमैट/MF, EPF, NPS और बीमा के नॉमिनी वसीयत के अनुरूप करें।']],
+  ['h5',['Give your executor a separate Handover Sheet & asset map — NEVER write passwords, PINs or seed phrases in the Will.','एग्ज़ीक्यूटर को अलग हैंडओवर शीट दें — वसीयत में पासवर्ड या पिन कभी न लिखें।']]
+ ]
+};
+const SIGN_N=14;
+
+/* ---------- State ---------- */
+const empty=()=>({
+  v:3,lang:'en',theme:'auto',demo:false,
+  scope:{faith:'',region:'in',adult:'yes',free:'yes',mar:'',hard:{},adv:{},ack:false},
+  me:{name:'',relType:'so',relName:'',age:'',addr:'',reads:'y',readLang:'',familyNote:''},
+  people:[],
+  gen:false,assets:[],
+  gifts:[],
+  plan:{mode:'simple',first:'',backup:[],shares:{},lapse:'kids',fallback:''},
+  roles:{exec:'',execAddr:'',exec2:'',exec2Addr:'',guard:'',guard2:'',w1:'',w2:'',doc:false},
+  extra:{excl:'',why:'',digital:true,india:false},
+  reviewed:false,
+  sign:{},
+  handover:{location:'',contact:'',reviewDate:''}
+});
+
+let S=empty(),cur='home',dirty=false,busy=false;
+
+function lawCode(){const f=FAITH.find(x=>x[0]===S.scope.faith);return f?f[2]:''}
+const ppl=()=>S.people.filter(p=>clean(p.name));
+const P=id=>S.people.find(p=>p.id===id);
+const relL=r=>{const x=REL.find(q=>q[0]===r);return x?(S.lang==='hi'?x[1]:r[0].toUpperCase()+r.slice(1)):''};
+const shareList=()=>ppl().map(p=>[p,num(S.plan.shares[p.id])]).filter(x=>x[1]>0);
+const shareTot=()=>Math.round(shareList().reduce((s,x)=>s+x[1],0)*100)/100;
+const validGifts=()=>S.gifts.filter(g=>clean(g.what)&&P(g.to)&&clean(P(g.to).name));
+const minorKids=()=>ppl().filter(p=>(p.rel==='son'||p.rel==='daughter')&&p.minor);
+const hasHardGate=()=>{
+  const sc=S.scope,lw=lawCode();
+  return sc.adult!=='yes'||sc.free!=='yes'||lw==='mus'||lw==='sma'||sc.region==='goa'||HARD_FLAGS.some(([k])=>sc.hard[k]);
+};
+function beneficiaries(){
+  const s=new Set(),pl=S.plan;
+  if(pl.mode==='simple'){if(P(pl.first))s.add(pl.first);pl.backup.forEach(id=>P(id)&&s.add(id))}
+  else{shareList().forEach(x=>s.add(x[0].id));if(pl.lapse==='named'&&P(pl.fallback))s.add(pl.fallback)}
+  validGifts().forEach(g=>s.add(g.to));
+  return s;
+}
+const scopeOk=()=>!!(S.scope.faith&&S.scope.region&&S.scope.adult&&S.scope.free&&S.scope.ack);
+const youOk=()=>{const m=S.me;return !!(clean(m.name)&&clean(m.relName)&&num(m.age)>=18&&clean(m.addr)&&ppl().length&&new Set(ppl().map(p=>norm(p.name))).size===ppl().length)};
+const assetsOk=()=>S.gen||S.assets.some(a=>clean(a.desc))||S.gifts.length===0;
+const planOk=()=>{
+  const pl=S.plan;
+  if(pl.mode==='simple')return !!(P(pl.first)&&clean(P(pl.first).name));
+  if(!(shareList().length>0&&Math.abs(shareTot()-100)<0.011))return false;
+  if(pl.lapse==='named')return !!(P(pl.fallback)&&!shareList().some(x=>x[0].id===pl.fallback));
+  return true;
+};
+
+/* ---------- Automated Legal Audit Engine ---------- */
+function audit(){
+  const out=[],sc=S.scope,m=S.me,r=S.roles,pl=S.plan,lw=lawCode();
+  const add=(lv,title,desc,go)=>out.push({lv,t:title,d:desc,go});
+
+  if(!scopeOk())add('r',['Stage 1 (Scope) incomplete','चरण 1 (दायरा) अधूरा'],['Answer religion, region, age, free will, and confirm the scope box.','धर्म, क्षेत्र, उम्र, स्वतंत्र इच्छा और पुष्टि बॉक्स पूरा करें।'],'scope');
+  if(hasHardGate()){
+    let reasons=[];
+    if(sc.adult!=='yes')reasons.push('Testator under 18 / unsure');
+    if(sc.free!=='yes')reasons.push('Capacity or free-choice doubt');
+    if(lw==='mus')reasons.push('Muslim personal law (1/3rd limit & heir consent rules)');
+    if(lw==='sma')reasons.push('Special Marriage Act / uncertain personal law');
+    if(sc.region==='goa')reasons.push('Goa Civil Code (reserved shares & Special Notary)');
+    HARD_FLAGS.forEach(([k,l])=>{if(sc.hard[k])reasons.push(l[0])});
+    add('r',['Specialist Lawyer Brief route active','विशेषज्ञ वकील ब्रीफ़ मार्ग सक्रिय'],[`Because of: ${reasons.join('; ')}. Standard execution Will download/print is locked for your protection. Use the structured Private Lawyer Brief below with qualified counsel.`,`कारण: ${reasons.join('; ')}। आपकी सुरक्षा के लिए सामान्य वसीयत लॉक है — नीचे का वकील ब्रीफ़ उपयोग करें।`],'scope');
+  }
+  if(clean(m.age)&&num(m.age)<18)add('r',['Age must be 18 or older','उम्र 18 या अधिक होनी चाहिए'],['A minor cannot legally execute a Will in India (Sec 59 ISA).','18 से कम उम्र का व्यक्ति भारत में वैध वसीयत नहीं बना सकता।'],'you');
+  else if(!youOk())add('r',['Stage 2 (You & People) incomplete','चरण 2 अधूरा'],['Enter your full name, parent/spouse name, age (18+), address, and at least one distinct person.','अपना पूरा नाम, पिता/पति नाम, उम्र (18+), पता और कम से कम एक व्यक्ति जोड़ें।'],'you');
+
+  if(ppl().some(p=>norm(p.name)===norm(m.name)))add('r',['You cannot gift property to yourself','आप स्वयं को संपत्ति नहीं दे सकते'],['Remove your own name from the people/beneficiaries list.','लाभार्थियों की सूची से अपना नाम हटाएँ।'],'you');
+
+  if(S.gifts.some(g=>clean(g.what)&&(!P(g.to)||!g.owned)))add('r',['Incomplete specific gift','अधूरा ख़ास उपहार'],['Every specific gift needs a recipient and your confirmation that it is your legally disposable interest.','हर ख़ास उपहार में प्राप्तकर्ता और स्वामित्व पुष्टि ज़रूरी है।'],'assets');
+  const gNames=S.gifts.map(g=>norm(g.what)).filter(Boolean);
+  if(new Set(gNames).size!==gNames.length)add('r',['Duplicate specific gifts found','एक ही संपत्ति दो बार उपहार में'],['Two specific gifts describe the exact same asset. Resolve the conflict.','एक ही संपत्ति को दो बार विशिष्ट उपहार में नहीं दिया जा सकता।'],'assets');
+
+  if(!planOk())add('r',pl.mode==='shares'&&shareList().length?['Percentage shares must total 100%','हिस्सों का कुल 100% होना चाहिए']:['Main distribution plan incomplete','मुख्य वितरण योजना अधूरी'],['Complete who receives your estate (and fallback if choosing a named fallback).','संपत्ति किसे मिले और विकल्प पूरा करें।'],'wishes');
+
+  const bens=beneficiaries(),benNames=[...bens].map(id=>P(id)?.name||'').filter(Boolean);
+  for(const k of ['w1','w2']){
+    const wn=clean(r[k]);if(!wn)continue;
+    if(norm(wn)===norm(m.name))add('r',[`${wn} cannot witness their own Will`,`${wn} स्वयं की वसीयत के गवाह नहीं बन सकते`],['Choose two independent adults other than yourself.','अपने अलावा दो स्वतंत्र वयस्क चुनें।'],'wishes');
+    if(benNames.some(bn=>norm(bn)===norm(wn)))add('r',[`${wn} cannot be a witness`,`${wn} गवाह नहीं बन सकते`],[lw==='isa'?'Under Sec 67 ISA, a gift to a witness (or their spouse) is VOID. Choose someone getting nothing.':'A beneficiary acting as witness invites legal challenge and can void gifts under Sec 67 ISA. Choose an independent adult.','लाभार्थी या उनके पति/पत्नी को गवाह न बनाएँ (धारा 67 ISA)।'],'wishes');
+  }
+  if(clean(r.w1)&&clean(r.w2)&&norm(r.w1)===norm(r.w2))add('r',['Both witnesses are the same person','दोनों गवाह एक ही हैं'],['Indian law requires two distinct adult witnesses.','क़ानून में दो अलग गवाह ज़रूरी हैं।'],'wishes');
+  if(clean(r.exec)&&norm(r.exec)===norm(m.name))add('r',['You cannot be your own executor','आप स्वयं एग्ज़ीक्यूटर नहीं बन सकते'],['Name another trusted adult to administer your estate.','किसी अन्य भरोसेमंद वयस्क को नामित करें।'],'wishes');
+  if(S.people.some(p=>p.minor&&clean(r.exec)&&norm(p.name)===norm(r.exec)))add('r',['Executor cannot be under 18','एग्ज़ीक्यूटर 18 से कम नहीं हो सकता'],['A minor cannot act as executor. Choose an adult.','नाबालिग एग्ज़ीक्यूटर नहीं बन सकता।'],'wishes');
+  if(clean(r.exec2)&&clean(r.exec)&&norm(r.exec2)===norm(r.exec))add('r',['Primary and alternate executor are identical','मुख्य और वैकल्पिक एग्ज़ीक्यूटर एक ही हैं'],['Choose a different adult as alternate executor.','वैकल्पिक एग्ज़ीक्यूटर अलग व्यक्ति चुनें।'],'wishes');
+
+  // Amber warnings
+  if(lw==='isa'&&sc.mar&&sc.mar!=='m')add('a',['Marriage will automatically revoke this Will (Sec 69)','शादी होने पर यह वसीयत स्वतः रद्द हो जाएगी (धारा 69)'],['Upheld by Kerala HC (Oct 2026): for Christians and Parsis, marriage revokes any prior Will. Make a fresh Will immediately after marrying.','ईसाई व पारसियों में शादी से पुरानी वसीयत रद्द हो जाती है। शादी के बाद नई वसीयत बनाएँ।'],'scope');
+  if((sc.region==='nri'||sc.adv.nri)&&!S.extra.india)add('a',['Overseas assets / NRI: check territorial scope','विदेशी संपत्ति / NRI: भारत-सीमित दायरा जाँचें'],['Tick "Cover only my property in India" in Stage 4 if you hold or plan a separate Will abroad — otherwise this Will may revoke your foreign Will.','यदि विदेश में अलग वसीयत है, तो चरण 4 में "केवल भारत की संपत्ति" चुनें।'],'wishes');
+  if(planOk()&&pl.mode==='simple'&&!pl.backup.some(id=>P(id)))add('a',['No backup beneficiary set','कोई वैकल्पिक लाभार्थी नहीं'],['If your primary beneficiary dies before you, the estate passes under intestacy law.','मुख्य व्यक्ति पहले न रहे तो संपत्ति क़ानूनी उत्तराधिकार से जाएगी।'],'wishes');
+  if(!clean(r.exec))add('a',['No executor named','एग्ज़ीक्यूटर नामित नहीं'],['Still valid, but naming a trusted adult executor + address avoids family friction during claims.','विश्वसनीय एग्ज़ीक्यूटर का नाम जोड़ना बेहतर है।'],'wishes');
+  if(minorKids().length&&!clean(r.guard))add('a',['Minor children without a named guardian','नाबालिग बच्चों के लिए अभिभावक नहीं'],['If both parents are absent, a court decides guardianship. Name a trusted adult guardian.','दोनों माता-पिता न होने की स्थिति में अभिभावक नामित करें।'],'wishes');
+  const excludedClose=ppl().filter(p=>['wife','husband','son','daughter'].includes(p.rel)&&!bens.has(p.id)&&!(clean(S.extra.excl)&&norm(S.extra.excl).includes(norm(p.name))));
+  if(planOk()&&excludedClose.length)add('a',[`${excludedClose.map(p=>p.name).join(', ')} left out without explanation`,`${excludedClose.map(p=>p.name).join(', ')} को बिना कारण छोड़ा गया`],['Leaving out a spouse or child is your right on self-acquired assets, but unmentioned exclusions trigger "suspicious circumstances" challenges. Add a calm reason under Extras in Stage 4.','पति/पत्नी या संतान को कुछ न देने का कारण चरण 4 के अतिरिक्त भाग में लिखना विवाद रोकता है।'],'wishes');
+  if(num(m.age)>=70&&!r.doc)add('a',['Age 70+: add a Doctor’s Fitness Certificate','70+ उम्र: डॉक्टर का फ़िटनेस नोट जोड़ें'],['Older testators face mental-capacity challenges. Enable the same-day Doctor’s Note in Stage 4.','बुज़ुर्गों के लिए उसी दिन का डॉक्टर फ़िटनेस नोट विवाद से बचाता है।'],'wishes');
+  if(sc.region==='uk')add('i',['Uttarakhand UCC applies','उत्तराखंड UCC लागू है'],['Execution still requires two witnesses; Uttarakhand also supports online Will registration on its UCC portal.','दो गवाह अनिवार्य हैं; उत्तराखंड UCC पोर्टल पर ऑनलाइन पंजीकरण संभव है।']);
+  if(sc.adv.huf||(!S.gen&&S.assets.some(a=>a.own!=='sole'&&clean(a.desc))))add('i',['Joint / HUF / ancestral property note','संयुक्त / HUF संपत्ति नोट'],['This Will disposes ONLY of your legally disposable share (Sec 30 HSA for undivided HUF interest). Co-owners retain their shares.','केवल आपका कानूनी हिस्सा ही इस वसीयत से हस्तांतरित होगा।']);
+  if(m.reads==='n')add('i',['"Read over & explained" clause included','"पढ़कर समझाया गया" धारा शामिल'],['Because you do not read English comfortably, an independent reader (not a beneficiary) must read & explain the Will to you in front of the witnesses before signing.','एक स्वतंत्र व्यक्ति गवाहों के सामने वसीयत पढ़कर समझाएगा।']);
+  return out;
+}
+
+function stageDone(){
+  const a=audit(),red=a.some(x=>x.lv==='r');
+  return [
+    scopeOk(),
+    youOk(),
+    S.gen||S.assets.some(x=>clean(x.desc))||validGifts().length>0,
+    planOk()&&!!clean(S.roles.exec),
+    !red&&S.reviewed,
+    Object.values(S.sign).filter(Boolean).length>=SIGN_N
+  ];
+}
+
+/* ---------- Will Drafting Engine ---------- */
+const BL='______________________';
+const valOr=x=>clean(x)||BL;
+const who=p=>p.rel==='charity'?clean(p.name):`my ${p.rel} ${clean(p.name)}`;
+const whoFull=p=>`${who(p)}${clean(p.desc)?' ('+clean(p.desc)+')':''}`;
+const andList=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+const AL='abcdefghijklmnopqrstuvwxyz';
+
+function buildWillBlocks(){
+  const m=S.me,r=S.roles,x=S.extra,pl=S.plan,lw=lawCode(),B=[];let n=0;
+  const C=(h,...ps)=>{n++;B.push({k:'h',x:`${n}. ${h}`});ps.filter(Boolean).forEach(q=>B.push({k:'p',x:q}))};
+  const relMap={so:'son of',do:'daughter of',wo:'wife of',sp:'spouse of',ch:'child of'};
+  const scopeTxt=x.india?' in India':'';
+
+  B.push({k:'t',x:'LAST WILL AND TESTAMENT'});
+  B.push({k:'p',x:`I, ${valOr(m.name).toUpperCase()}, ${relMap[m.relType]||'son / daughter / spouse of'} ${valOr(m.relName)}, aged ${valOr(m.age)} years, ${S.scope.faith&&lw!=='sma'?S.scope.faith+' by religion, ':''}residing at ${valOr(m.addr).replace(/[,\s]*\n\s*/g,', ')}, declare this to be my last Will and Testament, executed at ${BL} (place) on ${BL} (date).`});
+
+  C('Revocation of Prior Wills',x.india?'I revoke all earlier Wills and codicils made by me strictly insofar as they relate to my property situated in India. This Will does not revoke or affect any separate Will made, or to be made, by me for property situated outside India.':'I hereby revoke all earlier Wills, codicils and testamentary dispositions made by me. This is my last Will.');
+
+  C('Sound Mind & Voluntary Execution','I am an adult of sound disposing mind and memory. I make this Will voluntarily, of my own free will, without coercion, fraud or undue influence from any person, and with full understanding of its contents.');
+
+  const fam=ppl().filter(p=>['wife','husband','son','daughter','mother','father'].includes(p.rel));
+  if(fam.length)C('My Family','For clarity of record, my immediate family consists of: '+fam.map((p,i)=>`(${AL[i]}) ${whoFull(p)}${p.minor?' [minor]':''}`).join('; ')+'.');
+
+  if(clean(r.exec)){
+    const exP=S.people.find(p=>norm(p.name)===norm(r.exec)),ex2P=S.people.find(p=>clean(r.exec2)&&norm(p.name)===norm(r.exec2));
+    const exTxt=`${exP?who(exP):clean(r.exec)}${clean(r.execAddr)?', '+clean(r.execAddr):''}`;
+    const ex2Txt=clean(r.exec2)?` If ${clean(r.exec)} is unable or unwilling to act or continue, I appoint ${ex2P?who(ex2P):clean(r.exec2)}${clean(r.exec2Addr)?', '+clean(r.exec2Addr):''} as Alternate Executor.`:'';
+    C('Appointment of Executor',`I appoint ${exTxt} as Executor of this Will.${ex2Txt} My Executor shall administer my estate in accordance with applicable law, need not furnish security unless required by a court, and is authorised to take all lawful steps required to carry out this Will.`);
+  }
+  const E=clean(r.exec)?'My Executor':'The person lawfully administering my estate';
+
+  C('Scope of Disposable Property',`This Will disposes only of my legally disposable property and interests${scopeTxt}, movable and immovable, that I own or am entitled to at my death, including property acquired after the date of this Will.${!S.gen&&S.assets.some(a=>clean(a.desc))?' The Schedule at the end lists my principal assets as of today for convenience only; any asset omitted or later acquired is still governed by this Will.':''}`,`Where I hold property jointly with others${lw==='hsa'?', or hold an undivided share in a Hindu Undivided Family (HUF) or ancestral property under Section 30 of the Hindu Succession Act, 1956':''}, this Will disposes of my legally disposable share only and does not affect any other person’s interest.`);
+
+  C('Debts, Funeral Expenses & Taxes',`${E} shall first pay my funeral expenses, lawful debts, estate administration expenses and any taxes legally payable from my estate before distributing the balance.`);
+
+  const gs=validGifts();
+  if(gs.length){
+    C('Specific Gifts','I give my legally disposable interest in the following specific assets absolutely: '+gs.map((g,i)=>`(${AL[i]}) ${clean(g.what)} to ${whoFull(P(g.to))}`).join('; ')+'.','If any specific asset no longer belongs to me at my death, that gift shall lapse and no cash or replacement gift is intended. If a named recipient does not survive me (or, if an organisation, no longer exists and cannot lawfully take), that gift shall fall into my residuary estate.');
+  }
+
+  const rest=gs.length?`all the rest, residue and remainder of my legally disposable property${scopeTxt}`:`all of my legally disposable property${scopeTxt}`;
+  if(pl.mode==='simple'){
+    const f=P(pl.first),bk=pl.backup.map(P).filter(p=>p&&clean(p.name)&&p.id!==pl.first);
+    let body=f?`I give ${rest} to ${whoFull(f)} absolutely.`:`I give ${rest} to ${BL} absolutely.`;
+    if(f&&bk.length){
+      body+=` If ${f.rel==='charity'?clean(f.name)+' no longer exists':clean(f.name)+' does not survive me'}, I give the same to ${andList(bk.map(whoFull))}${bk.length>1?' in equal shares':''} absolutely.${bk.length>1?' If any of those backup beneficiaries does not survive me, their share shall be divided equally among the surviving backup beneficiaries.':''}`;
+    }else if(f){
+      body+=` This gift is conditional on ${clean(f.name)} surviving me; if it fails, it shall devolve under applicable intestacy law.`;
+    }
+    C(gs.length?'Residuary Estate':'Disposition of My Estate',body);
+  }else{
+    const sl=shareList();
+    let lapseTxt='';
+    if(pl.lapse==='kids')lapseTxt='If any named individual beneficiary does not survive me, that beneficiary’s share shall pass to his or her surviving children in equal shares; failing which, it shall be divided among the remaining surviving residuary beneficiaries in proportion to their shares.';
+    else if(pl.lapse==='oth')lapseTxt='Each gift is conditional on the beneficiary surviving me (or, for an organisation, existing and being legally able to take). Notwithstanding any default anti-lapse rule, no automatic substitution by descendants is intended; any failed share shall be divided among the remaining surviving residuary beneficiaries in proportion to their shares.';
+    else if(pl.lapse==='named'&&P(pl.fallback))lapseTxt=`Each gift is conditional on the beneficiary surviving me. Notwithstanding any default anti-lapse rule, no automatic substitution by descendants is intended; any failed share shall pass instead to ${whoFull(P(pl.fallback))} absolutely, failing which it shall devolve under applicable intestacy law.`;
+    else lapseTxt='Each gift is conditional on the beneficiary surviving me. Notwithstanding any default anti-lapse rule, any failed residuary share shall devolve under applicable intestacy law.';
+    C(gs.length?'Residuary Estate':'Disposition of My Estate',`I give ${rest} in the following shares: `+(sl.length?sl.map((s,i)=>`(${AL[i]}) ${s[1]}% to ${whoFull(s[0])}`).join('; '):BL)+'.',lapseTxt);
+  }
+
+  C('Beneficiaries Under 18',`If any beneficiary entitled under this Will is a minor (under 18 years) at my death, ${clean(r.exec)?'my Executor':'that minor’s lawful guardian'} shall hold and manage that share for the minor’s maintenance, education and welfare until he or she attains the age of 18 years.`);
+
+  const mk=minorKids(),sp=ppl().find(p=>p.rel==='wife'||p.rel==='husband');
+  if(mk.length&&clean(r.guard)){
+    C('Guardianship of Minor Children',(sp?`If ${who(sp)} does not survive me or is unable to act, I appoint `:'I appoint ')+`${clean(r.guard)} as testamentary guardian of my minor ${mk.length>1?'children':'child'}, ${andList(mk.map(p=>clean(p.name)))}.`+(clean(r.guard2)?` If ${clean(r.guard)} is unable or unwilling to act, I appoint ${clean(r.guard2)} as Alternate Guardian.`:''));
+  }
+
+  C('Nominees & Joint Holders','Any nominee or surviving joint holder of my bank accounts, deposits, demat holdings, mutual funds or other assets shall receive the same as a trustee for the persons entitled under this Will, except where statute expressly confers beneficial ownership on the nominee (such as a qualifying beneficial nomination under Section 39(7) of the Insurance Act, 1938).');
+
+  if(clean(x.excl))C('Deliberate Exclusion',`I have intentionally made no provision in this Will for ${clean(x.excl)}${clean(x.why)?', because '+clean(x.why).replace(/[.\s]+$/,''):''}. This is my considered decision.`);
+  if(x.digital)C('Digital Accounts & Records',`${E} is authorised to access, preserve, manage or close my email, cloud and online accounts and deal with digital assets as part of my estate, using instructions kept separately from this Will.`);
+  if(m.reads==='n')C('Read Over & Explained',`This Will has been read over and explained to me in ${valOr(m.readLang)} by an independent person who is not a beneficiary, in the presence of the attesting witnesses, and I have fully understood and approved its contents.`);
+
+  B.push({k:'p',x:'IN WITNESS WHEREOF, I have signed this Will on the date and at the place written above, in the presence of the two attesting witnesses named below, each of whom has signed in my presence. This Will consists of ______ pages and I have signed every page.'});
+  B.push({k:'s',x:`Signature / Mark of Testator: ${BL}\nFull Name: ${valOr(m.name).toUpperCase()}\nPlace: _____________________   Date: _____________________`});
+  if(m.reads==='n')B.push({k:'s',x:`Read over & explained in ${valOr(m.readLang)} by (independent adult):\nName: ${BL}   Signature: ${BL}`});
+
+  B.push({k:'h',x:'ATTESTATION BY TWO INDEPENDENT WITNESSES'});
+  const pron=m.relType==='so'?'his':(m.relType==='do'||m.relType==='wo')?'her':'his / her';
+  B.push({k:'p',x:`The Testator signed (or personally acknowledged ${pron} signature/mark on) this Will in our presence. At ${pron} request and in ${pron} presence, each of us has signed below as an attesting witness. Neither of us is a beneficiary (nor the spouse of a beneficiary) under this Will.`});
+  for(const [i,w] of [[1,r.w1],[2,r.w2]]){
+    B.push({k:'s',x:`Witness ${i}\nSignature: ${BL}   Date: _______________\nFull Name: ${valOr(w)}\nFather’s / Husband’s Name: ${BL}\nAge: ________   Occupation: ${BL}\nAddress: ${BL}${BL}`});
+  }
+  if(r.doc){
+    B.push({k:'h',x:'MEDICAL PRACTITIONER’S FITNESS CERTIFICATE (SAME DAY)'});
+    const subj=m.relType==='so'?'He':(m.relType==='do'||m.relType==='wo')?'She':'He / She';
+    B.push({k:'p',x:`I have personally examined ${valOr(m.name)} today. In my clinical opinion, ${subj.toLowerCase()} is alert, oriented, of sound disposing mind, understands the nature and effect of making a Will, and is fit to execute this Will.`});
+    B.push({k:'s',x:`Doctor’s Signature & Stamp: ${BL}   Date: _______________\nDoctor’s Name: ${BL}\nMedical Registration No.: ${BL}`});
+  }
+  const sched=S.gen?[]:S.assets.filter(a=>clean(a.desc));
+  if(sched.length){
+    B.push({k:'h',x:'SCHEDULE OF PRINCIPAL ASSETS (FOR REFERENCE ONLY)'});
+    sched.forEach((a,i)=>{
+      const ty=AT.find(q=>q[0]===a.type);
+      B.push({k:'p',x:`${i+1}. ${clean(a.desc)} — ${ty?ty[1][0]:'Asset'}${a.own!=='sole'?' ('+OWN[a.own][0]+')':''}`});
+    });
+  }
+  return B;
+}
+
+function buildLawyerBrief(){
+  const a=audit();
+  return [
+    'PRIVATE LAWYER BRIEF — NOT A WILL (DO NOT SIGN AS A WILL)',
+    `Prepared: ${new Date().toLocaleDateString('en-IN')}`,
+    '',
+    '1. TESTATOR & LEGAL ROUTE',
+    `Name: ${clean(S.me.name)||'—'} (${S.me.relType} ${clean(S.me.relName)||'—'}), Age: ${clean(S.me.age)||'—'}`,
+    `Address: ${clean(S.me.addr)||'—'}`,
+    `Religion / Law: ${S.scope.faith||'—'} | Region: ${S.scope.region} | Marital status: ${S.scope.mar||'—'}`,
+    `English reading comfort: ${S.me.reads==='n'?'No (needs '+clean(S.me.readLang)+')':'Yes'}`,
+    `Family context (private note): ${clean(S.me.familyNote)||'—'}`,
+    `Hard flags: ${HARD_FLAGS.filter(([k])=>S.scope.hard[k]).map(x=>x[1][0]).join('; ')||'None'}`,
+    `Advisory flags: ${ADV_FLAGS.filter(([k])=>S.scope.adv[k]).map(x=>x[1][0]).join('; ')||'None'}`,
+    '',
+    '2. FAMILY & BENEFICIARIES',
+    ...(ppl().length?ppl().map(p=>`• ${p.name} — ${p.rel}${p.desc?' ('+p.desc+')':''}${p.minor?' [MINOR]':''}`):['• None listed']),
+    '',
+    '3. ASSETS & SPECIFIC GIFTS',
+    ...(S.gen?['• General Will (no schedule listed)']:S.assets.filter(x=>clean(x.desc)).map((x,i)=>`• ${i+1}. ${x.desc} [${x.own}]`)),
+    ...(validGifts().length?['Specific gifts:',...validGifts().map(g=>`  - ${g.what} → ${P(g.to)?.name} (owned confirmed: ${g.owned})`)]:['Specific gifts: None']),
+    '',
+    '4. DISTRIBUTION WISHES & ROLES',
+    S.plan.mode==='simple'?`Simple: 100% to ${P(S.plan.first)?.name||'—'}; Backup: ${S.plan.backup.map(id=>P(id)?.name).filter(Boolean).join(', ')||'None'}`:`Shares: ${shareList().map(x=>`${x[0].name} (${x[1]}%)`).join(', ')||'—'} | Lapse rule: ${S.plan.lapse}${S.plan.lapse==='named'?' → '+(P(S.plan.fallback)?.name||'—'):''}`,
+    `Executor: ${clean(S.roles.exec)||'—'} (${clean(S.roles.execAddr)||'—'}) | Alternate: ${clean(S.roles.exec2)||'—'}`,
+    `Guardian (if minor kids): ${clean(S.roles.guard)||'—'} | Backup: ${clean(S.roles.guard2)||'—'}`,
+    `Exclusion note: ${clean(S.extra.excl)?S.extra.excl+' — '+S.extra.why:'None'}`,
+    `India-only scope: ${S.extra.india?'Yes':'No'} | Digital accounts: ${S.extra.digital?'Yes':'No'} | Doctor note: ${S.roles.doc?'Yes':'No'}`,
+    '',
+    '5. FLAGGED LEGAL ISSUES FOR COUNSEL REVIEW',
+    ...(a.length?a.map(x=>`[${x.lv.toUpperCase()}] ${x.t[0]} — ${x.d[0]}`):['None flagged; independent legal review still advised.'])
+  ].join('\n');
+}
+
+function buildHandover(){
+  const h=S.handover;
+  return [
+    'PRIVATE WILL HANDOVER SHEET — NOT PART OF THE WILL',
+    `Date: ${new Date().toLocaleDateString('en-IN')}`,
+    '',
+    `Testator: ${clean(S.me.name)||'________________'}`,
+    `Primary Executor: ${clean(S.roles.exec)||'________________'} ${clean(S.roles.execAddr)?'('+clean(S.roles.execAddr)+')':''}`,
+    `Alternate Executor: ${clean(S.roles.exec2)||'________________'}`,
+    `Where the signed original Will is stored: ${clean(h.location)||'________________'}`,
+    `Trusted adviser / lawyer / CA contact: ${clean(h.contact)||'________________'}`,
+    `Next scheduled review date: ${clean(h.reviewDate)||'________________'}`,
+    '',
+    'EXECUTION & HANDOVER CHECKLIST (SELF-REPORTED)',
+    ...[...SIGN.p,...SIGN.s,...SIGN.h].map(([k,l])=>`${S.sign[k]?'[x]':'[ ]'} ${l[0]}`),
+    '',
+    'AFTER-DEATH REMINDER FOR EXECUTOR',
+    '1. Locate the signed original Will and obtain certified copies of the Death Certificate.',
+    '2. Do NOT use the deceased’s UPI, cards or net banking. Secure assets & verify liabilities.',
+    '3. Present original/attested Will with institution claim forms (mandatory probate under Sec 213 ISA was abolished in Dec 2025, though court probate remains advisable if contested).',
+    '4. File final Income Tax return as Legal Heir (Representative Assessee) and distribute balance after settling lawful debts.',
+    '',
+    'Note: Keep passwords, PINs and crypto seed phrases OUT of the Will and this sheet.'
+  ].join('\n');
+}
+
+/* ---------- Zero-Library Word (.docx) Generator (with Page X of Y + Signature Footer!) ---------- */
+function crc32(u){let c=~0;for(let i=0;i<u.length;i++){c^=u[i];for(let k=0;k<8;k++)c=c&1?(c>>>1)^0xEDB88320:c>>>1}return(~c)>>>0}
+function makeZip(files){
+  const enc=new TextEncoder(),parts=[],cd=[];let off=0;
+  const u16=n=>[n&255,n>>>8&255],u32=n=>[n&255,n>>>8&255,n>>>16&255,n>>>24&255];
+  for(const [name,content] of files){
+    const nm=enc.encode(name),d=enc.encode(content),crc=crc32(d);
+    const lh=new Uint8Array([80,75,3,4,...u16(20),...u16(0x800),...u16(0),...u16(0),...u16(0x21),...u32(crc),...u32(d.length),...u32(d.length),...u16(nm.length),...u16(0)]);
+    parts.push(lh,nm,d);
+    cd.push(new Uint8Array([80,75,1,2,...u16(20),...u16(20),...u16(0x800),...u16(0),...u16(0),...u16(0x21),...u32(crc),...u32(d.length),...u32(d.length),...u16(nm.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(off)]),nm);
+    off+=lh.length+nm.length+d.length;
+  }
+  const cdLen=cd.reduce((s,q)=>s+q.length,0);
+  const end=new Uint8Array([80,75,5,6,...u16(0),...u16(0),...u16(files.length),...u16(files.length),...u32(cdLen),...u32(off),...u16(0)]);
+  return new Blob([...parts,...cd,end],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+}
+function buildDocx(blocks){
+  const W='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"',X='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  const xe=q=>String(q).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  const run=(tx,b,sz)=>`<w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>${b?'<w:b/>':''}<w:sz w:val="${sz||24}"/></w:rPr><w:t xml:space="preserve">${xe(tx)}</w:t></w:r>`;
+  const para=(tx,o={})=>`<w:p><w:pPr>${o.keep?'<w:keepNext/>':''}<w:spacing w:before="${o.before||0}" w:after="${o.after==null?160:o.after}" w:line="${o.line||330}" w:lineRule="auto"/><w:jc w:val="${o.jc||'both'}"/></w:pPr>${run(tx,o.b,o.sz)}</w:p>`;
+  let body='';
+  for(const b of blocks){
+    if(b.k==='t')body+=para(b.x,{b:1,sz:30,jc:'center',after:280});
+    else if(b.k==='h')body+=para(b.x,{b:1,keep:1,before:180,after:80,jc:'left'});
+    else if(b.k==='s'){const ls=b.x.split('\n');ls.forEach((l,i)=>body+=para(l,{jc:'left',before:i?0:240,after:i===ls.length-1?200:110,line:380,keep:i<ls.length-1}))}
+    else body+=para(b.x);
+  }
+  const fld=c=>`<w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> ${c} </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r>${run('1',0,20)}<w:r><w:fldChar w:fldCharType="end"/></w:r>`;
+  return makeZip([
+   ['[Content_Types].xml',X+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/></Types>'],
+   ['_rels/.rels',X+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
+   ['word/document.xml',X+`<w:document ${W} xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><w:body>${body}<w:sectPr><w:footerReference w:type="default" r:id="rId1"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1700" w:left="1440" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>`],
+   ['word/_rels/document.xml.rels',X+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/></Relationships>'],
+   ['word/footer1.xml',X+`<w:ftr ${W}><w:p><w:pPr><w:tabs><w:tab w:val="right" w:pos="9026"/></w:tabs></w:pPr>${run("Testator's signature: ______________________",0,20)}<w:r><w:tab/></w:r>${run('Page ',0,20)}${fld('PAGE')}${run(' of ',0,20)}${fld('NUMPAGES')}</w:p></w:ftr>`]
+  ]);
+}
+
+/* ---------- AES-256-GCM Encryption (PBKDF2 600,000 + AAD) ---------- */
+const encT=new TextEncoder(),decT=new TextDecoder();
+const b64=a=>{let s='';for(let i=0;i<a.length;i+=8192)s+=String.fromCharCode(...a.subarray(i,i+8192));return btoa(s)};
+const un64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const hasCrypto=()=>!!globalThis.crypto?.subtle;
+const hasSaved=()=>{try{return !!localStorage.getItem(KEY)}catch{return false}};
+async function derive(pass,salt){
+  const base=await crypto.subtle.importKey('raw',encT.encode(pass),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+}
+async function sealState(obj,pass){
+  const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+  const k=await derive(pass,salt);
+  const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:AAD},k,encT.encode(JSON.stringify(obj))));
+  return {format:'my-will-india-v3',kdf:'PBKDF2-SHA256',iterations:600000,cipher:'AES-256-GCM',salt:b64(salt),iv:b64(iv),data:b64(ct)};
+}
+async function openState(env,pass){
+  if(!env||env.format!=='my-will-india-v3'||env.iterations!==600000||typeof env.data!=='string'||env.data.length>5e6)throw Error('Unsupported or oversized backup.');
+  const salt=un64(env.salt),iv=un64(env.iv);
+  if(salt.length!==16||iv.length!==12)throw Error('Invalid encryption metadata.');
+  const k=await derive(pass,salt);
+  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv,additionalData:AAD},k,un64(env.data));
+  return normalizeState(JSON.parse(decT.decode(plain)));
+}
+function normalizeState(o){
+  const b=empty();if(!o||typeof o!=='object')return b;
+  const str=(v,n=500)=>typeof v==='string'?v.slice(0,n):'';
+  b.lang=o.lang==='hi'?'hi':'en';
+  b.theme=['auto','light','dark'].includes(o.theme)?o.theme:'auto';
+  b.demo=!!o.demo;
+  if(o.scope&&typeof o.scope==='object'){
+    b.scope.faith=FAITH.some(f=>f[0]===o.scope.faith)?o.scope.faith:'';
+    b.scope.region=['in','goa','uk','nri'].includes(o.scope.region)?o.scope.region:'in';
+    b.scope.adult=['yes','no','unsure'].includes(o.scope.adult)?o.scope.adult:'yes';
+    b.scope.free=['yes','no','unsure'].includes(o.scope.free)?o.scope.free:'yes';
+    b.scope.mar=['','m','s','w','d'].includes(o.scope.mar)?o.scope.mar:'';
+    b.scope.ack=!!o.scope.ack;
+    HARD_FLAGS.forEach(([k])=>{b.scope.hard[k]=!!o.scope.hard?.[k]});
+    ADV_FLAGS.forEach(([k])=>{b.scope.adv[k]=!!o.scope.adv?.[k]});
+  }
+  if(o.me&&typeof o.me==='object'){
+    for(const k of ['name','relName','age','addr','readLang','familyNote'])b.me[k]=str(o.me[k]);
+    b.me.relType=['so','do','wo','sp','ch'].includes(o.me.relType)?o.me.relType:'so';
+    b.me.reads=o.me.reads==='n'?'n':'y';
+  }
+  if(Array.isArray(o.people))b.people=o.people.slice(0,40).map(p=>({id:str(p?.id,30)||uid(),name:str(p?.name,120),rel:REL.some(r=>r[0]===p?.rel)?p.rel:'relative',desc:str(p?.desc,160),minor:!!p?.minor}));
+  b.gen=!!o.gen;
+  if(Array.isArray(o.assets))b.assets=o.assets.slice(0,50).map(a=>({id:str(a?.id,30)||uid(),type:AT.some(q=>q[0]===a?.type)?a.type:'other',desc:str(a?.desc,300),own:OWN[a?.own]?a.own:'sole'}));
+  if(Array.isArray(o.gifts))b.gifts=o.gifts.slice(0,25).map(g=>({what:str(g?.what,240),to:b.people.some(p=>p.id===g?.to)?g.to:'',owned:!!g?.owned}));
+  if(o.plan&&typeof o.plan==='object'){
+    b.plan.mode=o.plan.mode==='shares'?'shares':'simple';
+    b.plan.first=b.people.some(p=>p.id===o.plan.first)?o.plan.first:'';
+    b.plan.backup=Array.isArray(o.plan.backup)?o.plan.backup.filter(id=>b.people.some(p=>p.id===id)):[];
+    b.plan.lapse=['kids','oth','named','intestacy'].includes(o.plan.lapse)?o.plan.lapse:'kids';
+    b.plan.fallback=b.people.some(p=>p.id===o.plan.fallback)?o.plan.fallback:'';
+    if(o.plan.shares&&typeof o.plan.shares==='object')for(const p of b.people)if(o.plan.shares[p.id]!==undefined)b.plan.shares[p.id]=str(String(o.plan.shares[p.id]),10);
+  }
+  if(o.roles&&typeof o.roles==='object'){for(const k of ['exec','execAddr','exec2','exec2Addr','guard','guard2','w1','w2'])b.roles[k]=str(o.roles[k],200);b.roles.doc=!!o.roles.doc}
+  if(o.extra&&typeof o.extra==='object'){b.extra.excl=str(o.extra.excl,160);b.extra.why=str(o.extra.why,260);b.extra.digital=!!o.extra.digital;b.extra.india=!!o.extra.india}
+  b.reviewed=!!o.reviewed;
+  if(o.sign&&typeof o.sign==='object')for(const [k] of [...SIGN.p,...SIGN.s,...SIGN.h])if(o.sign[k])b.sign[k]=true;
+  if(o.handover&&typeof o.handover==='object'){b.handover.location=str(o.handover.location,220);b.handover.contact=str(o.handover.contact,260);b.handover.reviewDate=/^\d{4}-\d{2}-\d{2}$/.test(o.handover.reviewDate||'')?o.handover.reviewDate:''}
+  return b;
+}
+
+/* ---------- UI Builders ---------- */
+const seg=(path,opts,val,lab)=>`<div class="seg" role="group" aria-label="${esc(lab||'')}"><button hidden></button>${opts.map(([v,l])=>`<button type="button" data-set="${path}" data-v="${esc(v)}" aria-pressed="${val===v}">${esc(l)}</button>`).join('')}</div>`.replace('<button hidden></button>','');
+const fld=(lab,inner,small)=>`<label class="fld"><span>${esc(lab)}</span>${inner}${small?`<small>${esc(small)}</small>`:''}</label>`;
+const inp=(path,val,o={})=>`<input class="t" data-f="${path}" value="${esc(val)}" ${o.type?`type="${o.type}"`:''} ${o.list?`list="${o.list}"`:''} ${o.ph?`placeholder="${esc(o.ph)}"`:''} autocomplete="off"${o.rr?' data-rr="1"':''}>`;
+const ck=(path,on,lab,affects=true)=>`<label class="ck"><input type="checkbox" data-f="${path}" data-rr="1"${affects?'':' data-noinv="1"'} ${on?'checked':''}><span>${esc(lab)}</span></label>`;
+
+function stageShell(idx,inner){
+  const s=ST[idx];
+  return `<div class="shead"><span class="k">${S.lang==='hi'?'चरण':'Stage'} ${idx+1} / 6</span><h2>${esc(L(s.n))}</h2></div>
+  <div class="guide">${['why','what','how','when'].map((k,j)=>`<details class="tg"><summary>${esc(t(k))}</summary><p>${esc(L(s.g[j]))}</p></details>`).join('')}</div>
+  ${inner}
+  <div class="navb">
+    <button type="button" class="btn2" data-go="${idx?ST[idx-1].id:'home'}">← ${esc(t('back'))}</button>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button type="button" class="btn2" data-modal="save">${esc(S.lang==='hi'?'एन्क्रिप्टेड सेव':'Save checkpoint')}</button>
+      ${idx<5?`<button type="button" class="btn" data-go="${ST[idx+1].id}">${esc(t('nextB'))}: ${esc(L(ST[idx+1].short))} →</button>`:`<button type="button" class="btn" data-go="home">${esc(t('home'))}</button>`}
+    </div>
+  </div>`;
+}
+
+/* ---------- Views ---------- */
+function vHome(){
+  const d=stageDone(),nx=d.indexOf(false),hi=S.lang==='hi';
+  return `
+  <section class="hero">
+    <div>
+      <p style="font-size:13px;font-weight:700;color:var(--accent);margin-bottom:8px">${esc(t('tag'))}</p>
+      <h1>${esc(t('h1'))}</h1>
+      <p class="lead">${esc(t('intro'))}</p>
+      <div class="hero-acts">
+        <button type="button" class="btn" data-go="${nx<0?'draft':ST[nx].id}">${nx<0?(hi?'मसौदा देखें':'View ready Will'):(d.some(Boolean)||clean(S.me.name)?`${t('cont')} ${nx+1}`:t('start'))} →</button>
+        <button type="button" class="btn2" data-act="demo">${esc(t('demo'))}</button>
+        ${hasSaved()?`<button type="button" class="btn2" data-modal="restore-local">${hi?'सेव किया मसौदा खोलें':'Resume encrypted save'}</button>`:''}
+      </div>
+    </div>
+    <div class="path">
+      ${ST.map((s,i)=>`<button type="button" data-go="${s.id}" class="${d[i]?'ok':i===nx?'nx':''}">
+        <span class="rail"><span class="dot">${d[i]?'✓':i+1}</span><span class="ln"></span></span>
+        <span><b>${esc(L(s.n))}</b><span class="d">${esc(L(s.d))}</span></span>
+        <span class="pill ${d[i]?'g':i===nx?'b':'n'}">${esc(d[i]?t('done'):i===nx?t('next'):t('later'))}</span>
+      </button>`).join('')}
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="shead"><h2>${esc(t('factsH'))}</h2><p class="mut">${esc(t('factsS'))}</p></div>
+    <div class="two">${FACTS.map(f=>`<details class="tg"><summary>${esc(L(f[0]))}</summary><p>${esc(L(f[1]))}</p></details>`).join('')}</div>
+  </section>
+
+  <section class="card">
+    <div class="row"><h3>${esc(t('srcH'))}</h3><button type="button" class="btn2 btn-sm danger" data-act="fresh">${hi?'नया ख़ाली मसौदा':'Start fresh'}</button></div>
+    <div class="two">${SOURCES.map(([n,d,u])=>`<div class="subcard" style="padding:10px"><a href="${u}" target="_blank" rel="noopener noreferrer"><b>${esc(n)}</b></a><small>${esc(d)}</small></div>`).join('')}</div>
+  </section>`;
+}
+
+function vScope(){
+  const sc=S.scope,hi=S.lang==='hi',hard=hasHardGate();
+  return stageShell(0,`
+  <div class="card">
+    <div class="fld"><span class="lab">${hi?'धर्म / लागू क़ानून':'Religion (determines applicable succession law)'}</span>${seg('scope.faith',FAITH.map(f=>[f[0],hi?f[1]:f[0]]),sc.faith,'Religion')}</div>
+    <div class="fld"><span class="lab">${hi?'आप कहाँ रहते हैं?':'Residence / Domicile'}</span>${seg('scope.region',[['in',hi?'भारत (अन्य राज्य)':'India (other states)'],['goa',hi?'गोवा':'Goa'],['uk',hi?'उत्तराखंड':'Uttarakhand'],['nri',hi?'भारत से बाहर (NRI)':'Outside India (NRI)']],sc.region,'Region')}</div>
+    <div class="two">
+      <div class="fld"><span class="lab">${hi?'क्या आपकी उम्र 18+ है?':'Are you at least 18 years old?'}</span>${seg('scope.adult',[['yes',t('yes')],['no',t('no')],['unsure',t('uns')]],sc.adult,'Adult')}</div>
+      <div class="fld"><span class="lab">${hi?'क्या आप स्वस्थ मन और स्वतंत्र इच्छा से बना रहे हैं?':'Sound mind & acting completely freely?'}</span>${seg('scope.free',[['yes',t('yes')],['no',t('no')],['unsure',t('uns')]],sc.free,'Free will')}</div>
+    </div>
+    <div class="fld"><span class="lab">${hi?'वैवाहिक स्थिति':'Marital status'}</span>${seg('scope.mar',[['m',hi?'विवाहित':'Married'],['s',hi?'अविवाहित':'Single'],['w',hi?'विधवा/विधुर':'Widowed'],['d',hi?'तलाक़शुदा':'Divorced']],sc.mar,'Marital status')}</div>
+  </div>
+  <div class="card">
+    <h3>${hi?'विशेषज्ञ-सलाह जांच (यदि कोई लागू हो तो वकील ब्रीफ़ बनेगा)':'Specialist-Lawyer Gate (triggers Lawyer Brief mode if ticked)'}</h3>
+    ${HARD_FLAGS.map(([k,l])=>ck(`scope.hard.${k}`,sc.hard[k],L(l))).join('')}
+    <h3 style="margin-top:6px">${hi?'अतिरिक्त संदर्भ (सामान्य वसीयत में सुरक्षित धारा जोड़ी जाएगी)':'Additional context (handled with specific protective clauses)'}</h3>
+    ${ADV_FLAGS.map(([k,l])=>ck(`scope.adv.${k}`,sc.adv[k],L(l))).join('')}
+    ${ck('scope.ack',sc.ack,hi?'मैंने ऊपर के सभी बिंदु पढ़ लिए हैं और समझता/समझती हूँ कि जटिल मामलों में वकील की सलाह ज़रूरी है।':'I have reviewed these items and understand this is a drafting tool, not legal advice.')}
+    <div class="banner ${!scopeOk()?'':hard?'warn':'ok'}">${!scopeOk()?(hi?'आगे का मार्ग देखने के लिए ऊपर के विकल्प चुनें।':'Complete the fields and confirmation above to see your route.'):hard?(hi?'वकील ब्रीफ़ मार्ग: आप अपनी सभी इच्छाएँ व्यवस्थित कर सकते हैं और वकील के लिए ब्रीफ़ प्रिंट कर सकते हैं। सामान्य वसीयत डाउनलोड लॉक रहेगा।':'Specialist Lawyer Brief route: continue filling your wishes to export a structured brief for counsel. Standard execution Will is locked for safety.'):(hi?'सामान्य भारतीय वसीयत मार्ग: आप तैयार Word (.docx) और प्रिंट मसौदे के लिए आगे बढ़ सकते हैं।':'Ordinary Indian Will route: you can proceed to a complete unsigned draft (.docx & print), subject to final audit checks.')}</div>
+  </div>`);
+}
+
+function vYou(){
+  const m=S.me,hi=S.lang==='hi';
+  return stageShell(1,`
+  <div class="card">
+    ${fld(hi?'आपका पूरा कानूनी नाम':'Your full legal name',inp('me.name',m.name,{ph:'e.g. Asha Kiran Deshmukh'}),hi?'जैसा आधिकारिक रिकॉर्ड पर है — आधार या PAN नंबर न डालें':'As on official records — never enter Aadhaar or PAN numbers')}
+    <div class="fld"><span class="lab">${hi?'संबंध और पिता/पति/पत्नी का नाम':'Relation & parent / spouse name'}</span>
+      ${seg('me.relType',[['so',hi?'पुत्र (Son of)':'Son of'],['do',hi?'पुत्री (Daughter of)':'Daughter of'],['wo',hi?'पत्नी (Wife of)':'Wife of'],['sp',hi?'जीवनसाथी (Spouse of)':'Spouse of'],['ch',hi?'संतान (Child of)':'Child of']],m.relType,'Relation')}
+      ${inp('me.relName',m.relName,{ph:hi?'पिता / पति / पत्नी का पूरा नाम':'Father’s, husband’s or spouse’s full name'})}
+    </div>
+    <div class="two">
+      ${fld(hi?'उम्र (वर्ष)':'Age (years)',inp('me.age',m.age,{type:'number',ph:'e.g. 62'}))}
+      <div class="fld"><span class="lab">${hi?'क्या आप अंग्रेज़ी आराम से पढ़ लेते हैं?':'Can you read English comfortably?'}</span>
+        ${seg('me.reads',[['y',t('yes')],['n',t('no')]],m.reads,'Reads English')}
+        ${m.reads==='n'?inp('me.readLang',m.readLang,{ph:hi?'किस भाषा में पढ़कर समझाया जाए (जैसे हिंदी / गुजराती)':'Language it will be explained in (e.g. Hindi / Gujarati)'}):''}
+      </div>
+    </div>
+    ${fld(hi?'वर्तमान निवास का पूरा पता':'Full residential address',`<textarea class="t" data-f="me.addr" placeholder="House/Flat, Society, City, State, PIN">${esc(m.addr)}</textarea>`)}
+    ${fld(hi?'निजी पारिवारिक संदर्भ (वैकल्पिक — सामान्य वसीयत में नहीं छपेगा)':'Private family note (optional — included in Lawyer Brief only, not printed in ordinary Will)',`<textarea class="t" data-f="me.familyNote" placeholder="e.g. dependants, prior marriage, special care needs">${esc(m.familyNote)}</textarea>`)}
+  </div>
+
+  <div class="card">
+    <h3>${hi?'आपका परिवार और लाभार्थी':'Your family & beneficiaries'}</h3>
+    <small>${hi?'पति/पत्नी, बच्चे और माता-पिता को भी जोड़ें, भले उन्हें कुछ न मिलना हो — इससे वसीयत सुरक्षित रहती है।':'Add close family (spouse, children, parents) even if they receive nothing — plus any friends or charities you wish to include.'}</small>
+    ${S.people.map((p,i)=>`<div class="prow">
+      <div class="w2">${inp(`people.${i}.name`,p.name,{ph:hi?'पूरा नाम / संस्था':'Full name / charity'})}</div>
+      <select class="t" data-f="people.${i}.rel" data-rr="1">${REL.map(r=>`<option value="${r[0]}" ${p.rel===r[0]?'selected':''}>${esc(relL(r[0]))}</option>`).join('')}</select>
+      ${inp(`people.${i}.desc`,p.desc,{ph:hi?'शहर / पहचान (वैकल्पिक)':'City / ID note (optional)'})}
+      <label class="ck" style="padding:0"><input type="checkbox" data-f="people.${i}.minor" data-rr="1" ${p.minor?'checked':''}><span>${hi?'18 से कम':'Under 18'}</span></label>
+      <button type="button" class="x" data-rm="people" data-idx="${i}" aria-label="Remove">✕</button>
+    </div>`).join('')}
+    <div class="chips">${['wife','husband','son','daughter','mother','father','brother','sister','friend','charity'].map(r=>`<button type="button" class="chip add" data-addp="${r}">+ ${esc(relL(r))}</button>`).join('')}</div>
+  </div>`);
+}
+
+function vAssets(){
+  const hi=S.lang==='hi',pp=ppl();
+  const opts=sel=>`<option value="">${hi?'चुनें…':'Choose recipient…'}</option>`+pp.map(p=>`<option value="${p.id}" ${sel===p.id?'selected':''}>${esc(p.name)} (${esc(relL(p.rel))})</option>`).join('');
+  return stageShell(2,`
+  <div class="card">
+    <h3>${hi?'संपत्ति अनुसूची (वैकल्पिक)':'Asset Schedule (optional)'}</h3>
+    ${ck('gen',S.gen,hi?'सूची न बनाएँ — मेरी वसीयत वैसे भी मेरी सारी कानूनी संपत्ति पर लागू है।':'Keep it general: omit asset schedule (the Will still covers everything I own).')}
+    ${S.gen?'':`
+      ${S.assets.length?S.assets.map((a,i)=>{
+        const ty=AT.find(q=>q[0]===a.type)||AT[8];
+        return `<div class="subcard">
+          <div class="row"><strong>${esc(L(ty[1]))}</strong><button type="button" class="x" data-rm="assets" data-idx="${i}">✕</button></div>
+          ${inp(`assets.${i}.desc`,a.desc,{ph:ty[2]})}
+          ${seg(`assets.${i}.own`,[['sole',hi?'केवल मेरा':'Mine alone'],['joint',hi?'संयुक्त — मेरा हिस्सा':'Joint — my share'],...(lawCode()==='hsa'||!lawCode()?[['huf',hi?'HUF / पैतृक — मेरा हिस्सा':'HUF / ancestral — my share']]:[])],a.own,'Ownership')}
+        </div>`;
+      }).join(''):`<small>${hi?'अभी कोई संपत्ति सूचीबद्ध नहीं। नीचे से जोड़ें (खाता नंबर न लिखें)।':'No items listed yet. Tap below to add (no full account numbers).'}</small>`}
+      <div class="chips">${AT.map(a=>`<button type="button" class="chip add" data-adda="${a[0]}">+ ${esc(L(a[1]))}</button>`).join('')}</div>
+    `}
+  </div>
+
+  <div class="card">
+    <h3>${hi?'ख़ास उपहार (वैकल्पिक)':'Specific Gifts (optional)'}</h3>
+    <small>${hi?'किसी एक व्यक्ति को कोई एक ख़ास वस्तु (घर, गहने, वाहन) देना चाहें तो यहाँ जोड़ें; बाकी सब अगले चरण में बँटेगा।':'Give a particular item to a specific person; everything else follows your main residuary plan in Stage 4.'}</small>
+    ${S.gifts.map((g,i)=>`<div class="subcard">
+      <div class="row"><strong>${hi?'ख़ास उपहार':'Specific gift'} #${i+1}</strong><button type="button" class="x" data-rm="gifts" data-idx="${i}">✕</button></div>
+      <div class="two">
+        ${inp(`gifts.${i}.what`,g.what,{list:'dlA',ph:hi?'क्या (अस्पष्ट न हो)':'Unique asset description'})}
+        <select class="t" data-f="gifts.${i}.to" data-rr="1">${opts(g.to)}</select>
+      </div>
+      ${ck(`gifts.${i}.owned`,g.owned,hi?'मैं पुष्टि करता/करती हूँ कि यह कानूनी रूप से मेरी अपनी देने योग्य संपत्ति है।':'I confirm this is my legally disposable interest.')}
+    </div>`).join('')}
+    <div><button type="button" class="chip add" data-addg="1">+ ${hi?'ख़ास उपहार जोड़ें':'Add specific gift'}</button></div>
+    <small>${hi?'यदि मृत्यु के समय यह संपत्ति आपके पास नहीं रहती, तो इसके बदले नकद नहीं दिया जाएगा।':'If you no longer own a specific gift at death, no cash replacement applies.'}</small>
+  </div>`);
+}
+
+const PAL=['#165b4a','#b32017','#224088','#c98800','#7146a8','#b84870','#2c8a82','#7d5f32'];
+function shareVizHTML(){
+  const pl=S.plan;let rows=[];
+  if(pl.mode==='simple'){const f=P(pl.first);if(f&&clean(f.name))rows=[[f.name,100]]}
+  else rows=shareList().map(x=>[x[0].name,x[1]]);
+  if(!rows.length)return '';
+  const tot=rows.reduce((s,x)=>s+x[1],0)||1;
+  return `<div class="bar">${rows.map((x,i)=>`<i style="width:${100*x[1]/Math.max(tot,100)}%;background:${PAL[i%8]}"></i>`).join('')}</div><div class="leg">${rows.map((x,i)=>`<span><i style="background:${PAL[i%8]}"></i>${esc(x[0])} · ${x[1]}%</span>`).join('')}</div>`;
+}
+function shareTotHTML(){
+  const tt=shareTot(),ok=Math.abs(tt-100)<0.011;
+  return `<span class="tot ${ok?'good':'bad'}">${S.lang==='hi'?'कुल':'Total'}: ${tt}% ${ok?'✓':'(must be 100%)'}</span>`;
+}
+
+function vWishes(){
+  const hi=S.lang==='hi',pp=ppl(),pl=S.plan,r=S.roles,x=S.extra;
+  if(!pp.length)return stageShell(3,`<div class="card"><p>${hi?'पहले चरण 2 में लोगों को जोड़ें।':'Add at least one person in Stage 2 first.'}</p><div><button type="button" class="btn" data-go="you">← Stage 2</button></div></div>`);
+
+  const nonRes=pp.filter(p=>!shareList().some(s=>s[0].id===p.id));
+  return stageShell(3,`
+  <div class="card">
+    <h3>${hi?'मुख्य वितरण योजना (अवशेष संपत्ति)':'Main Distribution Plan (Residuary Estate)'}</h3>
+    ${seg('plan.mode',[['simple',hi?'सब कुछ एक व्यक्ति को':'Everything to one person'],['shares',hi?'हिस्सों में बाँटें (%)':'Divide by shares (%)']],pl.mode,'Mode')}
+    ${pl.mode==='simple'?`
+      <div class="fld"><span class="lab">${hi?'सब कुछ किसे मिले?':'Primary beneficiary (100%)'}</span>
+        <div class="chips">${pp.map(p=>`<button type="button" class="chip" data-set="plan.first" data-v="${p.id}" aria-pressed="${pl.first===p.id}">${esc(p.name)} · ${esc(relL(p.rel))}</button>`).join('')}</div>
+      </div>
+      ${P(pl.first)?`<div class="fld"><span class="lab">${hi?'वैकल्पिक व्यक्ति (यदि मुख्य व्यक्ति पहले न रहे — बराबर हिस्से)':'Backup beneficiary if they do not survive you (equal shares)'}</span>
+        <div class="chips">${pp.filter(p=>p.id!==pl.first).map(p=>`<button type="button" class="chip" data-tog="plan.backup" data-v="${p.id}" aria-pressed="${pl.backup.includes(p.id)}">${esc(p.name)} · ${esc(relL(p.rel))}</button>`).join('')||'<small>Add another person in Stage 2 for a backup.</small>'}</div>
+      </div>`:''}
+    `:`
+      ${pp.map(p=>`<div class="row" style="background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px">
+        <span><b>${esc(p.name)}</b> <small>· ${esc(relL(p.rel))}</small></span>
+        <input class="t" style="width:110px" type="number" inputmode="decimal" min="0" max="100" step="0.01" data-f="plan.shares.${p.id}" value="${esc(pl.shares[p.id]||'')}" placeholder="%">
+      </div>`).join('')}
+      <div class="row"><button type="button" class="btn2 btn-sm" data-act="eq">${hi?'बराबर बाँटें':'Split equally'}</button><span id="shTot">${shareTotHTML()}</span></div>
+      <div class="fld"><span class="lab">${hi?'यदि इनमें से कोई आपसे पहले न रहे, तो वह हिस्सा किसे जाए?':'If a residuary beneficiary does not survive you, their share goes to:'}</span>
+        ${seg('plan.lapse',[['kids',hi?'उनके बच्चों को':'Their children (per stirpes)'],['oth',hi?'बाकी जीवित हिस्सेदारों को':'Surviving residuary beneficiaries'],['named',hi?'किसी अन्य नामित विकल्प को':'A separate named fallback'],['intestacy',hi?'लागू उत्तराधिकार क़ानून':'Applicable intestacy law']],pl.lapse,'Lapse rule')}
+      </div>
+      ${pl.lapse==='named'?`<div class="fld"><span class="lab">${hi?'वैकल्पिक लाभार्थी चुनें':'Choose separate fallback beneficiary'}</span>
+        <div class="chips">${nonRes.map(p=>`<button type="button" class="chip" data-set="plan.fallback" data-v="${p.id}" aria-pressed="${pl.fallback===p.id}">${esc(p.name)}</button>`).join('')||'<small>Add a distinct fallback person in Stage 2 (not already in primary shares).</small>'}</div>
+      </div>`:''}
+    `}
+    <div id="viz" class="fld">${shareVizHTML()}</div>
+  </div>
+
+  <div class="card">
+    <h3>${hi?'एग्ज़ीक्यूटर, अभिभावक और गवाह':'Executor, Guardian & Witnesses'}</h3>
+    <div class="two">
+      ${fld(hi?'मुख्य एग्ज़ीक्यूटर (वयस्क)':'Primary Executor (adult)',inp('roles.exec',r.exec,{list:'dlP',ph:'Full name'}))}
+      ${fld(hi?'एग्ज़ीक्यूटर का पता / संबंध':'Executor identifying address / relation',inp('roles.execAddr',r.execAddr,{ph:'e.g. Adult spouse, Vadodara'}))}
+    </div>
+    <div class="two">
+      ${fld(hi?'वैकल्पिक एग्ज़ीक्यूटर (अनुशंसित)':'Alternate Executor (recommended)',inp('roles.exec2',r.exec2,{list:'dlP',ph:'Full name'}))}
+      ${fld(hi?'वैकल्पिक एग्ज़ीक्यूटर का पता / संबंध':'Alternate Executor address / relation',inp('roles.exec2Addr',r.exec2Addr,{ph:'e.g. Adult brother, Jaipur'}))}
+    </div>
+    <small>${hi?'लाभार्थी भी एग्ज़ीक्यूटर बन सकता है, पर गवाह नहीं।':'A beneficiary CAN be your executor, but should NEVER be an attesting witness.'}</small>
+    ${minorKids().length?`<div class="two" style="border-top:1px solid var(--line);padding-top:10px">
+      ${fld(hi?'नाबालिग बच्चों के अभिभावक':'Guardian for minor children',inp('roles.guard',r.guard,{list:'dlP'}))}
+      ${fld(hi?'वैकल्पिक अभिभावक':'Backup guardian',inp('roles.guard2',r.guard2,{list:'dlP'}))}
+    </div>`:''}
+    <div class="two" style="border-top:1px solid var(--line);padding-top:10px">
+      ${fld(hi?'गवाह 1 (वैकल्पिक — दस्तख़त के दिन भी लिख सकते हैं)':'Witness 1 (optional now)',inp('roles.w1',r.w1,{ph:'Independent adult — gets NOTHING'}))}
+      ${fld(hi?'गवाह 2 (वैकल्पिक)':'Witness 2 (optional now)',inp('roles.w2',r.w2,{ph:'Different independent adult'}))}
+    </div>
+    ${ck('roles.doc',r.doc,hi?'वसीयत में उसी दिन का डॉक्टर फ़िटनेस प्रमाणपत्र जोड़ें (70+ या अस्वस्थ हों तो ज़रूरी)':'Include a same-day Doctor’s Mental-Soundness Certificate (strongly recommended if 70+ or unwell)')}
+  </div>
+
+  <div class="card">
+    <h3>${hi?'अतिरिक्त सुरक्षा धाराएँ':'Extra Protective Clauses'}</h3>
+    <div class="two">
+      ${fld(hi?'जान-बूझकर छोड़े गए व्यक्ति (वैकल्पिक)':'Person deliberately excluded (optional)',inp('extra.excl',x.excl,{list:'dlP',ph:'Full name'}))}
+      ${fld(hi?'संक्षिप्त शांत कारण':'Brief, calm reason',inp('extra.why',x.why,{ph:'e.g. already well-settled during my lifetime'}))}
+    </div>
+    ${ck('extra.digital',x.digital,hi?'एग्ज़ीक्यूटर को ईमेल और डिजिटल खाते संभालने/बंद करने का अधिकार दें':'Authorise my Executor to manage and close my email & digital accounts (instructions kept separately)')}
+    ${ck('extra.india',x.india,hi?'यह वसीयत केवल भारत की संपत्ति पर लागू हो (विदेशी वसीयत रद्द न करे)':'Limit this Will to property in India only (does not revoke any separate Will abroad)')}
+  </div>`);
+}
+
+function vDraft(){
+  const hi=S.lang==='hi',a=audit(),ord={r:0,a:1,i:2};
+  a.sort((x,y)=>ord[x.lv]-ord[y.lv]);
+  const red=a.some(x=>x.lv==='r'),hard=hasHardGate();
+  const blocks=buildWillBlocks();
+
+  return stageShell(4,`
+  <div class="card">
+    <h3>${hi?'स्वचालित क़ानूनी जाँच':'Automated Legal Audit'}</h3>
+    <div class="banner ${red?'bad':'ok'}">${hard?(hi?'विशेषज्ञ ब्रीफ़ मोड: नीचे का वकील ब्रीफ़ प्रिंट या कॉपी करें।':'Specialist Lawyer Brief mode: standard execution Will is locked. Review and export your Private Lawyer Brief below.'):red?(hi?'डाउनलोड या प्रिंट करने से पहले लाल बिंदु ठीक करें।':'Resolve all red blocking items below before printing or downloading.'):(hi?'कोई लाल रुकावट नहीं। मसौदे की हर पंक्ति ध्यान से पढ़ें।':'All form checks passed. This is not legal advice — read every line carefully before executing.')}</div>
+    ${a.length?`<div class="sec">${a.map(q=>`<details class="tg ${q.lv}" ${q.lv==='r'?'open':''}><summary><span class="pill ${q.lv==='r'?'r':q.lv==='a'?'a':'n'}">${q.lv==='r'?'!':q.lv==='a'?'?':'i'}</span><span>${esc(L(q.t))}</span></summary><p>${esc(L(q.d))} ${q.go?`<button type="button" class="btn2 btn-sm" style="margin-left:6px" data-go="${q.go}">${esc(t('fixIt'))}</button>`:''}</p></details>`).join('')}</div>`:''}
+  </div>
+
+  ${hard?`
+  <div class="card">
+    <div class="row"><h3>${hi?'निजी वकील ब्रीफ़ (वसीयत नहीं)':'Private Lawyer Brief (Not a Will)'}</h3>
+      <div class="tools">
+        <button type="button" class="btn" data-act="print-brief">${hi?'वकील ब्रीफ़ प्रिंट / PDF':'Print / PDF Lawyer Brief'}</button>
+        <button type="button" class="btn2" data-act="copy-brief">${hi?'ब्रीफ़ कॉपी करें':'Copy Brief'}</button>
+      </div>
+    </div>
+    <div class="status-msg" id="draftStatus" role="status"></div>
+    <div id="paper" style="white-space:pre-wrap;font-family:var(--sans);font-size:14.5px">${esc(buildLawyerBrief())}</div>
+  </div>
+  `:`
+  <div class="card">
+    <div class="row">
+      <div><h3>${hi?'आपकी वसीयत का मसौदा (अंग्रेज़ी)':'Unsigned Will Preview (English)'}</h3><small>${hi?'पूरे भारत में बैंक, रजिस्ट्रार और अदालतें अंग्रेज़ी वसीयत स्वीकार करती हैं।':'Drafted in clear English accepted by banks, registrars & courts across India.'}</small></div>
+      <div class="tools">
+        <button type="button" class="btn2 btn-sm" data-act="print-brief">${hi?'वकील ब्रीफ़':'Lawyer Brief'}</button>
+      </div>
+    </div>
+    <div id="paper" lang="en">${blocks.map(b=>`<div class="${b.k}">${esc(b.x)}</div>`).join('')}</div>
+    ${ck('reviewed',S.reviewed,hi?'मैंने इस वसीयत की हर पंक्ति ध्यान से पढ़ और समझ ली है, और समझता/समझती हूँ कि काग़ज़ पर दो गवाहों के सामने दस्तख़त से ही यह वैध होगी।':'I have read every line of this exact text, verified ownership and names, and understand it is not valid until printed and signed in ink before two independent witnesses.',false)}
+    <div class="tools">
+      <button type="button" class="btn" data-act="docx" ${red||!S.reviewed?'disabled':''}>${hi?'Word फ़ाइल डाउनलोड करें (.docx)':'Download Word (.docx) with Page Footers'}</button>
+      <button type="button" class="btn2" data-act="print-will" ${red||!S.reviewed?'disabled':''}>${hi?'प्रिंट / PDF सहेजें':'Print / Save PDF'}</button>
+      <button type="button" class="btn2" data-act="copy-will" ${red||!S.reviewed?'disabled':''}>${hi?'टेक्स्ट कॉपी करें':'Copy Text'}</button>
+    </div>
+    <div class="status-msg" id="draftStatus" role="status"></div>
+    <textarea class="note" id="copyBox" readonly hidden aria-label="Fallback copy box"></textarea>
+  </div>`}
+  `);
+}
+
+function vSign(){
+  const hi=S.lang==='hi',h=S.handover;
+  const col=(k,title)=>{
+    const items=SIGN[k],n=items.filter(x=>S.sign[x[0]]).length;
+    return `<div class="card soft"><div class="row"><h3>${esc(title)}</h3><span class="pill ${n===items.length?'g':'n'}">${n}/${items.length}</span></div>${items.map(([id,l])=>ck(`sign.${id}`,S.sign[id],L(l),false)).join('')}</div>`;
+  };
+  return stageShell(5,`
+  ${hasHardGate()?`<div class="banner warn">${hi?'विशेषज्ञ मामला: सामान्य चरणों के बजाय अपने वकील के दस्तख़त निर्देशों का पालन करें।':'Specialist route active: follow your lawyer’s execution instructions rather than the generic steps below.'}</div>`:''}
+  <div class="tri">
+    ${col('p',hi?'1. पहले तैयारी':'1. Before Signing')}
+    ${col('s',hi?'2. दस्तख़त का दिन':'2. Signing Day')}
+    ${col('h',hi?'3. सुरक्षा और सौंपना':'3. Custody & Handover')}
+  </div>
+
+  <div class="card">
+    <h3>${hi?'एग्ज़ीक्यूटर के लिए अलग हैंडओवर शीट':'Separate Handover Sheet for Your Executor'}</h3>
+    <small>${hi?'यह वसीयत का हिस्सा नहीं है। इसमें कभी पासवर्ड या लॉकर पिन न लिखें।':'Kept separately from the Will. Never store passwords, PINs or bank locker codes here.'}</small>
+    <div class="two">
+      ${fld(hi?'मूल वसीयत कहाँ रखी है':'Where the signed original Will will be kept',inp('handover.location',h.location,{ph:'e.g. Red fireproof folder, home steel almirah'}))}
+      ${fld(hi?'अगली वार्षिक समीक्षा तारीख़':'Next annual review date',inp('handover.reviewDate',h.reviewDate,{type:'date'}))}
+    </div>
+    ${fld(hi?'विश्वसनीय वकील / सीए / संपर्क नोट':'Trusted adviser / lawyer / CA contact note',`<textarea class="t" data-f="handover.contact" placeholder="Names & phonebook pointers">${esc(h.contact)}</textarea>`)}
+    <div class="tools">
+      <button type="button" class="btn" data-act="print-handover">${hi?'हैंडओवर शीट प्रिंट / PDF':'Print Separate Handover Sheet'}</button>
+      <button type="button" class="btn2" data-act="ics">${hi?'वार्षिक रिमाइंडर (.ics)':'Download Annual Reminder (.ics)'}</button>
+      <a class="btn2" style="text-decoration:none" href="../be-prepared/" target="_blank" rel="noopener">${hi?'नॉमिनी मिलाएँ: Be Prepared ↗':'Match nominees in Be Prepared ↗'}</a>
+    </div>
+    <div class="status-msg" id="signStatus" role="status"></div>
+  </div>
+
+  <div class="two">
+    <div class="card soft"><h3>${hi?'नई वसीयत कब बनाएँ?':'When to write a new Will'}</h3><p style="font-size:14.5px">${hi?'शादी या तलाक़, बच्चे का जन्म, वसीयत में नामित व्यक्ति की मृत्यु, बड़ी संपत्ति ख़रीद/बिक्री, या राज्य/देश बदलने पर। अन्यथा हर 3–5 साल में समीक्षा करें।':'After marriage, divorce, birth of a child, death of a beneficiary/executor, major asset change, or moving state/country. Otherwise review every 3–5 years.'}</p></div>
+    <div class="card soft"><h3>${hi?'बदलाव कैसे करें?':'How to change a signed Will'}</h3><p style="font-size:14.5px">${hi?'दस्तख़त की हुई वसीयत पर कभी काँट-छाँट न करें। नई वसीयत प्रिंट कर दो गवाहों के सामने दस्तख़त करें और पुरानी को नष्ट कर दें। इस ऐप में बदलाव करने से पुरानी वसीयत रद्द नहीं होती।':'Never scribble corrections on a signed Will. Execute a fresh Will before two witnesses and destroy the old original. Editing this app does NOT revoke an already-signed Will.'}</p></div>
+  </div>`);
+}
+
+/* ---------- Print Engine (Clean DOM isolation, zero clipping!) ---------- */
+function printBlocks(blocks){
+  const root=$('printout');root.replaceChildren();
+  let inSign=false,keepDiv=null;
+  for(const b of blocks){
+    if(b.k==='h'&&b.x.startsWith('ATTESTATION')){inSign=true;keepDiv=document.createElement('div');keepDiv.className='pkeep';root.append(keepDiv)}
+    const el=document.createElement('div');
+    el.className='p'+b.k;
+    el.textContent=b.x;
+    (inSign&&keepDiv?keepDiv:root).append(el);
+  }
+  window.print();
+}
+function printPlain(text){
+  const root=$('printout');root.replaceChildren();
+  const pre=document.createElement('div');pre.style.whiteSpace='pre-wrap';pre.style.fontFamily='system-ui,sans-serif';pre.style.fontSize='10.5pt';pre.textContent=text;
+  root.append(pre);window.print();
+}
+window.addEventListener('afterprint',()=>{$('printout').replaceChildren()});
+
+function downloadBlob(name,blob){
+  const u=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=u;a.download=name;document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(u),2000);
+}
+
+/* ---------- Encrypted Vault Modal ---------- */
+let pendingFileRaw=null;
+function openModal(mode){
+  const m=$('modal'),mb=$('modalBody'),hi=S.lang==='hi';
+  if(!hasCrypto()){
+    mb.innerHTML=`<h3>Encryption unavailable</h3><p class="mut">WebCrypto is blocked in this browser context. Open via a modern browser or HTTPS/localhost to use AES-256-GCM encrypted saves.</p><div class="row"><button type="button" class="btn2" id="mClose">Close</button></div>`;
+    m.showModal();$('mClose').onclick=()=>m.close();return;
+  }
+  if(mode==='hub'){
+    mb.innerHTML=`
+      <h3>${hi?'एन्क्रिप्टेड सेव और बैकअप (AES-256-GCM)':'Encrypted Checkpoints & Backups (AES-256-GCM)'}</h3>
+      <p class="mut">${hi?'आपका डेटा डिफ़ॉल्ट रूप से केवल इस टैब की मेमोरी में रहता है। पासफ़्रेज़ के बिना कुछ भी ब्राउज़र में सहेजा नहीं जाता।':'Your draft stays in temporary tab memory only. Nothing is written to browser storage unless you encrypt it with a passphrase (12+ chars).'}</p>
+      <div style="display:grid;gap:8px">
+        <button type="button" class="btn" data-mgo="save">${hi?'इस ब्राउज़र में एन्क्रिप्टेड सेव करें':'Save encrypted checkpoint in this browser'}</button>
+        <button type="button" class="btn2" data-mgo="backup">${hi?'एन्क्रिप्टेड बैकअप डाउनलोड करें (.json)':'Download portable encrypted backup (.json)'}</button>
+        ${hasSaved()?`<button type="button" class="btn2" data-mgo="restore-local">${hi?'ब्राउज़र का सेव किया मसौदा खोलें':'Resume encrypted browser checkpoint'}</button>`:''}
+        <button type="button" class="btn2" data-mgo="restore-file">${hi?'बैकअप फ़ाइल से रीस्टोर / सत्यापित करें':'Restore or verify a backup file (.json)'}</button>
+        ${hasSaved()?`<button type="button" class="btn2 danger" id="mDelLocal">${hi?'ब्राउज़र का सेव मिटाएँ':'Delete encrypted browser checkpoint'}</button>`:''}
+      </div>
+      <div class="row" style="margin-top:4px"><small>Zero password recovery — store your passphrase safely.</small><button type="button" class="btn2 btn-sm" id="mClose">Close</button></div>`;
+    m.showModal();
+    $('mClose').onclick=()=>m.close();
+    mb.querySelectorAll('[data-mgo]').forEach(b=>b.onclick=()=>{
+      const g=b.dataset.mgo;
+      if(g==='restore-file'){m.close();$('fileIn').click()}
+      else openModal(g);
+    });
+    const del=$('mDelLocal');
+    if(del)del.onclick=()=>armBtn(del,()=>{try{localStorage.removeItem(KEY)}catch{}dirty=true;updateStatus('Encrypted browser checkpoint deleted.');m.close();render()});
+    return;
+  }
+
+  const isCreate=mode==='save'||mode==='backup';
+  const title=mode==='save'?'Save encrypted checkpoint':mode==='backup'?'Download encrypted backup':mode==='restore-local'?'Unlock browser checkpoint':'Open encrypted backup file';
+  mb.innerHTML=`
+    <h3>${title}</h3>
+    <p class="mut">${isCreate?'Uses PBKDF2-SHA256 (600,000 iterations) + AES-256-GCM. Use at least 12 characters.':'Enter the passphrase used when this draft was encrypted.'}</p>
+    <form id="mForm" style="display:grid;gap:10px">
+      <label class="fld"><span>Passphrase</span><input type="password" class="t" id="mPass" autocomplete="off" required></label>
+      ${isCreate?'<label class="fld"><span>Repeat passphrase</span><input type="password" class="t" id="mPass2" autocomplete="off" required></label>':''}
+      <div class="err" id="mErr" role="alert"></div>
+      <div class="row">
+        <button type="button" class="btn2" id="mClose">Cancel</button>
+        <div style="display:flex;gap:6px">
+          ${mode==='restore-file'?'<button type="button" class="btn2" id="mVerify">Verify only</button>':''}
+          <button type="submit" class="btn" id="mSub">${isCreate?'Encrypt & continue':'Decrypt & load'}</button>
+        </div>
+      </div>
+    </form>`;
+  if(!m.open)m.showModal();
+  $('mPass').focus();
+  $('mClose').onclick=()=>{pendingFileRaw=null;m.close()};
+
+  const runDecrypt=async(verifyOnly)=>{
+    if(busy)return;
+    const pass=$('mPass').value;
+    busy=true;$('mErr').textContent='';
+    try{
+      const raw=mode==='restore-local'?localStorage.getItem(KEY):pendingFileRaw;
+      const restored=await openState(JSON.parse(raw),pass);
+      if(verifyOnly){
+        $('mErr').style.color='var(--g)';
+        $('mErr').textContent=`Verified OK: "${restored.me.name||'Unnamed'}" · ${restored.people.length} people · ${restored.assets.length} assets. Current draft unchanged.`;
+      }else{
+        S=restored;if(audit().some(x=>x.lv==='r'))S.reviewed=false;
+        dirty=false;pendingFileRaw=null;m.close();render();
+        updateStatus('Encrypted draft restored. Review all clauses before signing.');
+      }
+    }catch(err){$('mErr').style.color='var(--r)';$('mErr').textContent='Decryption failed — check passphrase and file integrity.'}
+    finally{busy=false}
+  };
+  if($('mVerify'))$('mVerify').onclick=()=>runDecrypt(true);
+
+  $('mForm').onsubmit=async e=>{
+    e.preventDefault();if(busy)return;
+    if(!isCreate)return void runDecrypt(false);
+    const p1=$('mPass').value,p2=$('mPass2').value;
+    if(p1.length<12||p1!==p2){$('mErr').textContent='Passphrases must match and be at least 12 characters.';return}
+    busy=true;$('mSub').disabled=true;$('mErr').textContent='';
+    try{
+      const env=await sealState(S,p1),raw=JSON.stringify(env);
+      if(mode==='save'){
+        localStorage.setItem(KEY,raw);
+        if(localStorage.getItem(KEY)!==raw)throw Error('Verify failed');
+        dirty=false;m.close();render();
+        updateStatus('Encrypted checkpoint saved in this browser.');
+      }else{
+        downloadBlob('My-Will-India-v3-Encrypted.json',new Blob([raw],{type:'application/json'}));
+        m.close();render();
+        updateStatus('Encrypted backup downloaded. Store passphrase separately.');
+      }
+    }catch(err){$('mErr').textContent='Encryption or storage failed.'}
+    finally{busy=false;if($('mSub'))$('mSub').disabled=false}
+  };
+}
+
+/* ---------- Core Render & Helpers ---------- */
+function applyTheme(){
+  if(S.theme==='auto')document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme',S.theme);
+}
+function updateStatus(msg){
+  const el=$('globalStatus');
+  if(el)el.textContent=msg||(dirty?'Unsaved changes in memory — save an encrypted checkpoint before closing.':hasSaved()?'Encrypted checkpoint exists on this browser. Working privately in memory.':'Private session in memory — nothing is saved unencrypted.');
+  const vp=$('vaultPill');
+  if(vp){
+    if(hasSaved()){vp.className='vault-pill ok';vp.textContent=dirty?'🔒 Checkpoint (unsaved edits)':'🔒 Encrypted checkpoint'}
+    else{vp.className='vault-pill';vp.textContent='Session only · Private'}
+  }
+}
+function renderNav(){
+  const d=stageDone();
+  $('nav').innerHTML=`<button type="button" data-go="home" ${cur==='home'?'aria-current="page"':''}><i>⌂</i>${esc(t('home'))}</button>`+
+    ST.map((s,i)=>`<button type="button" data-go="${s.id}" class="${d[i]?'ok':''}" ${cur===s.id?'aria-current="page"':''}><i>${d[i]?'✓':i+1}</i>${esc(L(s.short))}</button>`).join('');
+  const idx=ST.findIndex(s=>s.id===cur),dk=$('dock');
+  dk.hidden=idx<0;
+  if(idx>=0){
+    dk.innerHTML=`<button type="button" class="btn2 btn-sm" data-go="${idx?ST[idx-1].id:'home'}">← ${esc(t('back'))}</button><small>${idx+1} / 6</small>${idx<5?`<button type="button" class="btn btn-sm" data-go="${ST[idx+1].id}">${esc(t('nextB'))} →</button>`:`<button type="button" class="btn btn-sm" data-go="home">${esc(t('home'))}</button>`}`;
+  }
+}
+function render(){
+  applyTheme();
+  document.documentElement.lang=S.lang;
+  $('lEn').setAttribute('aria-pressed',S.lang==='en');
+  $('lHi').setAttribute('aria-pressed',S.lang==='hi');
+  document.querySelectorAll('[data-i]').forEach(el=>{if(T[el.dataset.i])el.textContent=t(el.dataset.i)});
+  $('dlP').innerHTML=ppl().map(p=>`<option value="${esc(p.name)}">`).join('');
+  $('dlA').innerHTML=S.assets.filter(a=>clean(a.desc)).map(a=>`<option value="${esc(a.desc)}">`).join('');
+  const views={home:vHome,scope:vScope,you:vYou,assets:vAssets,wishes:vWishes,draft:vDraft,sign:vSign};
+  const demoBar=S.demo?`<div class="banner warn"><b>${S.lang==='hi'?'काल्पनिक उदाहरण सक्रिय है।':'Fictional example active.'}</b> ${S.lang==='hi'?'दस्तख़त से पहले अपनी वास्तविक जानकारी भरें।':'Replace with your real details before executing.'}</div>`:'';
+  $('app').innerHTML=demoBar+(views[cur]||vHome)();
+  $('foot').textContent=t('foot');
+  renderNav();
+  updateStatus();
+}
+
+function setPath(path,val){
+  const ks=path.split('.');let o=S;
+  for(let i=0;i<ks.length-1;i++){if(!o[ks[i]]||typeof o[ks[i]]!=='object')return;o=o[ks[i]]}
+  o[ks[ks.length-1]]=val;
+}
+function getPath(path){return path.split('.').reduce((o,k)=>o==null?o:o[k],S)}
+function armBtn(btn,fn){
+  if(btn.dataset.armed==='1'){delete btn.dataset.armed;btn.classList.remove('armed');fn();return}
+  const orig=btn.textContent;
+  btn.dataset.armed='1';btn.classList.add('armed');btn.textContent=t('sure');
+  setTimeout(()=>{if(btn.isConnected&&btn.dataset.armed==='1'){delete btn.dataset.armed;btn.classList.remove('armed');btn.textContent=orig}},4000);
+}
+
+function loadDemo(){
+  const lang=S.lang,theme=S.theme;
+  S=empty();S.lang=lang;S.theme=theme;S.demo=true;
+  S.scope={faith:'Hindu',region:'in',adult:'yes',free:'yes',mar:'m',hard:{},adv:{},ack:true};
+  S.me={name:'Asha Deshmukh',relType:'wo',relName:'Kiran Deshmukh',age:'61',addr:'Flat 12, Shanti Apartments, Alkapuri, Vadodara, Gujarat 390007',reads:'y',readLang:'',familyNote:'Fictional example'};
+  S.people=[
+    {id:'p1',name:'Kiran Deshmukh',rel:'husband',desc:'Vadodara',minor:false},
+    {id:'p2',name:'Nila Deshmukh',rel:'daughter',desc:'Mumbai',minor:false},
+    {id:'p3',name:'Rohan Deshmukh',rel:'son',desc:'Bengaluru',minor:false},
+    {id:'p4',name:'Dev Patel',rel:'brother',desc:'Ahmedabad',minor:false}
+  ];
+  S.assets=[
+    {id:'a1',type:'home',desc:'Flat 12, Shanti Apartments, Alkapuri, Vadodara',own:'joint'},
+    {id:'a2',type:'bank',desc:'All my savings accounts and fixed deposits with HDFC Bank & SBI',own:'sole'},
+    {id:'a3',type:'invest',desc:'All my demat equity shares, Gold ETFs and mutual fund folios',own:'sole'},
+    {id:'a4',type:'gold',desc:'My individually owned gold jewellery and coins',own:'sole'}
+  ];
+  S.gifts=[{what:'My individually owned gold jewellery and coins',to:'p2',owned:true}];
+  S.plan={mode:'simple',first:'p1',backup:['p2','p3'],shares:{},lapse:'kids',fallback:''};
+  S.roles={exec:'Kiran Deshmukh',execAddr:'husband, Vadodara',exec2:'Dev Patel',exec2Addr:'brother, Ahmedabad',guard:'',guard2:'',w1:'',w2:'',doc:false};
+  S.extra={excl:'',why:'',digital:true,india:false};
+  S.handover={location:'Blue fireproof folder, study cupboard',contact:'CA Mehta & Adv. Joshi (in phonebook)',reviewDate:'2027-04-01'};
+  cur='draft';dirty=true;render();window.scrollTo(0,0);
+  updateStatus('Fictional example loaded in memory (not saved).');
+}
+
+/* ---------- Events ---------- */
+$('lEn').onclick=()=>{S.lang='en';render()};
+$('lHi').onclick=()=>{S.lang='hi';render()};
+$('themeBtn').onclick=()=>{S.theme=S.theme==='auto'?'dark':S.theme==='dark'?'light':'auto';applyTheme()};
+$('demoTop').onclick=()=>{if(!dirty&&!clean(S.me.name))loadDemo();else armBtn($('demoTop'),loadDemo)};
+$('fileIn').onchange=async e=>{
+  const f=e.target.files?.[0];e.target.value='';if(!f||f.size>5e6){updateStatus('Backup file invalid or over 5 MB.');return}
+  pendingFileRaw=await f.text();openModal('restore-file');
+};
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button,[data-go]');if(!b)return;
+  const d=b.dataset,y=window.scrollY;
+  if(d.modal){openModal(d.modal);return}
+  if(d.go){
+    e.preventDefault();cur=d.go;render();
+    let top=$('navTop').getBoundingClientRect().top;
+    if(top<0)window.scrollTo(0,top+window.scrollY);else window.scrollTo(0,0);
+    return;
+  }
+  if(d.set){
+    setPath(d.set,d.v);
+    if(d.set==='plan.first')S.plan.backup=S.plan.backup.filter(id=>id!==d.v);
+    S.reviewed=false;dirty=true;render();window.scrollTo(0,y);return;
+  }
+  if(d.tog){
+    const arr=getPath(d.tog);if(!Array.isArray(arr))return;
+    const i=arr.indexOf(d.v);if(i>=0)arr.splice(i,1);else arr.push(d.v);
+    S.reviewed=false;dirty=true;render();window.scrollTo(0,y);return;
+  }
+  if(d.addp){if(S.people.length<40)S.people.push({id:uid(),name:'',rel:d.addp,desc:'',minor:false});S.reviewed=false;dirty=true;render();window.scrollTo(0,y);return}
+  if(d.adda){if(S.assets.length<50)S.assets.push({id:uid(),type:d.adda,desc:'',own:'sole'});S.reviewed=false;dirty=true;render();window.scrollTo(0,y);return}
+  if(d.addg){if(S.gifts.length<25)S.gifts.push({what:'',to:'',owned:false});S.reviewed=false;dirty=true;render();window.scrollTo(0,y);return}
+  if(d.rm){
+    const i=+d.idx;
+    if(d.rm==='people'){
+      const p=S.people[i];
+      const used=p&&(S.gifts.some(g=>g.to===p.id)||S.plan.first===p.id||S.plan.backup.includes(p.id)||S.plan.fallback===p.id||num(S.plan.shares[p.id])>0);
+      const doRm=()=>{
+        if(p){
+          S.gifts.forEach(g=>{if(g.to===p.id)g.to=''});
+          if(S.plan.first===p.id)S.plan.first='';
+          S.plan.backup=S.plan.backup.filter(id=>id!==p.id);
+          if(S.plan.fallback===p.id)S.plan.fallback='';
+          delete S.plan.shares[p.id];
+        }
+        S.people.splice(i,1);S.reviewed=false;dirty=true;render();window.scrollTo(0,y);
+      };
+      if(used)armBtn(b,doRm);else doRm();
+    }else{S[d.rm].splice(i,1);S.reviewed=false;dirty=true;render();window.scrollTo(0,y)}
+    return;
+  }
+
+  switch(d.act){
+    case 'demo':if(!dirty&&!clean(S.me.name))loadDemo();else armBtn(b,loadDemo);break;
+    case 'fresh':armBtn(b,()=>{const l=S.lang,th=S.theme;S=empty();S.lang=l;S.theme=th;dirty=false;cur='home';render();updateStatus('Started fresh working draft. Encrypted browser checkpoint (if any) untouched.')});break;
+    case 'eq':{
+      let ids=shareList().map(x=>x[0].id);if(!ids.length)ids=ppl().map(p=>p.id);
+      if(ids.length){
+        const n=ids.length,base=Math.floor(10000/n),rem=10000-base*n;
+        S.plan.shares={};
+        ids.forEach((id,i)=>S.plan.shares[id]=String((base+(i<rem?1:0))/100));
+        S.reviewed=false;dirty=true;render();window.scrollTo(0,y);
+      }break;
+    }
+    case 'docx':{
+      if(hasHardGate()||audit().some(x=>x.lv==='r')||!S.reviewed)return;
+      downloadBlob('My-Will-India-Draft.docx',buildDocx(buildWillBlocks()));
+      if($('draftStatus'))$('draftStatus').textContent='Word (.docx) downloaded with per-page signature & Page X of Y footers.';
+      break;
+    }
+    case 'print-will':if(!hasHardGate()&&!audit().some(x=>x.lv==='r')&&S.reviewed)printBlocks(buildWillBlocks());break;
+    case 'print-brief':printPlain(buildLawyerBrief());break;
+    case 'print-handover':printPlain(buildHandover());break;
+    case 'copy-will':
+    case 'copy-brief':{
+      const txt=d.act==='copy-brief'?buildLawyerBrief():buildWillBlocks().map(x=>x.x).join('\n\n');
+      navigator.clipboard?.writeText(txt).then(()=>{if($('draftStatus'))$('draftStatus').textContent='Copied to clipboard.'}).catch(()=>{
+        const box=$('copyBox');if(box){box.value=txt;box.hidden=false;box.focus();box.select()}
+        if($('draftStatus'))$('draftStatus').textContent='Clipboard blocked — select & copy from the box below.';
+      });
+      break;
+    }
+    case 'ics':{
+      const dt=S.handover.reviewDate;
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(dt)){if($('signStatus'))$('signStatus').textContent='Pick a review date first.';break}
+      const dstr=dt.replace(/-/g,'');
+      const ics=`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//My Will India//v3//EN\r\nBEGIN:VEVENT\r\nUID:${uid()}@mywill.local\r\nDTSTAMP:${new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+Z/,'Z')}\r\nDTSTART;VALUE=DATE:${dstr}\r\nRRULE:FREQ=YEARLY\r\nSUMMARY:Review my Will and asset nominations\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n`;
+      downloadBlob('My-Will-Annual-Review.ics',new Blob([ics],{type:'text/calendar'}));
+      if($('signStatus'))$('signStatus').textContent='Annual calendar reminder (.ics) downloaded.';
+      break;
+    }
+  }
+});
+
+document.addEventListener('input',e=>{
+  const el=e.target,f=el.dataset?.f;if(!f)return;
+  const val=el.type==='checkbox'?el.checked:el.value;
+  setPath(f,val);
+  if(!el.dataset.noinv&&!f.startsWith('sign.')&&!f.startsWith('handover.'))S.reviewed=false;
+  dirty=true;
+  if(el.dataset.rr){const y=window.scrollY;render();window.scrollTo(0,y)}
+  else{
+    renderNav();updateStatus();
+    if(cur==='wishes'){const st=$('shTot');if(st)st.innerHTML=shareTotHTML();const vz=$('viz');if(vz)vz.innerHTML=shareVizHTML()}
+  }
+});
+
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+render();
+})();
+</script>
+</body>
+</html>

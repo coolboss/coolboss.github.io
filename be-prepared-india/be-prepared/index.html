@@ -1,0 +1,2020 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Free offline-first Indian family financial preparedness, encrypted asset register, step-by-step post-death claim planner, and 2026 succession guide. English & Hindi.">
+<title>Be Prepared · India · Family Succession &amp; Claim Guide (v3.2)</title>
+<style>
+:root{
+  --bg:#f4f5f2;--paper:#ffffff;--panel:#e9efec;--ink:#13211d;--muted:#52635d;--line:#d3ddd8;
+  --accent:#145c4b;--accent-soft:#dff0ea;--slate:#275d7a;--red:#c4281c;--red-bg:#fceae8;
+  --amber:#8a5108;--amber-bg:#fdf2db;--green:#16683b;--green-bg:#def3e6;--on:#ffffff;
+  --shadow:0 4px 20px rgba(16,33,28,.06);
+  --serif:Georgia,"Noto Serif Devanagari","Times New Roman",serif;
+  --sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans Devanagari","Nirmala UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme=light]){
+    --bg:#0e1715;--paper:#15221f;--panel:#1c2d29;--ink:#e7efec;--muted:#9cb0a8;--line:#2d4039;
+    --accent:#66c7ad;--accent-soft:#1b3b32;--slate:#7bc0e0;--red:#ff6b5e;--red-bg:#3c1f1d;
+    --amber:#f2ba66;--amber-bg:#362a14;--green:#65d494;--green-bg:#163523;--on:#0c1513;
+    --shadow:none;
+  }
+}
+:root[data-theme=dark]{
+  --bg:#0e1715;--paper:#15221f;--panel:#1c2d29;--ink:#e7efec;--muted:#9cb0a8;--line:#2d4039;
+  --accent:#66c7ad;--accent-soft:#1b3b32;--slate:#7bc0e0;--red:#ff6b5e;--red-bg:#3c1f1d;
+  --amber:#f2ba66;--amber-bg:#362a14;--green:#65d494;--green-bg:#163523;--on:#0c1513;
+  --shadow:none;
+}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:74px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 var(--sans);overflow-x:clip}
+a{color:var(--slate);text-underline-offset:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.12;margin:0}
+h1{font-size:clamp(34px,5.5vw,54px);letter-spacing:-.03em}
+h2{font-size:clamp(23px,3vw,30px);letter-spacing:-.02em}
+h3{font-size:18.5px}
+p{margin:0}
+p+p{margin-top:8px}
+small,.mut{color:var(--muted);font-size:13.5px}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.w{max-width:1200px;margin:0 auto;padding-inline:18px}
+.topbar{border-bottom:1px solid var(--line);background:var(--paper)}
+.topbar-in{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-block:8px}
+.brand-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.badge{background:var(--accent);color:var(--on);font-weight:700;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:4px}
+.vault-pill{font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.vault-pill.ok{background:var(--green-bg);color:var(--green);border-color:transparent}
+.vault-pill.warn{background:var(--amber-bg);color:var(--amber);border-color:transparent}
+.controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pill-btn{min-height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:13.5px;font-weight:600}
+.pill-btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+.hero-wrap{background:var(--paper);border-bottom:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.95fr);gap:26px;align-items:center;padding-block:22px 26px}
+@media(max-width:860px){.hero{grid-template-columns:1fr;gap:16px;padding-block:16px 20px}}
+.hero p.lead{margin-top:10px;font-size:16.5px;color:var(--ink);max-width:50ch}
+.hero .meta{margin-top:12px;font-size:13px;color:var(--muted)}
+.hero-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.fig{background:var(--panel);border-radius:12px;padding:12px;border:1px solid var(--line)}
+.fig svg{display:block;width:100%;max-width:440px;margin:0 auto;height:auto}
+.fig text{font-family:var(--sans)}
+.fig .t1{font-size:15.5px;font-weight:700;fill:var(--ink)}
+.fig .t2{font-size:13px;fill:var(--muted)}
+.fig .lk{font-size:13px;font-weight:600;fill:var(--slate)}
+.fig .nb{font-size:12.5px;font-weight:700;fill:var(--on)}
+.fignote{font-size:13.5px;margin:8px 2px 0;color:var(--ink)}
+.fignote b{color:var(--red)}
+
+nav.tabs{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.03)}
+.tabs-in{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.tabs button{display:grid;gap:1px;padding:10px 8px 9px;background:transparent;border:0;border-bottom:3px solid transparent;text-align:left;cursor:pointer;min-height:50px;align-content:center}
+.tabs button b{font-size:14.5px;line-height:1.2;color:var(--ink)}
+.tabs button span{font-size:12.5px;color:var(--muted)}
+.tabs button[aria-current=page]{border-bottom-color:var(--accent)}
+.tabs button[aria-current=page] b{color:var(--accent)}
+@media(max-width:720px){.tabs-in{display:flex;overflow-x:auto;gap:2px}.tabs button{white-space:nowrap;padding:10px 12px;text-align:center}.tabs button span{display:none}}
+
+main{padding-block:22px 46px}
+.banner{padding:11px 14px;border-radius:10px;border:1px solid var(--line);border-left:4px solid var(--accent);background:var(--paper);margin-bottom:16px;font-size:14.5px}
+.banner.warn{border-left-color:var(--amber);background:var(--amber-bg)}
+.banner.bad{border-left-color:var(--red);background:var(--red-bg)}
+
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:22px;align-items:start}
+@media(max-width:920px){.cols{grid-template-columns:1fr}}
+.side{position:sticky;top:68px;display:grid;gap:14px}
+@media(max-width:920px){.side{position:static}}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:780px){.grid2,.grid3{grid-template-columns:1fr}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:var(--shadow);display:grid;gap:12px}
+.card.soft{background:var(--panel);box-shadow:none}
+.sec{display:grid;gap:14px;margin-bottom:24px}
+.sec-h{display:grid;gap:4px}
+.step-num{display:inline-grid;place-items:center;width:25px;height:25px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 13.5px var(--sans);margin-right:8px;vertical-align:2px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+
+.btn{min-height:42px;padding:0 16px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--on);font-weight:700;cursor:pointer;font-size:14.5px}
+.btn:hover{filter:brightness(1.06)}
+.btn2{min-height:40px;padding:0 13px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-weight:600;cursor:pointer;font-size:14px}
+.btn2:hover{border-color:var(--accent)}
+.btn2.danger{color:var(--red);border-color:var(--red-bg)}
+.btn2.armed{background:var(--red);color:#fff;border-color:var(--red)}
+.btn-sm{min-height:34px;padding:0 10px;font-size:13px;border-radius:7px}
+
+.pg{display:grid;gap:6px;padding-block:9px;border-top:1px solid var(--line)}
+.pg:first-child{border-top:0;padding-top:0}
+.pg h4{margin:0;font-size:12.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--slate)}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{min-height:38px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-size:14px;text-align:left}
+.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:600}
+.chip[aria-pressed=true]::before{content:"✓ "}
+
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:38px;padding:5px 12px;border-radius:8px;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.qrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center}
+@media(max-width:560px){.qrow{grid-template-columns:1fr}}
+
+.pill{font:700 12.5px var(--sans);padding:3px 9px;border-radius:999px;white-space:nowrap}
+.pill.g{background:var(--green-bg);color:var(--green)}
+.pill.a{background:var(--amber-bg);color:var(--amber)}
+.pill.r{background:var(--red-bg);color:var(--red)}
+.pill.n{background:var(--panel);color:var(--muted)}
+.fix{padding:8px 11px;border-radius:8px;font-size:14px}
+.fix.a{background:var(--amber-bg);color:var(--ink)}
+.fix.r{background:var(--red-bg);color:var(--ink)}
+
+.ring{display:flex;gap:14px;align-items:center}
+.ring svg{flex:none}
+.ring .big{font:600 40px/1 var(--serif)}
+.metric{font:600 32px/1.1 var(--serif);letter-spacing:-.02em}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+ol.fixes{margin:0;padding-left:20px;display:grid;gap:7px;font-size:14px}
+
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+@media(max-width:600px){.formgrid{grid-template-columns:1fr}}
+.field{display:grid;gap:4px}
+.field.full{grid-column:1/-1}
+label{font-weight:600;font-size:14px}
+input:not([type=checkbox]),select,textarea{width:100%;min-height:40px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper)}
+textarea{min-height:70px;resize:vertical}
+.chkrow{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-weight:500;cursor:pointer}
+.chkrow:last-child{border-bottom:0}
+.chkrow input{width:19px;height:19px;margin-top:2px;accent-color:var(--accent);flex:none}
+.chkrow span{flex:1}
+.chkrow small{display:block;margin-top:2px}
+
+.listrow{padding:12px 0;border-bottom:1px solid var(--line);display:grid;gap:6px}
+.listrow:last-child{border-bottom:0}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:13px;display:grid;gap:3px}
+.stat b{font:600 30px/1.05 var(--serif)}
+.stat.hot b{color:var(--red)}
+
+.tl{display:grid;gap:0}
+.stg{display:grid;grid-template-columns:34px minmax(0,1fr);gap:0 12px}
+.stg .rail{display:flex;flex-direction:column;align-items:center}
+.stg .dot{width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on);display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+.stg .ln{flex:1;width:3px;background:var(--line);margin:4px 0}
+.stg:last-child .ln{display:none}
+.stg .body{padding-bottom:20px;display:grid;gap:8px}
+.task{border:1px solid var(--line);border-radius:9px;background:var(--paper)}
+.task>summary{padding:9px 12px;display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:600;list-style:none}
+.task>summary::-webkit-details-marker{display:none}
+.task input[type=checkbox]{width:20px;height:20px;accent-color:var(--green);flex:none}
+.task .tt{flex:1}
+.task .tt small{display:block;font-weight:400;color:var(--muted)}
+.task.done .tt{text-decoration:line-through;color:var(--muted)}
+.task .tb{padding:0 12px 12px 42px;display:grid;gap:8px;font-size:14.5px}
+@media(max-width:540px){.task .tb{padding-left:12px}}
+.kv{display:grid;grid-template-columns:95px minmax(0,1fr);gap:4px 10px;margin:0;font-size:14px}
+.kv dt{color:var(--muted);font-weight:600}
+.kv dd{margin:0}
+.dchips{display:flex;flex-wrap:wrap;gap:6px}
+.dchips span{font-size:13px;background:var(--panel);padding:3px 9px;border-radius:5px}
+.dchips span.maybe{background:var(--amber-bg);color:var(--amber)}
+
+.doclist{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.doclist li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.doclist li:last-child{border-bottom:0}
+
+.stp{display:flex;align-items:center;gap:6px}
+.stp button{width:40px;height:40px;border-radius:8px;border:1px solid var(--line);background:var(--paper);font-size:19px;cursor:pointer}
+.stp output{min-width:2ch;text-align:center;font-weight:700;font-size:17px}
+.stack100{display:flex;height:20px;border-radius:6px;overflow:hidden;gap:2px}
+.stack100 i{display:block;height:100%}
+.hr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:baseline}
+.hr .nm{font-weight:600;display:flex;gap:8px;align-items:center}
+.hr .nm i{width:11px;height:11px;border-radius:3px;flex:none}
+.hr .fr{font:600 19px var(--serif)}
+.hr .bar2{grid-column:1/-1;height:7px;background:var(--line);border-radius:4px;overflow:hidden}
+.hr .bar2 i{display:block;height:100%}
+
+.ev{display:grid;grid-template-columns:82px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.ev time{font:700 14px var(--serif);color:var(--red)}
+details.acc{border:1px solid var(--line);border-radius:9px;padding:4px 12px;background:var(--paper)}
+details.acc summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:8px}
+details.acc p{margin:0 0 10px;font-size:14.5px}
+
+.status{min-height:1.2em;font-size:13.5px;color:var(--accent);font-weight:600}
+.empty{padding:16px;border:1px dashed var(--line);border-radius:10px;color:var(--muted)}
+.subtabs{display:flex;gap:6px;flex-wrap:wrap}
+.subtabs button{min-height:36px;padding:0 13px;border-radius:8px;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-weight:600;font-size:13.5px}
+.subtabs button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+
+.dock{display:none}
+@media(max-width:920px){
+  main{padding-bottom:84px}
+  footer{padding-bottom:88px}
+  .dock:not([hidden]){
+    display:flex;position:fixed;left:0;right:0;bottom:0;z-index:25;justify-content:space-between;align-items:center;gap:10px;
+    background:var(--paper);border:0;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));
+    box-shadow:0 -4px 16px rgba(0,0,0,.08);cursor:pointer;font-size:14.5px;width:100%;text-align:left;
+  }
+}
+footer{border-top:1px solid var(--line);padding-block:20px 30px;font-size:13px;color:var(--muted);background:var(--paper)}
+#printarea{display:none}
+@media print{
+  body{background:#fff;color:#111;font-size:12.5px}
+  .topbar,.hero-wrap,nav.tabs,main,footer,.dock{display:none!important}
+  #printarea{display:block!important;padding:0}
+  #printarea h1{font-size:28px;margin-bottom:4px}
+  #printarea h2{font-size:18px;margin-top:16px;padding-bottom:4px;border-bottom:1px solid #bbb}
+  #printarea .pcard{border:1px solid #ccc;border-radius:6px;padding:8px 10px;margin:8px 0;break-inside:avoid}
+  @page{margin:14mm}
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="w topbar-in">
+    <div class="brand-row">
+      <span class="badge">Be Prepared · India · v3.2</span>
+      <button type="button" class="vault-pill" id="vaultPill" data-go="vault"></button>
+    </div>
+    <div class="controls">
+      <div role="group" aria-label="Language" style="display:flex;gap:4px">
+        <button type="button" class="pill-btn" id="lEn" aria-pressed="true">English</button>
+        <button type="button" class="pill-btn" id="lHi" aria-pressed="false">हिंदी</button>
+      </div>
+      <button type="button" class="pill-btn" id="themeBtn" aria-label="Toggle theme">◐</button>
+    </div>
+  </div>
+</div>
+
+<div class="hero-wrap">
+  <header class="w hero">
+    <div>
+      <h1 data-i="h1">Can your family find and claim it all if you cannot?</h1>
+      <p class="lead" data-i="lead">Audit your nominations in 60 seconds, maintain a private offline asset map, or build a step-by-step claim plan after a death. Zero servers, zero tracking, zero external fonts.</p>
+      <div class="hero-actions">
+        <button type="button" class="btn" data-go="plan" data-i="ctaPlan">Check my readiness</button>
+        <button type="button" class="btn2" data-go="claim" data-i="ctaClaim">After a death: Claim plan</button>
+        <button type="button" class="btn2" id="demoBtn" data-i="ctaDemo">Try fictional example</button>
+      </div>
+      <p class="meta" data-i="checked">Rules verified 15 Dec 2026 (RBI, SEBI, ISA Sec 213, Income-tax Act 2025) · Educational guidance only, not legal or tax advice.</p>
+    </div>
+    <div class="fig">
+      <svg viewBox="0 0 340 272" role="img" aria-labelledby="figT">
+        <title id="figT">A nominee collects an asset and hands it to the legal heirs. A Will, or succession law, decides who the heirs are.</title>
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--slate)"/></marker></defs>
+        <g transform="translate(8,6)">
+          <rect width="140" height="92" rx="8" fill="var(--paper)" stroke="var(--line)"/>
+          <text x="70" y="24" text-anchor="middle" class="t1" data-i="fAsset">Your money</text>
+          <text x="70" y="42" text-anchor="middle" class="t1" data-i="fAssetB">&amp; home</text>
+          <path d="M30 70 L52 52 L74 70 V84 H30Z" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linejoin="round"/>
+          <rect x="46" y="73" width="12" height="11" fill="var(--ink)"/>
+          <ellipse cx="102" cy="80" rx="15" ry="4.5" fill="#c99712"/><ellipse cx="102" cy="74" rx="15" ry="4.5" fill="#e0b020"/><ellipse cx="102" cy="68" rx="15" ry="4.5" fill="#f0c84b" stroke="#a67c08"/>
+        </g>
+        <g transform="translate(192,6)">
+          <rect width="140" height="92" rx="8" fill="var(--paper)" stroke="var(--slate)" stroke-width="2"/>
+          <circle cx="26" cy="36" r="10" fill="var(--slate)"/><path d="M10 72 Q26 48 42 72Z" fill="var(--slate)"/>
+          <rect x="19" y="55" width="14" height="10" rx="2" fill="#f0c84b" stroke="#a67c08"/>
+          <text x="52" y="34" class="t1" data-i="fNom">Nominee</text>
+          <text x="52" y="54" class="t2" data-i="fNom2">collects it</text>
+          <text x="52" y="72" class="t2" data-i="fNom3">(a caretaker)</text>
+        </g>
+        <g transform="translate(8,172)">
+          <rect width="140" height="92" rx="8" fill="var(--paper)" stroke="var(--line)"/>
+          <path d="M14 20 H40 V72 H14Z" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/>
+          <path d="M19 31H35M19 40H35M19 49H30" stroke="var(--ink)" stroke-width="2"/>
+          <circle cx="35" cy="64" r="5" fill="var(--red)"/>
+          <text x="52" y="34" class="t1" data-i="fWill">Will</text>
+          <text x="52" y="54" class="t2" data-i="fWill2">decides who</text>
+          <text x="52" y="72" class="t2" data-i="fWill3">(or the law)</text>
+        </g>
+        <g transform="translate(192,172)">
+          <rect width="140" height="92" rx="8" fill="var(--paper)" stroke="var(--red)" stroke-width="2"/>
+          <text x="70" y="24" text-anchor="middle" class="t1" data-i="fHeir">Legal heirs</text>
+          <circle cx="56" cy="43" r="8.5" fill="var(--red)"/><path d="M41 72 Q56 49 71 72Z" fill="var(--red)"/>
+          <circle cx="82" cy="47" r="6.5" fill="var(--red)" opacity=".75"/><path d="M70 72 Q82 55 94 72Z" fill="var(--red)" opacity=".75"/>
+          <text x="70" y="86" text-anchor="middle" class="t2" data-i="fHeir2">own it</text>
+        </g>
+        <path d="M151 52 H187" fill="none" stroke="var(--slate)" stroke-width="2.5" marker-end="url(#ar)"/>
+        <path d="M262 101 V167" fill="none" stroke="var(--slate)" stroke-width="2.5" marker-end="url(#ar)"/>
+        <path d="M151 218 H187" fill="none" stroke="var(--slate)" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+        <circle cx="169" cy="29" r="10.5" fill="var(--slate)"/><text x="169" y="33.5" text-anchor="middle" class="nb">1</text>
+        <circle cx="287" cy="134" r="10.5" fill="var(--slate)"/><text x="287" y="138.5" text-anchor="middle" class="nb">2</text>
+        <text x="250" y="139" text-anchor="end" class="lk" data-i="fL2">hands over</text>
+      </svg>
+      <p class="fignote" data-i="figNote" data-html="1">A nominee is a caretaker, <b>not automatically the owner</b>. Write a Will, and align your nominees with it.</p>
+    </div>
+  </header>
+</div>
+
+<div id="navTop"></div>
+<nav class="tabs" id="nav" aria-label="App sections"></nav>
+<main class="w" id="main"></main>
+<button class="dock" id="dock" type="button" hidden><span id="dockT"></span><span style="color:var(--accent);font-weight:700" data-i="dockGo">See ↑</span></button>
+<footer>
+  <p class="w" style="margin-bottom:8px"><a href="../my-will/" target="_blank" rel="noopener" data-i="compLink">Companion app: My Will</a> · <a href="../" target="_blank" rel="noopener" data-i="bothLink">Both apps</a></p>
+  <div class="w" data-i="foot">Be Prepared · India · v3.2 · Free, offline-capable, zero-tracking public-service tool. Educational information verified 15 Dec 2026 — not legal, tax or investment advice. Verify current forms with your institution and consult a lawyer/CA for complex estates, foreign assets or disputes.</div>
+</footer>
+<div id="printarea"></div>
+
+<script>
+'use strict';
+(()=>{
+const VAULT_KEY='beprepared.v3.vault';
+const PLAIN_KEY='beprepared.v3.plain';
+const $=id=>document.getElementById(id);
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+
+/* ---------- Bilingual UI Dictionary ---------- */
+const T={
+h1:["Can your family find and claim it all if you cannot?","यदि आप न रहें या असमर्थ हों, तो क्या परिवार सब कुछ ढूँढ़ और पा सकेगा?"],
+lead:["Audit your nominations in 60 seconds, maintain a private offline asset map, or build a step-by-step claim plan after a death. Zero servers, zero tracking, zero external fonts.","60 सेकंड में नामांकन जाँचें, निजी ऑफ़लाइन संपत्ति सूची बनाएँ, या मृत्यु के बाद कदम-दर-कदम दावे की योजना पाएँ। कोई सर्वर नहीं, कोई ट्रैकिंग नहीं।"],
+ctaPlan:["Check my readiness","तैयारी जाँचें"],
+ctaClaim:["After a death: Claim plan","मृत्यु के बाद: दावा योजना"],
+ctaDemo:["Try fictional example","काल्पनिक उदाहरण देखें"],
+ctaDemoReload:["Reload example","उदाहरण फिर लोड करें"],
+checked:["Rules verified 15 Dec 2026 (RBI, SEBI, ISA Sec 213, Income-tax Act 2025) · Educational guidance only, not legal or tax advice.","नियम 15 दिसंबर 2026 को जाँचे गए (RBI, SEBI, ISA धारा 213, आयकर अधिनियम 2025) · केवल सामान्य जानकारी, क़ानूनी या टैक्स सलाह नहीं।"],
+fAsset:["Your money","आपका पैसा"],fAssetB:["& home","और घर"],
+fNom:["Nominee","नॉमिनी"],fNom2:["collects it","दावा करता है"],fNom3:["(a caretaker)","(संरक्षक)"],
+fWill:["Will","वसीयत"],fWill2:["decides who","वारिस तय करती है"],fWill3:["(or the law)","(या क़ानून)"],
+fHeir:["Legal heirs","कानूनी वारिस"],fHeir2:["own it","मालिक"],fL2:["hands over","सौंपता है"],
+figNote:["A nominee is a caretaker, <b>not automatically the owner</b>. Write a Will, and align your nominees with it.","नॉमिनी केवल संरक्षक है, <b>अपने-आप मालिक नहीं</b>। वसीयत लिखें और नॉमिनी उसी के अनुसार रखें।"],
+tPlan:["Plan & Register","तैयारी और सूची"],tPlanS:["Audit, cash runway & holdings","जाँच, नकद और संपत्तियाँ"],
+tClaim:["After a death","मृत्यु के बाद"],tClaimS:["Timeline, docs & 15-day clock","क्रम, काग़ज़ और 15-दिन घड़ी"],
+tHeirs:["Who inherits","वारिस कौन"],tHeirsS:["If there is no Will","वसीयत न हो तो"],
+tRules:["2026 Rules & Guide","2026 नियम और गाइड"],tRulesS:["Changes, myths & 38 assets","बदलाव, भ्रम और 38 संपत्तियाँ"],
+tVault:["Vault & Handover","वॉल्ट और बैकअप"],tVaultS:["Encryption, print & family test","एन्क्रिप्शन, प्रिंट और रिहर्सल"],
+dockGo:["View score","स्कोर देखें"],
+foot:["Be Prepared · India · v3.2 · Free, offline-capable, zero-tracking public-service tool. Educational information verified 15 Dec 2026 — not legal, tax or investment advice. Verify current forms with your institution and consult a lawyer/CA for complex estates, foreign assets or disputes.","Be Prepared · India · v3.2 · मुफ़्त, ऑफ़लाइन और बिना ट्रैकिंग वाला उपकरण। 15 दिसंबर 2026 को जाँची गई सामान्य जानकारी — क़ानूनी, टैक्स या निवेश सलाह नहीं। जटिल मामलों या विवाद में वकील/सीए से सलाह लें।"],
+compLink:["Companion app: My Will (draft your Will) ↗","साथी ऐप: My Will (वसीयत लिखें) ↗"],bothLink:["Both apps ↗","दोनों ऐप ↗"],
+yes:["Yes","हाँ"],no:["No","नहीं"],uns:["Not sure","पता नहीं"],
+st_g:["Ready","तैयार"],st_a:["Gap","कमी"],st_r:["Fix this","ठीक करें"],st_n:["Answer","जवाब दें"],
+sure:["Tap again to confirm","पुष्टि के लिए फिर टैप करें"]
+};
+const L=x=>Array.isArray(x)?(S.lang==='hi'&&x[1]?x[1]:x[0]):x;
+const t=k=>L(T[k]||[k]);
+
+/* ---------- Official Sources ---------- */
+const SRC={
+RBI:['RBI Deceased Customer Claims Directions (Sep 2025 / eff. Mar 2026)','https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12901'],
+RBI4:['PIB: Banking Laws Amendment — up to 4 nominees (Nov 2025)','https://pib.gov.in/PressReleasePage.aspx?PRID=2181734'],
+SEBI:['SEBI Modified Nomination Norms (29 May 2026, eff. 1 Sep 2026)','https://www.sebi.gov.in/legal/circulars/may-2026/ease-of-doing-investments-modified-norms-for-nomination-in-demat-accounts-and-mutual-fund-folios_101703.html'],
+TRANS:['SEBI Standardised Transmission Framework (23 Jul 2026)','https://www.sebi.gov.in/legal/circulars/jul-2026/ease-of-doing-investment-and-ease-of-doing-business-simplification-and-standardisation-of-the-framework-for-transmission-of-securities_103030.html'],
+AMFI:['AMFI Mutual Fund Transmission Guidance','https://www.amfiindia.com/investor/become-mf-distributor?zoneName=deathOfUnitHolder'],
+MITRA:['SEBI MITRA Unclaimed Mutual Fund Portal Circular','https://www.sebi.gov.in/legal/circulars/feb-2025/service-platform-for-investors-to-trace-inactive-and-unclaimed-mutual-fund-folios-mitra-mutual-fund-investment-tracing-and-retrieval-assistant-_91847.html'],
+UDGAM:['RBI UDGAM Unclaimed Deposits Portal','https://udgam.rbi.org.in/unclaimed-deposits/#/login'],
+IEPF:['IEPF Authority (Unclaimed Shares & Dividends)','https://www.iepf.gov.in/'],
+EPFO:['EPFO Official Portal (Composite Death Claim)','https://www.epfindia.gov.in/'],
+NPS:['PFRDA NPS Exit Guidance','https://pfrda.org.in/w/faqs/exits-for-all-citizen-model'],
+POST:['India Post Small Savings Portal','https://www.indiapost.gov.in/'],
+INS:['IRDAI Official Portal','https://irdai.gov.in/'],
+TAX:['Income Tax Portal: Register as Legal Heir','https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/register-legal-heir'],
+IT25:['Income-tax Act, 2025: Schedule II','https://www.incometaxindia.gov.in/w/schedule-ii-9'],
+LAW:['India Code Legislation Portal (ISA / HSA)','https://www.indiacode.nic.in/'],
+PROB:['Repealing and Amending Act, 2025 (Sec 213 Omitted)','https://prsindia.org/files/bills_acts/bills_parliament/2025/Repealing_And_Amending_Bill,2025.pdf'],
+GUCC:['Gujarat Uniform Civil Code, 2026 (Act No. 15 of 2026)','https://prsindia.org/files/bills_acts/bills_states/gujarat/2026/Bill17of2026GJ.pdf'],
+RTO:['Parivahan Vehicle Transfer Portal','https://parivahan.gov.in/'],
+MCA:['Ministry of Corporate Affairs','https://www.mca.gov.in/'],
+RBIHELP:['RBI CMS Complaint Portal','https://cms.rbi.org.in/'],
+SCORES:['SEBI SCORES Complaint Portal','https://scores.sebi.gov.in/'],
+BIMA:['IRDAI Bima Bharosa Portal','https://bimabharosa.irdai.gov.in/'],
+MFCENTRAL:['MFCentral (Check & Update MF Nominees)','https://www.mfcentral.com/'],
+EPFOMEM:['EPFO Unified Member Portal (E-Nomination)','https://unifiedportal-mem.epfindia.gov.in/memberinterface/'],
+NPSCRA:['Protean CRA / NPS Login','https://cra-nsdl.com/CRA/'],
+NSDLNOM:['NSDL Online Demat Nomination','https://eservices.nsdl.com/instademat-kyc-nomination/'],
+CDSLNOM:['CDSL Easi / Online Nomination','https://web.cdslindia.com/myeasitoken/home/login'],
+PARIVAHAN:['Parivahan Vahan Portal (RC Nominee)','https://vahan.parivahan.gov.in/']
+};
+const refLink=k=>SRC[k]?`<a href="${SRC[k][1]}" target="_blank" rel="noopener noreferrer">${esc(SRC[k][0])}</a>`:'';
+
+/* ---------- 38 Curated Indian Asset & Obligation Types ---------- */
+const CATS=[
+  ['bank',['Banking','बैंकिंग']],
+  ['mkt',['Shares & Mutual Funds','शेयर और म्यूचुअल फ़ंड']],
+  ['govt',['Small Savings & Pensions','सरकारी बचत और पेंशन']],
+  ['ins',['Insurance','बीमा']],
+  ['prop',['Property & Valuables','संपत्ति और क़ीमती सामान']],
+  ['biz',['Business, Practice & Special','व्यापार, क्लिनिक और विशेष']],
+  ['debt',['Loans, Cards & Digital','लोन, कार्ड और डिजिटल']]
+];
+const DOCS={
+  dc:['Death certificate (attested copy)','मृत्यु प्रमाणपत्र (सत्यापित प्रति)'],
+  kyc:['Claimant PAN, Aadhaar & photo','दावेदार का PAN, आधार और फ़ोटो'],
+  idd:['Deceased PAN & identity proof','मृतक का PAN और पहचान प्रमाण'],
+  form:['Institution claim / transmission form','संस्था का दावा / ट्रांसमिशन फ़ॉर्म'],
+  rec:['Passbook, statement, certificate or policy','पासबुक, स्टेटमेंट, प्रमाणपत्र या पॉलिसी'],
+  bk:['Claimant bank proof / cancelled cheque','दावेदार का बैंक प्रमाण / रद्द चेक'],
+  cml:['Claimant Demat Client Master List (CML)','दावेदार की डीमैट क्लाइंट मास्टर लिस्ट (CML)'],
+  rel:['Proof of relationship / family record','रिश्ते का प्रमाण'],
+  lhc:['Legal heir or succession certificate','कानूनी वारिस या उत्तराधिकार प्रमाणपत्र'],
+  noc:['NOC from other heirs + Indemnity bond','अन्य वारिसों के NOC + क्षतिपूर्ति बॉन्ड'],
+  will:['Original / attested copy of Will','वसीयत की प्रति'],
+  title:['Title / sale deed, share certificate, tax bill','टाइटल डीड, शेयर सर्टिफ़िकेट, टैक्स बिल'],
+  land:['7/12 extract, khatauni or land record','7/12, खतौनी या भूमि अभिलेख'],
+  med:['Hospital bills, discharge summary / FIR (accident)','अस्पताल के बिल / दुर्घटना एफ़आईआर'],
+  rc:['RC book, vehicle insurance & hypothecation details','आरसी बुक, वाहन बीमा विवरण'],
+  deed:['Partnership deed / LLP agreement / MOA-AOA','साझेदारी डीड / LLP समझौता / कंपनी रिकॉर्ड'],
+  ppo:['UAN / PRAN / PPO / employer service record','UAN / PRAN / पीपीओ / सेवा रिकॉर्ड'],
+  loan:['Loan statement & credit-life cover details','लोन स्टेटमेंट और लोन बीमा विवरण'],
+  bills:['Inventory list & purchase invoices','सामान की सूची और ख़रीद के बिल']
+};
+
+// id, cat, kind(nom|will|know), role(asset|debt|cover|info), bankClock, maxNom, stage(1-4), authority, docs[], source, name[en,hi], action[en,hi], fix[en,hi], caveat[en,hi]
+const RAW=[
+['sb','bank','nom','asset',1,4,2,'Bank branch',['idd','form','rec','bk'],'RBI',['Savings / current account','बचत / चालू खाता'],['Submit claim form, death certificate & KYC at branch. With nominee/survivor, bank must settle within 15 calendar days of complete documents.','शाखा में दावा फ़ॉर्म, मृत्यु प्रमाणपत्र और KYC दें। नॉमिनी/जीवित धारक होने पर पूरे काग़ज़ के 15 दिन में भुगतान अनिवार्य।'],['Add up to 4 nominees (% shares or successive order under Nov 2025 rules).','अधिकतम 4 नॉमिनी जोड़ें (% हिस्सा या क्रम, नवंबर 2025 नियम)।'],['Nominee/survivor receipt does not settle final beneficial ownership.','नॉमिनी/जीवित धारक की प्राप्ति अंतिम मालिकाना हक़ तय नहीं करती।']],
+['fd','bank','nom','asset',1,4,2,'Bank branch',['form','rec','bk'],'RBI',['Fixed & recurring deposits (FD/RD)','सावधि और आवर्ती जमा (FD/RD)'],['Request premature payout (zero penalty under RBI rules) or continuation in claimant name till maturity. 15-day clock applies.','बिना पेनल्टी समयपूर्व भुगतान लें या परिपक्वता तक जारी रखें। 15 दिन की सीमा लागू।'],['Add up to 4 nominees; confirm survivorship clause on joint FDs.','अधिकतम 4 नॉमिनी जोड़ें; संयुक्त FD में उत्तरजीविता शर्त जाँचें।'],['Check joint mandate ("Either or Survivor" vs "Jointly").','संयुक्त शर्त जाँचें।']],
+['lock','bank','nom','info',1,4,2,'Bank branch',['form','rec'],'RBI',['Bank locker & safe custody','बैंक लॉकर और सेफ़ कस्टडी'],['Bank must communicate an inventory schedule within 15 calendar days of full papers (₹5,000/day fine for delay). Contents are listed before witnesses.','पूरे काग़ज़ के 15 दिन में बैंक को सूची की तारीख़ बतानी होगी (देरी पर ₹5,000/दिन जुर्माना)।'],['Add up to 4 nominees in successive order (lockers allow order only, not % split). Keep contents list with your Will.','क्रम में अधिकतम 4 नॉमिनी जोड़ें। सामान की सूची वसीयत के साथ रखें।'],['Access to locker contents is not proof of ownership; avoid double-counting gold inside.','लॉकर खुलना मालिकाना हक़ नहीं; अंदर के सोने को दो बार न गिनें।']],
+['shr','mkt','nom','asset',0,3,2,'Broker / Depository Participant (DP)',['form','rec','cml'],'TRANS',['Listed shares, ETFs & Gold ETFs (Demat)','लिस्टेड शेयर, ETF और गोल्ड ETF (डीमैट)'],['Submit Transmission Request Form + CML to DP. Joint-holder deletion needs only death certificate. Quick Transmission applies up to ₹30,000 (demat).','DP को ट्रांसमिशन फ़ॉर्म और CML दें। संयुक्त धारक हटाने के लिए केवल मृत्यु प्रमाणपत्र। ₹30,000 तक त्वरित ट्रांसमिशन।'],['Add up to 3 nominees with % shares (SEBI May/Sep 2026 rules).','% हिस्से के साथ अधिकतम 3 नॉमिनी जोड़ें (SEBI सितंबर 2026 नियम)।'],['Transmission is not a sale; retain original purchase cost & dates for future capital gains tax.','ट्रांसमिशन बिक्री नहीं है; मूल ख़रीद लागत और तारीख़ संभालें।']],
+['mf','mkt','nom','asset',0,3,2,'AMC / RTA (CAMS, KFintech) or DP',['form','rec','bk'],'AMFI',['Mutual funds (SOA or Demat)','म्यूचुअल फ़ंड (SOA या डीमैट)'],['Apply to AMC/RTA (non-demat) or DP (demat). Units transmit to claimant; redeem separately later if desired.','ग़ैर-डीमैट के लिए AMC/RTA और डीमैट के लिए DP को आवेदन दें। यूनिट ट्रांसमिशन के बाद ही बेचें।'],['Add up to 3 nominees; check across all AMCs via MF Central.','अधिकतम 3 नॉमिनी जोड़ें; MF Central पर सभी फ़ोलियो जाँचें।'],['July 2026 SEBI transmission rules standardise forms & thresholds across RTAs/DPs.','जुलाई 2026 SEBI नियम सभी RTA/DP पर समान फ़ॉर्म लागू करते हैं।']],
+['sgb','mkt','nom','asset',0,3,2,'DP / Issuing bank or post office',['form','rec'],'RBI',['Sovereign Gold Bonds (SGBs)','सॉवरेन गोल्ड बॉन्ड (SGB)'],['Transmit via DP (if demat) or issuing bank/post office (if certificate). Retain issue dates for maturity tax exemption.','डीमैट हों तो DP से, नहीं तो जारी करने वाले बैंक/डाकघर से ट्रांसमिशन कराएँ।'],['Confirm nomination on both demat and bank-held SGB certificates.','डीमैट और बैंक दोनों के SGB में नॉमिनी जाँचें।'],['Check redemption tax rules on early exit vs maturity.','समयपूर्व निकासी और परिपक्वता के टैक्स नियम जाँचें।']],
+['bnd','mkt','nom','asset',0,3,2,'DP / Issuer / RTA',['form','rec'],'TRANS',['Corporate bonds, NCDs & InvITs/REITs','कॉर्पोरेट बॉन्ड, NCD और InvIT/REIT'],['Transmit units/bonds to claimant demat and update interest/distribution bank mandate.','दावेदार के डीमैट में ट्रांसमिशन कराएँ और ब्याज बैंक खाता बदलवाएँ।'],['Ensure demat nomination covers bonds & InvITs; check physical certificates.','डीमैट नामांकन जाँचें और काग़ज़ी प्रमाणपत्र सूचीबद्ध करें।'],['Track unpaid interest or distributions in RTA records.','बकाया ब्याज/डिस्ट्रीब्यूशन की जाँच करें।']],
+['pms','mkt','nom','asset',0,3,3,'PMS / AIF manager & custodian',['form','rec','bk'],'SEBI',['PMS / AIF portfolio','PMS / AIF पोर्टफ़ोलियो'],['Notify portfolio manager; reconcile holdings, fees and cash balance; transmit securities via custodian DP.','पोर्टफ़ोलियो मैनेजर को सूचित करें; होल्डिंग और नकद मिलाएँ और ट्रांसमिशन कराएँ।'],['Verify nomination in both the PMS agreement and linked custodial demat account.','PMS समझौते और कस्टोडियल डीमैट दोनों में नॉमिनी जाँचें।'],['Custody structure and lock-in terms vary by contract.','कस्टडी और लॉक-इन शर्तें समझौते पर निर्भर हैं।']],
+['unl','mkt','nom','asset',0,3,3,'Company / RTA / DP',['form','rec','deed'],'MCA',['Unlisted / private company shares','अनलिस्टेड / प्राइवेट कंपनी के शेयर'],['Apply to company/RTA for transmission and update Register of Members. Check Articles for transfer restrictions.','कंपनी/RTA में ट्रांसमिशन आवेदन दें और सदस्य रजिस्टर अपडेट कराएँ।'],['File company nomination form (SH-13) and explicitly include these shares in your Will.','कंपनी का SH-13 फ़ॉर्म भरें और वसीयत में स्पष्ट उल्लेख करें।'],['Private company Articles and shareholder agreements may restrict transfers.','आर्टिकल्स ऑफ़ एसोसिएशन में प्रतिबंध हो सकते हैं।']],
+['iepf','mkt','know','asset',0,0,3,'Company / RTA / IEPF Authority',['form','rec','lhc'],'IEPF',['Unpaid dividends / IEPF claims','अदा न हुए डिविडेंड / IEPF दावे'],['Trace forgotten shares/dividends via RTA & IEPF portal; file IEPF-5 with entitlement proof.','RTA और IEPF पोर्टल पर खोजें और IEPF-5 से दावा करें।'],['Keep physical share folios dematerialised and bank mandates active so assets never lapse to IEPF.','शेयर डीमैट में रखें और बैंक खाता सक्रिय रखें।'],['IEPF recovery is slow and paperwork-intensive.','IEPF से वसूली में अधिक समय लगता है।']],
+['ppf','govt','nom','asset',0,4,2,'Bank / Post office',['form','rec','bk'],'POST',['PPF (Public Provident Fund)','पीपीएफ (PPF)'],['Submit death claim to close account and receive balance + accrued interest. Account cannot be continued by heirs.','खाता बंद कर ब्याज सहित भुगतान लेने के लिए मृत्यु दावा दें। वारिस खाता जारी नहीं रख सकते।'],['Add/confirm nominee(s) at your bank or post office branch.','बैंक या डाकघर में नॉमिनी जोड़ें/जाँचें।'],['Interest continues at PPF rate until settlement, but no fresh deposits are allowed.','नए जमा नहीं हो सकते; खाता बंद ही करना होता है।']],
+['pos','govt','nom','asset',0,4,2,'Post office / Authorised bank',['form','rec','bk'],'POST',['Post Office schemes (NSC, KVP, MIS, TD)','डाकघर योजनाएँ (NSC, KVP, MIS, TD)'],['Claim with passbook/certificates under current small-savings rules. Check whether continuation or closure applies.','पासबुक/प्रमाणपत्र के साथ डाकघर में दावा करें।'],['Confirm nomination on every individual certificate or passbook.','हर प्रमाणपत्र/पासबुक पर नॉमिनी जाँचें।'],['Without nominee, larger claims may require a Succession Certificate.','नॉमिनी न होने पर बड़ी रक़म के लिए उत्तराधिकार प्रमाणपत्र लग सकता है।']],
+['scss','govt','nom','asset',0,4,2,'Bank / Post office',['form','rec','bk'],'POST',['Senior Citizens Savings Scheme (SCSS)','वरिष्ठ नागरिक बचत योजना (SCSS)'],['Claim closure payout, OR if spouse is joint holder / sole nominee and meets age eligibility, request continuation till maturity.','बंद कर भुगतान लें, या पात्र पति/पत्नी संयुक्त धारक/एकमात्र नॉमिनी हों तो परिपक्वता तक जारी रखें।'],['Add spouse as joint holder or nominee and note maturity dates.','पति/पत्नी को संयुक्त धारक या नॉमिनी बनाएँ।'],['Spouse continuation is subject to overall SCSS deposit cap.','जारी रखने पर कुल SCSS सीमा लागू होती है।']],
+['ssy','govt','know','asset',0,0,3,'Bank / Post office',['rec','rel'],'POST',['Sukanya Samriddhi (for daughter)','सुकन्या समृद्धि (बेटी के लिए)'],['Account belongs to the girl child. If guardian dies, register a replacement guardian. If girl dies, close and settle to guardian.','खाता बेटी का है। अभिभावक की मृत्यु पर नया अभिभावक दर्ज कराएँ।'],['Tell family which branch holds the account and store passbook securely.','परिवार को बैंक/डाकघर शाखा की जानकारी दें।'],['Death of guardian vs death of girl child follow different rules.','अभिभावक और बेटी की मृत्यु के नियम अलग हैं।']],
+['epf','govt','nom','asset',0,4,2,'EPFO (online) / Employer',['form','ppo','bk','rel'],'EPFO',['EPF + EDLI death insurance','EPF + EDLI मृत्यु बीमा'],['File Composite Death Claim (Form 20 / 5IF) with UAN via EPFO portal or employer. Covers both PF corpus and EDLI insurance.','UAN से EPFO पोर्टल या नियोक्ता द्वारा संयुक्त मृत्यु दावा करें (PF और EDLI दोनों)।'],['Complete EPFO e-nomination online. If you have a family, nominees must be family members.','EPFO पोर्टल पर ई-नामांकन करें (परिवार हो तो केवल परिवार के सदस्य)।'],['Nomination made before marriage becomes invalid upon marriage under EPF rules.','शादी के बाद पहले का EPF नामांकन अमान्य हो जाता है।']],
+['eps','govt','know','info',0,0,2,'EPFO / Employer',['ppo','rel','bk'],'EPFO',['EPS family pension','EPS पारिवारिक पेंशन'],['Apply via Form 10D / composite claim for monthly widow/widower pension and up to 2 children (till age 25).','फ़ॉर्म 10D से पति/पत्नी और 25 वर्ष तक के दो बच्चों के लिए मासिक पेंशन का दावा करें।'],['Keep UAN and family Aadhaar/birth records consistent across EPFO.','UAN और परिवार के आधार/जन्म रिकॉर्ड सही रखें।'],['Monthly statutory pension, not an inheritable lump sum.','यह मासिक पेंशन है, एकमुश्त विरासत नहीं।']],
+['nps','govt','nom','asset',0,3,2,'CRA / PoP / Employer nodal office',['form','ppo','bk'],'NPS',['NPS (National Pension System)','एनपीएस (NPS)'],['Initiate death exit via PoP/CRA. Non-govt nominees can take 100% lump sum or buy annuity. Govt employees: verify family pension interaction first.','PoP/CRA से मृत्यु निकासी करें। ग़ैर-सरकारी नॉमिनी 100% एकमुश्त ले सकते हैं।'],['Update up to 3 nominees in CRA login and note your PRAN.','CRA लॉगिन में अधिकतम 3 नॉमिनी जोड़ें और PRAN लिखकर रखें।'],['Existing annuity contracts follow their chosen payout option (return of purchase price vs life-only).','मौजूदा एन्युटी अनुबंध की शर्तों के अनुसार चलती है।']],
+['pen','govt','know','info',0,0,1,'Pension office & disbursing bank',['ppo','rel','bk'],'LAW',['Govt / employer pension & annuities','सरकारी / नियोक्ता पेंशन और एन्युटी'],['Notify pension disbursing bank immediately to stop old pension (prevents excess-payment recovery) and apply for family pension with PPO.','पुरानी पेंशन तुरंत रुकवाएँ और पीपीओ से पारिवारिक पेंशन के लिए आवेदन करें।'],['Keep PPO number and annuity option document in the family folder.','पीपीओ नंबर और एन्युटी शर्तें फ़ैमिली फ़ोल्डर में रखें।'],['Some annuities stop on death; others pay spouse or return purchase price.','कुछ एन्युटी मृत्यु पर बंद हो जाती हैं; शर्तें जाँचें।']],
+['grat','govt','nom','asset',0,4,2,'Employer HR / Trust',['form','ppo','rel','bk'],'LAW',['Gratuity & unpaid employer dues','ग्रेच्युटी और नियोक्ता बकाया'],['Contact HR for unpaid salary, leave encashment, gratuity, ESOPs and group term cover.','बकाया वेतन, लीव एनकैशमेंट, ग्रेच्युटी और ग्रुप बीमा के लिए HR से संपर्क करें।'],['Update HR nomination forms (Form F for Gratuity) after marriage or childbirth.','शादी या संतान के बाद HR का ग्रेच्युटी फ़ॉर्म-F अपडेट करें।'],['Check vesting rules for unvested ESOPs/RSUs upon death.','मृत्यु पर ESOP/RSU के नियम जाँचें।']],
+['life','ins','nom','cover',0,4,2,'Life insurance company',['form','rec','bk'],'INS',['Life insurance (Term / Endowment / ULIP)','जीवन बीमा (टर्म / एंडोमेंट / ULIP)'],['Intimate insurer early and submit claim form, policy, death certificate & claimant KYC. Death payout is tax-free under Schedule II(2), Income-tax Act 2025.','बीमा कंपनी को शीघ्र सूचित करें। आयकर अधिनियम 2025 की अनुसूची II(2) के तहत मृत्यु दावा कर-मुक्त है।'],['Name spouse, children or parents as nominees (Sec 39(7) beneficial nominee) AND align your Will.','पति/पत्नी, संतान या माता-पिता को नॉमिनी बनाएँ और वसीयत में भी वही लिखें।'],['Policies under 3 years face closer scrutiny (Sec 45); assignments override nomination.','3 साल से कम पुरानी पॉलिसी की गहन जाँच हो सकती है।']],
+['hlth','ins','nom','info',0,2,2,'Health insurer / TPA',['form','med','rec'],'INS',['Health insurance','स्वास्थ्य बीमा'],['Settle pre-death hospitalisation claims via TPA; on a family floater, transfer proposer status so surviving family keeps continuity & no-claim bonus.','मृत्यु पूर्व अस्पताल बिल का दावा करें और फ़ैमिली फ़्लोटर को जीवित सदस्य के नाम जारी रखवाएँ।'],['Ensure spouse knows policy number, TPA contact and renewal date.','पति/पत्नी को पॉलिसी नंबर और नवीनीकरण तारीख़ पता हो।'],['Not a death-benefit policy; do not add sum insured to net worth.','यह मृत्यु-लाभ पॉलिसी नहीं है।']],
+['pa','ins','nom','cover',0,4,2,'Insurer / Card or Bank provider',['form','med','rec'],'INS',['Personal accident & bundled card/loan cover','दुर्घटना बीमा और कार्ड/लोन कवर'],['Notify promptly on accidental death (strict reporting windows apply). Also check complimentary covers on debit/credit cards, salary accounts & RuPay.','दुर्घटना में मृत्यु पर तुरंत सूचित करें। कार्ड और बैंक खाते से जुड़े मुफ़्त बीमा भी जाँचें।'],['List all standalone AND hidden card/bank accident covers in your family note.','सभी कार्ड/बैंक से जुड़े दुर्घटना बीमा की सूची बनाएँ।'],['Requires FIR, panchnama and post-mortem report for accidental claims.','दुर्घटना दावे में एफ़आईआर और पोस्टमॉर्टम रिपोर्ट लगती है।']],
+['home','prop','will','asset',0,0,3,'Housing society / Municipality / Sub-registrar',['title'],'LAW',['Residential home or flat','घर या फ़्लैट'],['Establish succession (Will or heirship), transfer society share certificate, then apply for municipal/revenue mutation.','उत्तराधिकार स्थापित कर सोसाइटी शेयर सर्टिफ़िकेट और नगरपालिका नामांतरण कराएँ।'],['Write a clear Will. A housing society nominee is only a provisional trustee, never the owner.','स्पष्ट वसीयत लिखें। सोसाइटी नॉमिनी मालिक नहीं होता।'],['Mutation updates tax records only; it is NOT conclusive proof of title.','नामांतरण मालिकाना हक़ साबित नहीं करता।']],
+['comm','prop','will','asset',0,0,3,'Municipality / Sub-registrar',['title'],'LAW',['Commercial property (shop / office)','दुकान या ऑफ़िस'],['Complete title succession, mutate records, update GST/commercial licences and instruct tenants on revised rent account.','उत्तराधिकार व नामांतरण पूरा करें और किरायेदारों को नया खाता बताएँ।'],['Keep original sale deeds, lease agreements and tax receipts together; cover in Will.','डीड, किरायानामा और टैक्स रसीदें साथ रखें; वसीयत में शामिल करें।'],['Business use does not bypass personal succession law.','व्यावसायिक उपयोग से उत्तराधिकार नियम नहीं बदलते।']],
+['land','prop','will','asset',0,0,3,'State revenue office (Talati / Patwari)',['land','title'],'LAW',['Agricultural land or plot','खेती की ज़मीन या प्लॉट'],['Apply at local revenue office for heirship entry (Varsai / mutation) in 7/12, khatauni or RoR per state law.','तलाटी/पटवारी कार्यालय में 7/12 या खतौनी में वारसाई दर्ज कराएँ।'],['List exact survey/gat numbers and village/taluka in your Will.','वसीयत में सटीक सर्वे नंबर और गाँव/तालुका लिखें।'],['State tenancy & agricultural-land ownership laws vary widely (e.g., farmer status rules).','कृषि भूमि के नियम हर राज्य में अलग हैं।']],
+['gold','prop','will','asset',0,0,3,'Executor / Family',['bills'],'LAW',['Physical gold, silver & valuables','सोना, चाँदी और क़ीमती सामान'],['Prepare a signed inventory with witnesses/family present, retain purchase bills (for future capital gains proof), and distribute per Will/law.','परिवार के सामने सूची बनाएँ, बिल संभालें और वसीयत/क़ानून अनुसार बाँटें।'],['Keep invoices and clearly distinguish stridhan/personal jewellery from estate gold in your Will.','बिल रखें और वसीयत में स्त्रीधन व अपनी संपत्ति का अंतर स्पष्ट रखें।'],['Do not double-count jewellery already recorded under a bank locker.','बैंक लॉकर के सामान के साथ दो बार न गिनें।']],
+['veh','prop','nom','asset',0,1,3,'RTO / Parivahan & Insurer',['rc','form'],'RTO',['Car or two-wheeler','कार या दो-पहिया'],['Intimate RTO within 30 days and apply for transfer (Form 31) within 3 months on Parivahan. Clear loan hypothecation if financed, and update motor insurance.','30 दिन में आरटीओ को सूचित करें और 3 महीने में फ़ॉर्म 31 से ट्रांसफ़र कराएँ। फिर बीमा बदलवाएँ।'],['Add a nominee in the RC on Parivahan portal — avoids complex heirship paperwork.','परिवहन पोर्टल पर RC में नॉमिनी जोड़ें।'],['Driving under a deceased owner’s un-transferred insurance policy risks claim rejection.','बीमा ट्रांसफ़र न कराने पर क्लेम रद्द हो सकता है।']],
+['firm','biz','will','asset',0,0,3,'Partners / Registrar of Firms / MCA',['deed'],'MCA',['Partnership firm or LLP interest','साझेदारी फ़र्म या LLP हिस्सा'],['Review death clause in Partnership Deed / LLP Agreement to settle capital & profit share or admit successor; file statutory updates.','डीड/LLP समझौते की मृत्यु शर्त देखें और पूँजी/लाभ का निपटान करें।'],['Ensure partnership deed explicitly states valuation and payout mechanism on a partner’s death.','डीड में मृत्यु पर मूल्यांकन और भुगतान की स्पष्ट शर्त रखें।'],['Heirs do not automatically become partners or designated partners.','वारिस अपने-आप साझेदार नहीं बनते।']],
+['co','biz','will','asset',0,0,3,'Company Board / MCA',['deed','form'],'MCA',['Private company ownership & directorship','प्राइवेट कंपनी स्वामित्व और डायरेक्टर पद'],['Transmit shares per Articles; file DIR-12 with MCA to record cessation of directorship and appoint replacement signatory/director quickly.','शेयर ट्रांसमिशन कराएँ, MCA में DIR-12 भरें और बैंक हस्ताक्षरकर्ता बदलें।'],['Have a second director/signatory and a documented business continuity plan.','दूसरा डायरेक्टर/हस्ताक्षरकर्ता और व्यापार निरंतरता योजना रखें।'],['Directorship ends immediately on death and cannot be inherited.','मृत्यु पर डायरेक्टर पद समाप्त हो जाता है।']],
+['prac','biz','will','asset',0,0,2,'Practice entity / Staff / Professional advisers',['deed','rec'],'LAW',['Professional practice / clinic / proprietorship','क्लिनिक / प्रोफ़ेशनल प्रैक्टिस / प्रोप्राइटरशिप'],['Arrange authorised continuity for staff payroll, rent, patient/client record custody, statutory licences and receivables settlement.','स्टाफ़ वेतन, किराया, मरीज़/ग्राहक रिकॉर्ड की सुरक्षा और बकाया वसूली की व्यवस्था करें।'],['Document clinic/practice closure or handover instructions, CA contact and record-custody plan.','हैंडओवर योजना, सीए संपर्क और रिकॉर्ड सुरक्षा निर्देश लिखकर रखें।'],['Personal professional registrations/medical licences cannot be transferred to heirs.','व्यक्तिगत प्रोफ़ेशनल लाइसेंस ट्रांसफ़र नहीं होते।']],
+['huf','biz','will','asset',0,0,3,'Surviving coparceners / CA / Lawyer',['deed','title'],'LAW',['HUF / Ancestral property','HUF / पैतृक संपत्ति'],['Determine deceased’s notional coparcenary share and surviving Karta succession with a CA/lawyer before distributing or partitioning.','सीए/वकील से मृतक का सहदायिक हिस्सा और नए कर्ता की प्रक्रिया तय करें।'],['Maintain clean HUF books separating individual self-acquired assets from HUF assets.','अपनी और HUF संपत्तियों का रिकॉर्ड अलग रखें।'],['A Will can only dispose of your undivided share in HUF property, not the entire HUF.','वसीयत से केवल HUF में अपना हिस्सा दिया जा सकता है।']],
+['forn','biz','will','asset',0,0,4,'Foreign custodian / Cross-border adviser',['rec','will'],'LAW',['Foreign assets / NRI holdings / US stocks','विदेशी संपत्ति / NRI खाते / विदेशी शेयर'],['Seek cross-border tax & legal advice on local probate, estate tax thresholds (e.g., US situs estate tax) and FEMA remittance rules.','विदेशी प्रोबेट, एस्टेट टैक्स और FEMA नियमों के लिए विशेषज्ञ सलाह लें।'],['Record country, broker/custodian name and whether a local Will is needed.','देश, ब्रोकर और स्थानीय वसीयत की आवश्यकता नोट करें।'],['Indian Wills may not be directly enforceable abroad without local resealing/probate.','भारतीय वसीयत विदेश में सीधे लागू न हो सकती है।']],
+['dues','biz','know','asset',0,0,3,'Landlord / Tenant / Borrower / Society',['rec'],'LAW',['Rental deposits, chit funds & receivables','किराया जमा, चिट फ़ंड और बकाया वसूली'],['Notify counterparties with death certificate & entitlement proof to recover security deposits, unpaid invoices or personal loans given.','जमा राशि, बकाया बिल या दिए गए उधार की वसूली के लिए संपर्क करें।'],['Keep a dated list of money lent, rental deposits and society/club deposits with agreements.','दिए गए उधार और जमा राशियों की लिखित सूची रखें।'],['Informal undocumented loans are very hard for families to recover.','बिना लिखित सबूत के उधार वसूलना कठिन होता है।']],
+['tax','biz','know','info',0,0,4,'Income Tax e-filing portal / CA',['idd','lhc','bk'],'TAX',['Income tax filing & pending refunds','आयकर रिटर्न और बकाया रिफ़ंड'],['Register as Representative Assessee (Legal Heir) on the e-filing portal, file return for period up to death, handle notices and claim refunds.','ई-फ़ाइलिंग पोर्टल पर कानूनी प्रतिनिधि बनकर अंतिम रिटर्न भरें और रिफ़ंड लें।'],['Tell family your CA’s contact and where AIS / capital-gains cost records are stored.','परिवार को अपने सीए का संपर्क और ख़रीद लागत रिकॉर्ड बताएँ।'],['Keep original cost & acquisition date records of inherited property/shares for future sales.','भविष्य की बिक्री हेतु मूल ख़रीद लागत के काग़ज़ संभालें।']],
+['loan','debt','know','debt',0,0,1,'Bank / NBFC lender',['loan'],'RBI',['Loans (Home, Car, Personal, Business)','लोन (होम, कार, पर्सनल, बिज़नेस)'],['Inform lender immediately; check if credit-life/loan-protection insurance pays off the balance. Reconcile collateral and co-borrower duties.','ऋणदाता को तुरंत बताएँ और लोन-बीमा जाँचें।'],['Verify loan-protection cover and inform family of any guarantees or co-borrower liabilities.','लोन बीमा जाँचें और सह-ऋणी/गारंटर की जानकारी परिवार को दें।'],['Heirs are NOT personally liable beyond inherited estate value, unless they are co-borrowers or guarantors.','सह-ऋणी या गारंटर न हों तो वारिस व्यक्तिगत रूप से ज़िम्मेदार नहीं।']],
+['cc','debt','know','debt',0,0,1,'Card issuer',['rec'],'RBI',['Credit cards','क्रेडिट कार्ड'],['Notify issuer immediately to block card, stop autopay/standing mandates, check bundled accident cover and settle dues from estate.','कार्ड तुरंत ब्लॉक कराएँ, ऑटोपे बंद करें और जुड़ा बीमा जाँचें।'],['List active cards and auto-debited household bills so family can switch payments cleanly.','सक्रिय कार्ड और ऑटोपे बिलों की सूची रखें।'],['Never use the deceased’s card, UPI or net banking after death.','मृत्यु के बाद मृतक के कार्ड, UPI या नेट बैंकिंग का उपयोग न करें।']],
+['wal','debt','know','info',0,0,3,'Wallet / App / Digital providers',['rec'],'LAW',['Digital estate, wallets & subscriptions','डिजिटल एस्टेट, वॉलेट और सब्सक्रिप्शन'],['Use official legacy tools (Apple Legacy Contact, Google Inactive Account Manager), claim wallet balances and cancel recurring subscriptions.','आधिकारिक लेगेसी टूल से डेटा सुरक्षित करें, वॉलेट बैलेंस लें और सब्सक्रिप्शन बंद करें।'],['Set up Apple Legacy Contact / Google Inactive Account Manager and list essential paid subscriptions.','Apple Legacy Contact / Google Inactive Account Manager सेट करें।'],['UPI is an interface to a bank account — do not double-count the balance. Never share passwords.','UPI बैंक से जुड़ा है — दो बार न गिनें। पासवर्ड साझा न करें।']],
+['cry','debt','will','asset',0,0,3,'Exchange / Self-custody',['rec'],'TAX',['Cryptocurrency / VDAs','क्रिप्टोकरेंसी / VDA'],['Contact Indian exchange deceased-user support with heir papers; for self-custody, heirs need lawful access to offline recovery instructions.','एक्सचेंज के मृतक-खाता सपोर्ट से संपर्क करें; निजी वॉलेट के लिए सुरक्षित रिकवरी निर्देश आवश्यक।'],['Document where VDAs sit and store recovery instructions offline — NEVER inside this app or in a public Will.','एक्सचेंज का नाम लिखें; सीड फ़्रेज़ कभी ऐप या वसीयत में न लिखें।'],['Self-custody keys lost on death are permanently unrecoverable; VDA gains attract specific tax rules.','प्राइवेट की खोने पर कॉइन हमेशा के लिए खो जाते हैं।']]
+];
+
+
+/* ---------- Actionable "How to Check & How to Add/Update Nominee" Guide (All 38 Asset Types) ---------- */
+const NOM_GUIDE={
+sb:{
+  chk:['Check your bank passbook front page, monthly statement, or NetBanking / Mobile App → Profile / Account Services → Nominee Inquiry.','पासबुक के पहले पन्ने, मासिक स्टेटमेंट या नेटबैंकिंग/मोबाइल ऐप → अकाउंट सर्विसेज → नॉमिनी इन्क्वायरी में जाँचें।'],
+  add:['Online: NetBanking / Mobile App → Services → Add/Update Nominee (OTP/e-sign). Offline: Submit Form DA1 (add), DA2 (cancel), or DA3 (modify) at your home branch and collect written acknowledgement (required within 3 working days). Nov 2025 rule: up to 4 nominees (% shares or successive order).','ऑनलाइन: नेटबैंकिंग/ऐप → नॉमिनी जोड़ें/बदलें (OTP)। ऑफ़लाइन: शाखा में फ़ॉर्म DA1 (जोड़ें) / DA3 (बदलें) दें और लिखित रसीद लें। नवंबर 2025 नियम: अधिकतम 4 नॉमिनी (% हिस्सा या क्रम)।'],
+  link:'RBI4'
+},
+fd:{
+  chk:['Inspect each FD/RD receipt or advice ("Nomination Registered: Yes/No" is printed on it), or check NetBanking → Deposits → View Details for EVERY individual FD (savings-account nomination does not always auto-copy to FDs).','प्रत्येक FD/RD रसीद या नेटबैंकिंग → डिपॉज़िट विवरण में अलग-अलग जाँचें (बचत खाते का नॉमिनी हर FD पर अपने-आप लागू नहीं होता)।'],
+  add:['Online: NetBanking → Fixed Deposits → Update Nominee per deposit. Offline: Submit Form DA1 / DA3 at the branch listing each FD number. Up to 4 nominees allowed (simultaneous % or successive order). For joint FDs, all joint holders must consent.','ऑनलाइन: नेटबैंकिंग में हर FD के लिए नॉमिनी अपडेट करें। ऑफ़लाइन: शाखा में फ़ॉर्म DA1/DA3 दें। अधिकतम 4 नॉमिनी संभव; संयुक्त FD में सभी धारकों के हस्ताक्षर ज़रूरी।'],
+  link:'RBI4'
+},
+lock:{
+  chk:['Check your locker allotment letter / annual rent receipt or ask the branch locker desk to print/confirm the current nomination entry on file.','लॉकर आवंटन पत्र / वार्षिक किराया रसीद देखें या बैंक शाखा के लॉकर डेस्क से पुष्टि लें।'],
+  add:['Visit the branch with ID (all joint hirers must sign) and submit Form SL1 (add), SL2 (cancel), or SL3 (modify). Nov 2025 rule: up to 4 nominees allowed in SUCCESSIVE ORDER only (no % splits). Collect signed acknowledgement.','शाखा में ID के साथ जाएँ (संयुक्त लॉकर में सभी धारकों के हस्ताक्षर) और फ़ॉर्म SL1 (जोड़ें) या SL3 (बदलें) दें। नवंबर 2025 नियम: अधिकतम 4 नॉमिनी केवल क्रम से (एक के बाद एक)।'],
+  link:'RBI4'
+},
+shr:{
+  chk:['Open your monthly NSDL/CDSL Consolidated Account Statement (CAS) — SEBI 2026 rules require statements to display nominee status — or log in to your broker/DP portal (e.g., Zerodha Console, ICICI Direct) → Profile → Nominees.','मासिक NSDL/CDSL CAS स्टेटमेंट देखें या ब्रोकर/DP पोर्टल (जैसे Zerodha Console / ICICI Direct) → प्रोफ़ाइल → नॉमिनी में जाँचें।'],
+  add:['Online: Broker/DP portal or NSDL/CDSL e-Services → Add/Update Nominee (OTP/e-sign; no witness needed). Offline: Submit Annexure-A to your DP (all joint holders must sign). SEBI May/Sep 2026 rule: up to 3 nominees with % shares; only name & relationship are mandatory (DOB if minor). Save the acknowledgement.','ऑनलाइन: ब्रोकर/DP पोर्टल या NSDL/CDSL पर OTP/ई-साइन से जोड़ें। ऑफ़लाइन: DP को Annexure-A दें। SEBI सितंबर 2026 नियम: अधिकतम 3 नॉमिनी (% हिस्से सहित); केवल नाम व रिश्ता अनिवार्य।'],
+  link:'NSDLNOM'
+},
+mf:{
+  chk:['Log in to MFCentral (mfcentral.com) with PAN + OTP → Service Requests → Update Nominee Details → View status across ALL fund houses at once (or check your CAMS/KFintech CAS). For Demat MFs, check your DP account.','MFCentral (mfcentral.com) पर PAN + OTP से लॉगिन करें → Service Requests → Update Nominee Details में एक साथ सभी म्यूचुअल फ़ंड फ़ोलियो जाँचें। डीमैट MF के लिए अपना DP खाता देखें।'],
+  add:['Non-demat (SOA): Update across all AMCs in one go on MFCentral (or via CAMS / KFintech / AMC portal) using OTP/e-sign — up to 3 nominees with % shares (SEBI 2026 rules). Demat MFs: update nomination at your DP/broker. Joint folios need all holders’ consent.','ग़ैर-डीमैट (SOA): MFCentral (या CAMS/KFintech) पर एक ही अनुरोध से सभी AMC में OTP/ई-साइन द्वारा अधिकतम 3 नॉमिनी जोड़ें। डीमैट MF के लिए DP खाते में नॉमिनी अपडेट करें।'],
+  link:'MFCENTRAL'
+},
+sgb:{
+  chk:['If held in Demat: check your DP/broker nomination & NSDL/CDSL CAS. If held via bank/post office certificate: check the SGB Certificate of Holding or ask the issuing branch.','डीमैट में हों तो DP/CAS देखें। बैंक या डाकघर प्रमाणपत्र हो तो Certificate of Holding देखें या जारी करने वाली शाखा से पूछें।'],
+  add:['Demat SGBs: update Demat nomination at your DP (up to 3 nominees). Bank/Post-office SGB certificates: submit RBI SGB Form D (nomination) or Form E (cancel/modify) at the issuing bank or post office branch.','डीमैट SGB: DP में नामांकन अपडेट करें। बैंक/डाकघर SGB: जारी करने वाली शाखा में फ़ॉर्म D (जोड़ें) या फ़ॉर्म E (बदलें) जमा करें।'],
+  link:'RBI'
+},
+bnd:{
+  chk:['Check your Demat CAS / DP profile (covers all dematerialised NCDs, corporate bonds, InvITs & REITs). For physical bond certificates, check the certificate or email the RTA.','अपने डीमैट CAS/DP प्रोफ़ाइल में जाँचें (सभी डीमैट बॉन्ड, NCD और InvIT/REIT इसमें शामिल हैं)। काग़ज़ी बॉन्ड के लिए RTA को ईमेल करें।'],
+  add:['Update nomination on your Demat account via broker/DP or NSDL/CDSL (up to 3 nominees). For physical securities, submit Form SH-13 to the issuer’s RTA and consider dematerialising them.','ब्रोकर/DP या NSDL/CDSL पर डीमैट नामांकन अपडेट करें (अधिकतम 3 नॉमिनी)। काग़ज़ी बॉन्ड के लिए RTA को फ़ॉर्म SH-13 दें।'],
+  link:'CDSLNOM'
+},
+pms:{
+  chk:['Check BOTH your PMS/AIF onboarding agreement/quarterly report AND the linked custodial Demat account CAS.','अपना PMS/AIF समझौता/तिमाही स्टेटमेंट और उससे जुड़ा कस्टोडियल डीमैट CAS दोनों जाँचें।'],
+  add:['Submit the PMS/AIF manager’s nomination form AND update nomination on the linked custodial Demat account (up to 3 nominees with % shares). Save written confirmation from the custodian.','PMS/AIF प्रदाता का नामांकन फ़ॉर्म भरें और लिंक कस्टोडियल डीमैट खाते में भी नॉमिनी अपडेट कराएँ।'],
+  link:'SEBI'
+},
+unl:{
+  chk:['Check your physical share certificate or ask the Company Secretary / RTA for a confirmation of the nominee recorded in the Register of Members.','शेयर सर्टिफ़िकेट देखें या कंपनी सेक्रेटरी / RTA से सदस्य रजिस्टर में दर्ज नॉमिनी की पुष्टि लें।'],
+  add:['Submit Form SH-13 (nomination) or Form SH-14 (cancellation/variation) under Sec 72, Companies Act, 2013 to the company or RTA — AND explicitly mention these shares in your Will.','कंपनी अधिनियम 2013 की धारा 72 के तहत कंपनी/RTA को फ़ॉर्म SH-13 (जोड़ें) या SH-14 (बदलें) दें, और अपनी वसीयत में भी इनका उल्लेख करें।'],
+  link:'MCA'
+},
+iepf:{
+  chk:['Search your name / folio on IEPF portal (iepf.gov.in) or contact the company’s RTA for unpaid dividends or shares already transferred to IEPF.','IEPF पोर्टल (iepf.gov.in) या कंपनी के RTA पर अपने नाम/फ़ोलियो से लावारिस डिविडेंड या शेयर खोजें।'],
+  add:['You cannot nominate an asset already inside IEPF. Reclaim it yourself via Form IEPF-5 while alive, dematerialise the shares into your nominated Demat account, and keep bank KYC active.','IEPF में जा चुके शेयरों में नॉमिनी नहीं जुड़ सकता। जीवित रहते फ़ॉर्म IEPF-5 से वापस लेकर अपने नॉमिनेटेड डीमैट खाते में रखें।'],
+  link:'IEPF'
+},
+ppf:{
+  chk:['Check the front page of your PPF passbook, NetBanking → PPF Account Details, or confirm at your bank/post office branch.','PPF पासबुक का पहला पन्ना, नेटबैंकिंग → PPF विवरण देखें, या बैंक/डाकघर शाखा से पूछें।'],
+  add:['Online: Many banks (SBI, HDFC, ICICI, etc.) let you add/modify PPF nominees in NetBanking → PPF Services. Offline: Submit Form E (add) or Form F (change/cancel) at your branch. Up to 4 nominees with % shares allowed (specify guardian if minor).','ऑनलाइन: कई बैंकों की नेटबैंकिंग में PPF नॉमिनी अपडेट होता है। ऑफ़लाइन: शाखा में फ़ॉर्म E (जोड़ें) या फ़ॉर्म F (बदलें) दें (अधिकतम 4 नॉमिनी % हिस्से सहित)।'],
+  link:'POST'
+},
+pos:{
+  chk:['Inspect the nomination endorsement on each NSC/KVP certificate or MIS/TD/RD passbook, or check DOP Internet Banking / post office counter.','प्रत्येक NSC/KVP प्रमाणपत्र या MIS/TD/RD पासबुक पर नॉमिनी की मुहर देखें, या डाकघर काउंटर से पुष्टि करें।'],
+  add:['Submit Form 10 (Application for Nomination / Cancellation / Variation) with original passbook/certificates and ID at the post office or authorised bank branch (up to 4 nominees with % shares).','मूल पासबुक/प्रमाणपत्र और पहचान पत्र के साथ डाकघर/बैंक में फ़ॉर्म 10 जमा करें (अधिकतम 4 नॉमिनी % हिस्से सहित)।'],
+  link:'POST'
+},
+scss:{
+  chk:['Check your SCSS passbook / deposit receipt or bank NetBanking deposit details for registered nominee(s) and joint-holder status.','अपनी SCSS पासबुक / रसीद या नेटबैंकिंग में नॉमिनी और संयुक्त धारक की स्थिति जाँचें।'],
+  add:['Submit Form 10 (or bank nomination form) at your bank/post office (up to 4 nominees). Tip: naming your spouse as joint holder or sole nominee lets an eligible spouse continue the account till maturity.','बैंक/डाकघर में फ़ॉर्म 10 जमा करें। सुझाव: पति/पत्नी को संयुक्त धारक या एकमात्र नॉमिनी बनाने पर वे परिपक्वता तक खाता जारी रख सकते हैं।'],
+  link:'POST'
+},
+ssy:{
+  chk:['Confirm the passbook is in the girl child’s name and note which bank/post office branch holds it (standard nomination does not apply because the girl is the sole beneficiary).','पुष्टि करें कि पासबुक बेटी के नाम है और परिवार को बैंक/डाकघर शाखा का पता है (इसमें अलग नॉमिनी नहीं होता क्योंकि खाता बेटी का ही है)।'],
+  add:['No nominee field exists — instead, ensure the other parent or trusted adult knows the branch, passbook location, and how to update guardianship if the operating guardian passes away.','इसमें नॉमिनी की व्यवस्था नहीं होती — दूसरे अभिभावक को शाखा व पासबुक की जगह बताएँ ताकि ज़रूरत पड़ने पर अभिभावक बदला जा सके।'],
+  link:'POST'
+},
+epf:{
+  chk:['Log in to EPFO Unified Member Portal → Manage → E-Nomination → check "Nomination History" for a digitally e-signed entry (old paper nominations often do not show online).','EPFO यूनिफ़ाइड मेंबर पोर्टल पर लॉगिन करें → Manage → E-Nomination → Nomination History में ई-साइन किया हुआ रिकॉर्ड जाँचें।'],
+  add:['Online only: EPFO Unified Portal → View → Profile (upload photo & permanent address first) → Manage → E-Nomination → add family members & % shares → verify with Aadhaar e-Sign OTP. Re-file after marriage (pre-marriage EPF nomination becomes invalid!).','केवल ऑनलाइन: EPFO पोर्टल पर प्रोफ़ाइल फ़ोटो/पता अपडेट करें → Manage → E-Nomination → परिवार के सदस्य व % जोड़ें → ई-साइन OTP से सत्यापित करें। शादी के बाद दोबारा भरना अनिवार्य है।'],
+  link:'EPFOMEM'
+},
+eps:{
+  chk:['Log in to EPFO Unified Member Portal → Manage → E-Nomination → confirm your spouse and children (with correct DOBs matching IDs) are listed under Family Details.','EPFO पोर्टल → Manage → E-Nomination में जाँचें कि पति/पत्नी और बच्चों के नाम व जन्मतिथि सही दर्ज हैं।'],
+  add:['EPS pension automatically follows statutory family order (spouse, then up to 2 children below 25). File/update Family Details inside EPFO E-Nomination so pension claims do not get rejected for name/DOB mismatches.','EPS पेंशन क़ानून के अनुसार परिवार (पति/पत्नी व बच्चे) को मिलती है। EPFO ई-नामांकन में परिवार विवरण सही अपडेट रखें।'],
+  link:'EPFOMEM'
+},
+nps:{
+  chk:['Log in to your CRA portal (Protean/NSDL, KFintech, or CAMS CRA) with PRAN → Demographic Changes → View Nominee Details, or check your annual NPS Transaction Statement.','अपने CRA पोर्टल (Protean/NSDL, KFintech या CAMS) पर PRAN से लॉगिन करें → Demographic Changes → View Nominee Details जाँचें।'],
+  add:['Online: CRA portal/app → Demographic Changes → Update Personal Details → Add/Update Nominee (up to 3 nominees with % shares) → authenticate via OTP/e-Sign. Offline: submit Form S2 at your PoP or employer nodal office.','ऑनलाइन: CRA पोर्टल/ऐप → Update Personal Details → Add/Update Nominee (अधिकतम 3 नॉमिनी, % हिस्से सहित) → OTP/ई-साइन से पुष्टि। ऑफ़लाइन: PoP/नोडल ऑफ़िस में फ़ॉर्म S2 दें।'],
+  link:'NPSCRA'
+},
+pen:{
+  chk:['Inspect your Pension Payment Order (PPO) or annuity policy document to verify whether spouse’s name and DOB are explicitly endorsed for family pension / survivor annuity.','अपना पीपीओ (PPO) या एन्युटी दस्तावेज़ जाँचें कि पारिवारिक पेंशन के लिए पति/पत्नी का नाम व जन्मतिथि सही दर्ज है या नहीं।'],
+  add:['If spouse details are missing or misspelled on the PPO, apply to your Pension Sanctioning Authority / employer HR immediately with marriage proof. For private annuities, check your chosen option (joint-life vs return-of-purchase-price) and update the nominee on return-of-purchase-price plans.','पीपीओ में नाम/जन्मतिथि ग़लत हो तो पेंशन कार्यालय में विवाह प्रमाण के साथ सुधार कराएँ। निजी एन्युटी में नॉमिनी अपडेट रखें।'],
+  link:'LAW'
+},
+grat:{
+  chk:['Check your employer’s HR portal (Benefits / Nominations section) or email HR to request a copy of your signed Gratuity Form F & Group Term Insurance nomination.','अपनी कंपनी के HR पोर्टल (Nominations) में जाँचें या HR से हस्ताक्षरित ग्रेच्युटी फ़ॉर्म-F की प्रति माँगें।'],
+  add:['Submit a fresh Form F (Payment of Gratuity Act) to HR naming family members with % shares (mandatory fresh filing after marriage). Also update Group Term Cover & ESOP beneficiary records with HR.','HR को नया फ़ॉर्म-F जमा करें (शादी के बाद दोबारा भरना ज़रूरी है)। ग्रुप बीमा और ESOP नॉमिनी भी अपडेट कराएँ।'],
+  link:'LAW'
+},
+life:{
+  chk:['Check your Policy Bond / Policy Schedule, insurer customer app/portal, or e-Insurance Account (eIA). Confirm nominee name, % split, and whether they qualify as a Sec 39(7) beneficial nominee (spouse/children/parents).','पॉलिसी बॉन्ड, बीमा कंपनी के ऐप/पोर्टल या eIA खाते में नॉमिनी का नाम व हिस्सा जाँचें।'],
+  add:['Online: Insurer portal/app → Service Requests → Add/Change Nominee (OTP/e-sign). Offline: submit Notice of Change of Nomination (Sec 39) at insurer branch and retain endorsement receipt. Always align your Will with the policy nominee.','ऑनलाइन: बीमा कंपनी के पोर्टल/ऐप → Service Requests → नॉमिनी बदलें (OTP)। ऑफ़लाइन: शाखा में धारा 39 नामांकन फ़ॉर्म दें और रसीद रखें। वसीयत से मिलान ज़रूर करें।'],
+  link:'INS'
+},
+hlth:{
+  chk:['Open your Health Policy Schedule / insurer app to verify nominee name (for pre-death reimbursement claims) and confirm spouse/family members are covered under the proposer details.','हेल्थ पॉलिसी शेड्यूल या ऐप में नॉमिनी और फ़ैमिली फ़्लोटर सदस्यों का विवरण जाँचें।'],
+  add:['Request nominee addition/update via insurer portal, agent, or before annual renewal. Note: health insurance is not a death-payout asset, so focus on keeping renewal continuity smooth for surviving family.','बीमा कंपनी के ऐप/पोर्टल से या नवीनीकरण से पहले नॉमिनी अपडेट कराएँ।'],
+  link:'INS'
+},
+pa:{
+  chk:['Check your standalone accident policy schedule AND check complimentary accident cover terms on your salary bank account, credit cards, and RuPay/Visa debit cards.','पॉलिसी शेड्यूल और अपने सैलरी खाते, क्रेडिट/डेबिट कार्ड से जुड़े मुफ़्त दुर्घटना बीमा की शर्तें जाँचें।'],
+  add:['Update nominee on standalone policies via insurer portal. For bank/card-bundled accident covers, ensure the linked bank account/card has an active nominee and list these hidden covers in your Family File.','पॉलिसी पोर्टल पर नॉमिनी अपडेट करें और कार्ड/खाते से जुड़े छिपे बीमा फ़ैमिली फ़ाइल में लिखकर रखें।'],
+  link:'INS'
+},
+home:{
+  chk:['Check your Co-operative Housing Society share certificate / society register (for society nomination) AND verify who is listed as legal owner(s) on the registered Sale Deed & municipal tax bill.','हाउसिंग सोसाइटी शेयर सर्टिफ़िकेट/रजिस्टर में नॉमिनी जाँचें, और सेल डीड व टैक्स बिल पर मालिकाना नाम जाँचें।'],
+  add:['For a society flat, you can file society nomination form (e.g., Form 14 in Maharashtra / state equivalent) — BUT a society nominee is ONLY a provisional trustee, NEVER the legal owner. Draft a clear Will in the Will app to decide actual ownership!','सोसाइटी में नामांकन फ़ॉर्म दे सकते हैं, पर सोसाइटी नॉमिनी केवल अस्थायी संरक्षक होता है, मालिक नहीं। वास्तविक मालिकाना हक़ तय करने के लिए स्पष्ट वसीयत लिखें।'],
+  link:'LAW'
+},
+comm:{
+  chk:['Check the registered Sale Deed, society/association membership record, municipal property tax record, and active tenant lease agreements.','रजिस्टर्ड सेल डीड, सोसाइटी रिकॉर्ड, टैक्स बिल और किरायानामा जाँचें।'],
+  add:['No financial nomination transfers real estate title. Draft a clear Will specifying your ownership share, and keep deeds + tenant rent details in your family folder.','अचल संपत्ति का मालिकाना हक़ नॉमिनी से ट्रांसफ़र नहीं होता। वसीयत में अपना हिस्सा स्पष्ट लिखें।'],
+  link:'LAW'
+},
+land:{
+  chk:['Check the latest 7/12 extract (Gujarat/Maharashtra), Khatauni, or state Record of Rights (RoR) online to confirm your exact name, share, and survey/gat numbers.','ऑनलाइन 7/12, खतौनी या राज्य भूमि रिकॉर्ड में अपना नाम, हिस्सा और सर्वे नंबर जाँचें।'],
+  add:['Agricultural land has no bank-style nomination. State tenancy laws vary — verify your disposable share and draft a Will naming exact village, taluka, and survey numbers (consult a local revenue lawyer if ancestral).','कृषि भूमि में नॉमिनी नहीं होता। अपनी वसीयत में गाँव, तालुका और सटीक सर्वे नंबर लिखें।'],
+  link:'LAW'
+},
+gold:{
+  chk:['Check whether you have an up-to-date written list & purchase invoices distinguishing your own gold from spouse’s stridhan or joint jewellery.','जाँचें कि क्या आपके पास बिलों के साथ अद्यतन सूची है जो आपके सोने और स्त्रीधन में अंतर बताती है।'],
+  add:['No institution nomination applies to physical gold at home. Clearly specify who inherits it in your Will (and store invoices so heirs can prove cost basis if ever sold).','घर के सोने के लिए कोई नॉमिनी नहीं होता। अपनी वसीयत में स्पष्ट बाँटें और ख़रीद बिल संभालें।'],
+  link:'LAW'
+},
+veh:{
+  chk:['Check your RC smart card, mParivahan app, or Parivahan Vahan portal (vahan.parivahan.gov.in) to see if a nominee is recorded against your vehicle registration number.','अपना RC कार्ड, mParivahan ऐप या Parivahan पोर्टल पर जाँचें कि वाहन में नॉमिनी दर्ज है या नहीं।'],
+  add:['Online: Visit Parivahan Vahan (vahan.parivahan.gov.in) → select State & RTO → Online Services → Vehicle Related Services → Add/Modify Nominee → enter nominee details & verify via OTP. Also mention the vehicle in your Will.','ऑनलाइन: Parivahan Vahan पोर्टल → राज्य/RTO चुनें → Vehicle Related Services → Add/Modify Nominee → OTP से सत्यापित करें।'],
+  link:'PARIVAHAN'
+},
+firm:{
+  chk:['Read the "Death or Retirement of a Partner" clause in your signed Partnership Deed or LLP Agreement (and verify Registrar of Firms / MCA LLP filings).','अपनी साझेदारी डीड या LLP समझौते में "साझेदार की मृत्यु" वाली शर्त पढ़ें।'],
+  add:['No simple nominee form overrides a Partnership Deed / LLP Agreement. Amend the deed if the death-valuation/payout clause is silent, and cover your economic capital share in your Will.','साधारण नॉमिनी डीड से ऊपर नहीं होता। डीड में मूल्यांकन व भुगतान की शर्त स्पष्ट करें और वसीयत में अपना पूँजी हिस्सा लिखें।'],
+  link:'MCA'
+},
+co:{
+  chk:['Check the company’s Register of Members (for share nomination SH-13), Board resolution on bank signatories, and Articles of Association transfer restrictions.','कंपनी का सदस्य रजिस्टर (SH-13), बैंक हस्ताक्षरकर्ता प्रस्ताव और Articles of Association जाँचें।'],
+  add:['File Form SH-13 with the company for your shares, appoint a trusted second director / bank signatory for continuity, and draft a Will covering your shareholding.','शेयरों के लिए कंपनी में फ़ॉर्म SH-13 दें, दूसरा डायरेक्टर/हस्ताक्षरकर्ता रखें और वसीयत में शेयर शामिल करें।'],
+  link:'MCA'
+},
+prac:{
+  chk:['Check bank account operating mandates for your clinic/practice, staff payroll access, biomedical/medical-record custody plan, and CA contact details.','क्लिनिक/प्रैक्टिस के बैंक खाते की संचालन शर्तें, स्टाफ़ वेतन व्यवस्था और मरीज़/ग्राहक रिकॉर्ड सुरक्षा योजना जाँचें।'],
+  add:['Personal clinical/professional licences cannot be nominated or inherited. Put a nominee on practice bank accounts, document a handover/closure checklist for your spouse/colleague, and cover practice equipment & receivables in your Will.','प्रोफ़ेशनल लाइसेंस ट्रांसफ़र नहीं होते। प्रैक्टिस बैंक खातों में नॉमिनी जोड़ें, हैंडओवर निर्देश लिखें और उपकरण/बकाया वसीयत में शामिल करें।'],
+  link:'LAW'
+},
+huf:{
+  chk:['Check HUF PAN, HUF bank passbook, and HUF income-tax balance sheet to verify which assets belong to the HUF vs you individually.','HUF PAN, बैंक पासबुक और बैलेंस शीट में जाँचें कि कौन-सी संपत्ति HUF की है और कौन-सी आपकी व्यक्तिगत।'],
+  add:['HUF accounts cannot have an individual nominee in the usual sense; the next senior coparcener becomes Karta. Under Sec 30 HSA, you CAN bequeath your own undivided share in HUF property via your Will.','HUF में सामान्य नॉमिनी नहीं होता; अगला वरिष्ठ सहदायिक कर्ता बनता है। धारा 30 HSA के तहत आप अपना अविभाजित हिस्सा वसीयत में लिख सकते हैं।'],
+  link:'LAW'
+},
+forn:{
+  chk:['Log in to each foreign brokerage/bank (e.g., US stocks, overseas NRE/RFC/foreign accounts) and check whether a Transfer-on-Death (TOD) / Payable-on-Death (POD) beneficiary is set.','प्रत्येक विदेशी बैंक/ब्रोकर खाते में लॉगिन कर जाँचें कि TOD/POD बेनिफ़िशियरी दर्ज है या नहीं।'],
+  add:['Add TOD/POD beneficiary directly on the foreign platform where supported, check foreign estate-tax limits (e.g., US $60k non-resident threshold), and ask a cross-border lawyer whether a separate local Will is required alongside your India-only Will.','विदेशी प्लेटफ़ॉर्म पर TOD/POD जोड़ें और जांचें कि क्या भारत की वसीयत के साथ अलग स्थानीय वसीयत की ज़रूरत है।'],
+  link:'LAW'
+},
+dues:{
+  chk:['Verify you have written agreements, dated receipts, or ledger entries for rental deposits, club/society deposits, chit funds, or personal loans given.','किराया जमा, सोसाइटी/क्लब जमा या दिए गए उधार के लिखित समझौते और रसीदें जाँचें।'],
+  add:['Check if your chit fund or society deposit allows a nominee form; for private receivables and rental deposits, keep a dated schedule in your family file and cover all receivables in your Will.','चिट फ़ंड/सोसाइटी जमा में नॉमिनी फ़ॉर्म भरें; निजी उधार और किराया जमा का रिकॉर्ड फ़ैमिली फ़ाइल व वसीयत में रखें।'],
+  link:'LAW'
+},
+tax:{
+  chk:['Confirm your family knows your CA’s contact and where your AIS, Form 26AS, and original purchase-cost records (shares/property) are saved.','सुनिश्चित करें कि परिवार को आपके सीए का संपर्क और AIS / ख़रीद लागत के काग़ज़ों की जगह पता है।'],
+  add:['Income Tax portal has no pre-death nomination — after death, a legal heir registers online as Representative Assessee using the death certificate and Will/legal heir proof.','आयकर पोर्टल में पूर्व-नामांकन नहीं होता — मृत्यु के बाद कानूनी वारिस ऑनलाइन प्रतिनिधि के रूप में पंजीकरण करता है।'],
+  link:'TAX'
+},
+loan:{
+  chk:['Check your loan sanction letter & statement for co-borrowers, guarantors, mortgaged collateral, and whether a credit-life / loan-protection policy is active.','लोन स्वीकृति पत्र में सह-ऋणी, गारंटर, गिरवी संपत्ति और लोन-बीमा (credit-life) की स्थिति जाँचें।'],
+  add:['Loans do not have nominees. Instead, ensure adequate pure term life insurance covers liabilities, confirm whether loan-protection cover exists, and list every active loan in your Family File.','लोन में नॉमिनी नहीं होता। पर्याप्त टर्म बीमा रखें और सभी लोन फ़ैमिली फ़ाइल में सूचीबद्ध करें।'],
+  link:'RBI'
+},
+cc:{
+  chk:['List all active credit cards, add-on cards, and auto-debited bills/EMIs; check whether any card includes complimentary air/personal accident cover.','सभी सक्रिय क्रेडिट कार्ड, ऑटो-डेबिट बिल और कार्ड से जुड़े दुर्घटना बीमा की सूची जाँचें।'],
+  add:['Credit cards have no nominee. Keep a list of issuer helplines so your family can block cards and stop auto-pay immediately, and remind them never to swipe the card after death.','क्रेडिट कार्ड में नॉमिनी नहीं होता। कार्ड तुरंत बंद कराने हेतु हेल्पलाइन सूची फ़ैमिली फ़ाइल में रखें।'],
+  link:'RBI'
+},
+wal:{
+  chk:['Check your Apple ID → Sign-In & Security → Legacy Contact; Google Account → Data & Privacy → Inactive Account Manager; and check wallet balances (Paytm/Amazon Pay/PhonePe).','Apple ID (Legacy Contact), Google (Inactive Account Manager) और वॉलेट बैलेंस जाँचें।'],
+  add:['Set up Apple Legacy Contact and Google Inactive Account Manager today! Keep wallet balances small and record a list of paid subscriptions (never put passwords in this app or in your Will).','आज ही Apple Legacy Contact और Google Inactive Account Manager सेट करें। पासवर्ड कभी ऐप या वसीयत में न लिखें।'],
+  link:'LAW'
+},
+cry:{
+  chk:['Check whether your exchange offers a nominee/beneficiary field, and check whether your self-custody hardware/software wallet has a clear offline recovery plan.','जाँचें कि क्रिप्टो एक्सचेंज में नॉमिनी विकल्प है या नहीं, और निजी वॉलेट की ऑफ़लाइन रिकवरी योजना सुरक्षित है या नहीं।'],
+  add:['Add a nominee if the Indian exchange supports it. For self-custody wallets, keep seed-phrase recovery instructions offline in a sealed physical safe/split setup — NEVER inside this app or inside a Will.','एक्सचेंज में नॉमिनी जोड़ें (यदि उपलब्ध हो)। सीड फ़्रेज़ कभी ऐप या वसीयत में न लिखें — केवल ऑफ़लाइन सुरक्षित व्यवस्था रखें।'],
+  link:'TAX'
+}
+};
+
+const TYPES=RAW.map(r=>({id:r[0],cat:r[1],kind:r[2],role:r[3],bankClock:!!r[4],maxNom:r[5],stage:r[6],authority:r[7],docs:r[8],source:r[9],name:r[10],action:r[11],fix:r[12],caveat:r[13]}));
+const BY_ID=Object.fromEntries(TYPES.map(x=>[x.id,x]));
+
+const GLOB_QS=[
+  ['will',['Do you have a valid Will?','क्या आपकी वैध वसीयत है?'],[['r',['Yes, registered','हाँ, पंजीकृत']],['u',['Yes, signed & witnessed','हाँ, हस्ताक्षरित व गवाह सहित']],['n',['No','नहीं']]],['Write a Will signed by you and two witnesses. Registration is optional but strengthens proof.','दो गवाहों के साथ हस्ताक्षरित वसीयत लिखें। पंजीकरण वैकल्पिक पर उपयोगी है।']],
+  ['exec',['Executor & backup identified?','निष्पादक (Executor) तय किया?'],null,['Name a trusted executor and backup, and tell them where the original Will is kept.','विश्वसनीय निष्पादक चुनें और उन्हें मूल वसीयत की जगह बताएँ।']],
+  ['loc',['Family knows where original papers are?','परिवार को मूल काग़ज़ों की जगह पता है?'],null,['Keep one master paper/digital folder and tell at least two trusted people where it is.','एक मास्टर फ़ोल्डर रखें और कम से कम दो विश्वसनीय लोगों को बताएँ।']],
+  ['fresh',['Will & nominees reviewed in last 3–5 years?','पिछले 3–5 साल में वसीयत व नॉमिनी जाँचे?'],null,['Revisit after marriage, birth, death, new property, or retirement.','शादी, जन्म, मृत्यु, नई संपत्ति या रिटायरमेंट के बाद समीक्षा करें।']],
+  ['incap',['Incapacity & lifetime authority reviewed?','असमर्थता (Incapacity) की योजना जाँची?'],null,['A nominee has NO lifetime rights and POA ends on death. Discuss valid mandates and medical advance directives.','नॉमिनी को जीवित रहते अधिकार नहीं होते; POA मृत्यु पर समाप्त हो जाता है।']]
+];
+
+const FAMILY_TEST=[
+  ['locate',['Trusted person independently located the family file & key papers.','विश्वसनीय व्यक्ति ने बिना मदद के फ़ैमिली फ़ाइल और मूल काग़ज़ ढूँढ़ लिए।']],
+  ['cash',['Surviving spouse/family demonstrated independent access to 3–6 months of household funds.','परिवार ने 3–6 महीने के घरेलू ख़र्च के लिए स्वतंत्र बैंक पहुँच दिखाई।']],
+  ['contacts',['Family identified who to call (bank, broker, CA, lawyer, insurer).','परिवार को पता है कि किसे फ़ोन करना है (बैंक, ब्रोकर, सीए, वकील, बीमा)।']],
+  ['will',['Original Will & executor details were located (or absence of Will reviewed).','मूल वसीयत और निष्पादक का विवरण मिल गया।']],
+  ['authority',['Family understands why not to use the deceased’s UPI/cards/net-banking after death.','परिवार समझता है कि मृत्यु के बाद मृतक के UPI/कार्ड/नेट-बैंकिंग का उपयोग नहीं करना है।']],
+  ['backup',['Family tested restoring an encrypted backup file on a separate device.','परिवार ने दूसरे डिवाइस पर एन्क्रिप्टेड बैकअप रीस्टोर करके देखा।']],
+  ['biz',['Business / clinic / household bills continuity reviewed (or confirmed N/A).','व्यापार / क्लिनिक / घरेलू बिलों की निरंतरता की समीक्षा की।']],
+  ['deps',['Dependants, minor guardians & elder care reviewed (or confirmed N/A).','आश्रितों, नाबालिग अभिभावक और बुज़ुर्ग देखभाल की समीक्षा की।']]
+];
+
+const GEN_STEPS=[
+  ['g1',1,['Get the death certificate (multiple certified copies)','मृत्यु प्रमाणपत्र लें (कई प्रमाणित प्रतियाँ)'],['Register death within 21 days at municipality/gram panchayat. Request at least (offices + 2 spares) certified copies at once; offices inspect original and keep attested copies.','21 दिन के भीतर नगरपालिका/ग्राम पंचायत में मृत्यु दर्ज कराएँ। सभी दफ़्तरों + 2 अतिरिक्त प्रतियाँ एक साथ लें।']],
+  ['g2',1,['Locate the Will, statements & key deeds','वसीयत, स्टेटमेंट और मूल काग़ज़ ढूँढ़ें'],['Keep originals safe; work from self-attested copies. Remember: since Dec 2025 (Sec 213 omitted), probate is no longer compulsory anywhere in India, though contested Wills may still need it.','मूल सुरक्षित रखें; प्रतियों से काम करें। दिसंबर 2025 से भारत में कहीं भी प्रोबेट अनिवार्य नहीं है (विवाद न हो तो)।']],
+  ['g3',1,['Do NOT use deceased’s cards, UPI or net banking','मृतक के कार्ड, UPI या नेट बैंकिंग का उपयोग न करें'],['Even if you know PINs/passwords. Post-death withdrawals create legal liability and heir disputes. Rely on independent family liquidity instead.','PIN पता हो तब भी नहीं। मृत्यु के बाद निकासी क़ानूनी विवाद पैदा करती है।']],
+  ['g4',1,['Intimate banks, lenders, card issuers & pension office','बैंक, ऋणदाता, कार्ड और पेंशन कार्यालय को सूचित करें'],['Stops auto-debits, SIPs, fraud and excess pension credit (which banks later recover). Ask lenders about loan-protection cover.','ऑटो-डेबिट, SIP और अतिरिक्त पेंशन रुकवाएँ। लोन बीमा के बारे में पूछें।']],
+  ['g5',2,['Open one tracker folder per institution & get dated receipts','हर संस्था के लिए फ़ोल्डर बनाएँ और तारीख़ वाली रसीद लें'],['For banks, the 15-calendar-day settlement clock starts ONLY from the date the bank acknowledges receipt of complete required documents.','बैंक की 15-दिन की समयसीमा पूरे दस्तावेज़ मिलने की लिखित रसीद की तारीख़ से शुरू होती है।']],
+  ['g6',2,['Search for forgotten / unclaimed family assets','अज्ञात या लावारिस संपत्तियों की खोज करें'],['Search by name & PAN on: RBI UDGAM (bank deposits), SEBI MITRA (mutual funds), IRDAI Bima Bharosa (insurance), and IEPF (old shares/dividends). Check AIS / Form 26AS & email for hidden dividends, interest and SIPs.','नाम व PAN से खोजें: RBI UDGAM (बैंक), SEBI MITRA (म्यूचुअल फ़ंड), Bima Bharosa (बीमा), IEPF (शेयर)। सुराग के लिए AIS / Form 26AS और ईमेल देखें।']],
+  ['g7',3,['Obtain Legal Heir or Succession Certificate (only if required)','केवल ज़रूरत होने पर कानूनी वारिस या उत्तराधिकार प्रमाणपत्र लें'],['Not needed when a valid nominee/survivor exists or within RBI’s ₹15L (₹5L co-op) simplified bank cap with no dispute. Legal Heir Certificate: Tehsildar/Revenue office; Succession Certificate: Civil Court.','नॉमिनी होने या बिना विवाद ₹15 लाख (सहकारी ₹5 लाख) बैंक सीमा में इसकी ज़रूरत नहीं।']],
+  ['g8',4,['Income Tax: register as legal heir & file final return','आयकर: कानूनी प्रतिनिधि बनकर अंतिम रिटर्न भरें'],['Register on incometax.gov.in as Representative Assessee, file return up to date of death, claim pending refunds, and archive cost-of-acquisition records for future capital gains.','incometax.gov.in पर कानूनी प्रतिनिधि के रूप में पंजीकरण करें, अंतिम रिटर्न भरें और ख़रीद लागत के काग़ज़ संभालें।']],
+  ['g9',4,['Update surviving family members’ own nominations & Wills','जीवित सदस्यों के अपने नामांकन और वसीयत अपडेट करें'],['Spouses and children often had the deceased named as their own nominee — update immediately so no account becomes un-nominated.','परिवार के लोगों ने अक्सर दिवंगत को ही अपना नॉमिनी बनाया होता है — इसे तुरंत बदलें।']]
+];
+
+/* ---------- Default State ---------- */
+const blank=()=>({
+  lang:'en',theme:'auto',demo:false,
+  plan:{sel:[],a:{},g:{}},
+  entries:[], // detailed multi-account register
+  cash:{accessible:0,monthly:0},
+  meta:{contact:'',review:''},
+  family:{},
+  claim:{will:'',sel:[],a:{},done:{}},
+  heirs:{law:'hsa',sex:'m',spouse:'alive',sons:1,daughters:1,mother:true,father:false,pre:[],src:'own',estate:''}
+});
+
+let S=blank();
+let tab='plan',planMode='audit',nomFilter='mine',editing=null,guideQ='',guideCat='all',wizLast='';
+let vaultKey=null,vaultSalt=null,locked=false,dirty=false,busy=false,plainPersist=false;
+let revision=0,saveQueue=Promise.resolve(),storageMsg='';
+
+try{
+  if(localStorage.getItem(VAULT_KEY)){locked=true}
+  else if(localStorage.getItem(PLAIN_KEY)){
+    S=normalize(JSON.parse(localStorage.getItem(PLAIN_KEY)));
+    plainPersist=true;
+  }
+}catch(e){storageMsg='Browser storage unavailable; running in session-only mode.'}
+
+function normalize(o){
+  let b=blank();
+  if(!o||typeof o!=='object')return b;
+  b.lang=o.lang==='hi'?'hi':'en';
+  b.theme=['auto','light','dark'].includes(o.theme)?o.theme:'auto';
+  b.demo=o.demo===true;
+  const str=(v,n=250)=>typeof v==='string'?v.slice(0,n):'';
+  if(o.plan&&typeof o.plan==='object'){
+    b.plan.sel=Array.isArray(o.plan.sel)?[...new Set(o.plan.sel.filter(id=>BY_ID[id]))]:[];
+    if(o.plan.a&&typeof o.plan.a==='object')for(const k of Object.keys(o.plan.a))if(BY_ID[k]&&typeof o.plan.a[k]==='object')b.plan.a[k]=o.plan.a[k];
+    if(o.plan.g&&typeof o.plan.g==='object')b.plan.g=o.plan.g;
+  }
+  if(Array.isArray(o.entries)){
+    b.entries=o.entries.slice(0,500).filter(e=>e&&BY_ID[e.type]).map(e=>({
+      id:str(e.id,40)||uid(),type:e.type,label:str(e.label,100),
+      amount:Number.isFinite(e.amount)&&e.amount>=0?e.amount:null,
+      holding:['Sole','Joint (E or S)','Joint (Jointly)','HUF / Other'].includes(e.holding)?e.holding:'Sole',
+      nom:['Confirmed','Missing','Unknown','N/A'].includes(e.nom)?e.nom:'Unknown',
+      nominees:Array.isArray(e.nominees)?e.nominees.slice(0,4).filter(n=>n&&typeof n.name==='string'&&Number.isFinite(n.share)&&n.share>0&&n.share<=100).map(n=>({name:str(n.name,60),share:n.share})):[],
+      location:str(e.location,180),note:str(e.note,280),
+      known:e.known===true,aligned:e.aligned===true,
+      claim:['Not started','Submitted','Follow-up','Institution settled','Final ownership confirmed'].includes(e.claim)?e.claim:'Not started',
+      ackDate:/^\d{4}-\d{2}-\d{2}$/.test(e.ackDate||'')?e.ackDate:''
+    }));
+  }
+  if(o.cash){
+    b.cash.accessible=Number.isFinite(o.cash.accessible)&&o.cash.accessible>=0?o.cash.accessible:0;
+    b.cash.monthly=Number.isFinite(o.cash.monthly)&&o.cash.monthly>=0?o.cash.monthly:0;
+  }
+  if(o.meta){b.meta.contact=str(o.meta.contact,200);b.meta.review=/^\d{4}-\d{2}-\d{2}$/.test(o.meta.review||'')?o.meta.review:''}
+  if(o.family&&typeof o.family==='object')for(const [k] of FAMILY_TEST)if(o.family[k]===true)b.family[k]=true;
+  if(o.claim&&typeof o.claim==='object'){
+    b.claim.will=['y','n','u',''].includes(o.claim.will)?o.claim.will:'';
+    b.claim.sel=Array.isArray(o.claim.sel)?[...new Set(o.claim.sel.filter(id=>BY_ID[id]))]:[];
+    if(o.claim.a&&typeof o.claim.a==='object')b.claim.a=o.claim.a;
+    if(o.claim.done&&typeof o.claim.done==='object')b.claim.done=o.claim.done;
+  }
+  if(o.heirs&&typeof o.heirs==='object'){
+    const h=o.heirs;
+    b.heirs.law=['hsa','ucc','oth'].includes(h.law)?h.law:'hsa';
+    b.heirs.sex=h.sex==='f'?'f':'m';
+    b.heirs.spouse=['alive','dead','never'].includes(h.spouse)?h.spouse:'alive';
+    b.heirs.sons=Math.max(0,Math.min(12,h.sons|0));
+    b.heirs.daughters=Math.max(0,Math.min(12,h.daughters|0));
+    b.heirs.mother=!!h.mother;b.heirs.father=!!h.father;
+    b.heirs.src=['own','par','hus'].includes(h.src)?h.src:'own';
+    b.heirs.estate=str(h.estate,30);
+    b.heirs.pre=Array.isArray(h.pre)?h.pre.slice(0,6).map(p=>({sex:p?.sex==='d'?'d':'s',sp:!!p?.sp,kids:Math.max(0,Math.min(12,p?.kids|0))})):[];
+  }
+  return b;
+}
+
+/* ---------- Money & Crypto Helpers ---------- */
+function parseMoney(x){
+  let v=String(x||'').trim().replace(/^₹\s*/,'');
+  if(!v)return NaN;
+  let m=v.replace(/,/g,'').match(/^(\d+(?:\.\d+)?)\s*(crores?|cr|lakhs?|lacs?|l|k|करो\S*|लाख|हज\S*)?$/i);
+  if(!m)return NaN;
+  let u=(m[2]||'').toLowerCase(),mult=1;
+  if(u.startsWith('c')||u.startsWith('कर'))mult=1e7;
+  else if(u.startsWith('l')||u==='लाख')mult=1e5;
+  else if(u==='k'||u.startsWith('हज'))mult=1e3;
+  let n=parseFloat(m[1])*mult;
+  return Number.isFinite(n)&&n>=0&&n<=1e14?n:NaN;
+}
+function fmtINR(n){
+  const hi=S.lang==='hi';
+  if(n>=1e7)return `₹${(n/1e7).toLocaleString('en-IN',{maximumFractionDigits:2})}${hi?' करोड़':' Cr'}`;
+  if(n>=1e5)return `₹${(n/1e5).toLocaleString('en-IN',{maximumFractionDigits:2})}${hi?' लाख':' L'}`;
+  return new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(n||0);
+}
+function bytes64(a){let s='';for(let i=0;i<a.length;i+=8192)s+=String.fromCharCode(...a.subarray(i,i+8192));return btoa(s)}
+function un64(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
+async function deriveKey(pass,salt){
+  let mat=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},mat,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+}
+async function seal(obj,k,salt){
+  let iv=crypto.getRandomValues(new Uint8Array(12));
+  let data=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(JSON.stringify(obj)));
+  return {format:'beprepared-enc-v3',salt:bytes64(salt),iv:bytes64(iv),data:bytes64(new Uint8Array(data))};
+}
+async function openEnv(env,pass){
+  if(env?.format!=='beprepared-enc-v3'||typeof env.data!=='string'||env.data.length>7e6)throw Error('Unsupported or oversized backup file.');
+  let salt=un64(env.salt),iv=un64(env.iv);
+  if(salt.length!==16||iv.length!==12)throw Error('Invalid encryption header.');
+  let k=await deriveKey(pass,salt);
+  let plain=await crypto.subtle.decrypt({name:'AES-GCM',iv},k,un64(env.data));
+  return {k,salt,state:normalize(JSON.parse(new TextDecoder().decode(plain)))};
+}
+
+function persistNow(){
+  dirty=true;
+  let r=++revision;
+  if(vaultKey){
+    let snap=JSON.parse(JSON.stringify(S)),k=vaultKey,salt=vaultSalt;
+    saveQueue=saveQueue.catch(()=>{}).then(async()=>{
+      try{
+        localStorage.setItem(VAULT_KEY,JSON.stringify(await seal(snap,k,salt)));
+        if(r===revision)dirty=false;
+        storageMsg='';
+      }catch(e){storageMsg='Encrypted save failed — export a backup.';dirty=true}
+      updateVaultUI();
+    });
+  }else if(plainPersist){
+    try{localStorage.setItem(PLAIN_KEY,JSON.stringify(S));dirty=false;storageMsg=''}
+    catch(e){storageMsg='Browser storage full or blocked.'}
+    updateVaultUI();
+  }else{
+    updateVaultUI();
+  }
+}
+
+function updateVaultUI(){
+  let p=$('vaultPill');
+  if(!p)return;
+  if(locked){p.className='vault-pill warn';p.textContent=S.lang==='hi'?'वॉल्ट लॉक है':'🔒 Vault locked'}
+  else if(vaultKey){p.className='vault-pill ok';p.textContent=dirty?(S.lang==='hi'?'सहेज रहा है…':'🔒 Saving…'):(S.lang==='hi'?'🔒 एन्क्रिप्टेड वॉल्ट':'🔒 Encrypted vault')}
+  else if(plainPersist){p.className='vault-pill warn';p.textContent=S.lang==='hi'?'ब्राउज़र में सहेजा (असुरक्षित)':'Browser saved (unencrypted)'}
+  else{p.className='vault-pill';p.textContent=S.lang==='hi'?'केवल सत्र (सहेजा नहीं)':'Session only · Private'}
+  let vs=$('vaultStatus');
+  if(vs)vs.textContent=storageMsg||(vaultKey?(dirty?'Encrypting changes…':'Encrypted AES-256-GCM vault active on this browser.'):plainPersist?'Saved unencrypted in this browser. Enable encryption or export a backup for sensitive notes.':'Session-only memory: closing this tab discards entries unless you enable the vault or export a backup.');
+}
+
+function applyTheme(){
+  if(S.theme==='auto')document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme',S.theme);
+}
+
+/* ---------- Audit & Scoring Logic ---------- */
+function chipStatus(type){
+  const x=S.plan.a[type.id]||{};
+  if(type.kind==='nom'){
+    if(!x.nom)return{s:'n'};
+    if(x.nom==='y'){
+      if(x.minor==='y')return{s:'a',f:S.lang==='hi'?'18 से कम नॉमिनी के लिए अभिभावक (appointee) दर्ज करें।':'A minor nominee needs an appointee/guardian recorded to receive proceeds.'};
+      if(x.match==='n')return{s:'a',f:S.lang==='hi'?'नॉमिनी और इच्छित वारिस अलग हैं — नॉमिनी बदलें या वसीयत में स्पष्ट लिखें।':'Nominee differs from your intended heir — align your nominee or state clearly in your Will.'};
+      return{s:'g'};
+    }
+    if(x.nom==='u')return{s:'a',f:(S.lang==='hi'?'स्टेटमेंट/ऐप में जाँचें। ':'Verify in statement/app. ')+L(type.fix)};
+    if(x.joint==='y')return{s:'a',f:(S.lang==='hi'?'संयुक्त धारक मददगार है, पर नॉमिनी भी जोड़ें। ':'Joint holder helps, but add a nominee in case of simultaneous death. ')+L(type.fix)};
+    return{s:'r',f:L(type.fix)};
+  }
+  if(type.kind==='will'){
+    if(!x.will)return{s:'n'};
+    if(x.will==='y')return x.papers==='n'?{s:'a',f:S.lang==='hi'?'मूल काग़ज़ एक सुरक्षित फ़ोल्डर में रखें जिसकी जानकारी परिवार को हो।':'Keep original deeds in one folder your family can locate.'}:{s:'g'};
+    return{s:'r',f:L(type.fix)};
+  }
+  if(!x.know)return{s:'n'};
+  return x.know==='y'?{s:'g'}:{s:'a',f:L(type.fix)};
+}
+
+function calcReadiness(){
+  const sel=S.plan.sel.map(id=>BY_ID[id]).filter(Boolean);
+  const st=sel.map(tp=>({tp,...chipStatus(tp)}));
+  const ans=st.filter(x=>x.s!=='n');
+  const map={g:1,a:.5,r:0};
+  const g=S.plan.g;
+  const gVals=GLOB_QS.map(([k])=>g[k]?(k==='will'?(g[k]==='n'?0:1):(g[k]==='y'?1:0)):null).filter(v=>v!==null);
+  const gFixes=[];
+  for(const [k, , ,fix] of GLOB_QS){
+    if(g[k]==='n')gFixes.push([k==='will'||k==='loc'?'r':'a',L(fix)]);
+  }
+  const entryChecks=S.entries.map(e=>({e,ok:[e.known,['Confirmed','N/A'].includes(e.nom),e.aligned]}));
+  const entryAvg=entryChecks.length?entryChecks.reduce((s,x)=>s+x.ok.filter(Boolean).length/3,0)/entryChecks.length:null;
+  const chipAvg=ans.length?ans.reduce((s,x)=>s+map[x.s],0)/ans.length:null;
+  const globAvg=gVals.length?gVals.reduce((s,v)=>s+v,0)/gVals.length:null;
+
+  let parts=[];
+  if(chipAvg!==null)parts.push([chipAvg,0.45]);
+  if(entryAvg!==null)parts.push([entryAvg,0.25]);
+  if(globAvg!==null)parts.push([globAvg,0.30]);
+  const totalW=parts.reduce((s,p)=>s+p[1],0);
+  const score=totalW?Math.round(100*parts.reduce((s,p)=>s+p[0]*p[1],0)/totalW):null;
+
+  const fixes=[
+    ...st.filter(x=>x.s==='r').map(x=>['r',`<b>${esc(L(x.tp.name))}:</b> ${esc(x.f)}`]),
+    ...gFixes.filter(f=>f[0]==='r').map(f=>['r',esc(f[1])]),
+    ...entryChecks.filter(x=>!x.ok.every(Boolean)).slice(0,4).map(x=>{
+      const miss=[];
+      if(!x.ok[0])miss.push(S.lang==='hi'?'परिवार को स्थान नहीं पता':'family cannot locate');
+      if(!x.ok[1])miss.push(S.lang==='hi'?'नामांकन लंबित':'nomination unresolved');
+      if(!x.ok[2])miss.push(S.lang==='hi'?'उत्तराधिकार समीक्षा बाकी':'succession unreviewed');
+      return ['a',`<b>${esc(x.e.label||L(BY_ID[x.e.type].name))}:</b> ${esc(miss.join(' · '))}`];
+    }),
+    ...st.filter(x=>x.s==='a').map(x=>['a',`<b>${esc(L(x.tp.name))}:</b> ${esc(x.f)}`]),
+    ...gFixes.filter(f=>f[0]==='a').map(f=>['a',esc(f[1])])
+  ];
+  return {score,st,fixes,unanswered:st.filter(x=>x.s==='n').length+(GLOB_QS.length-gVals.length)};
+}
+
+/* ---------- Helper UI Builders ---------- */
+const seg=(attrs,opts,cur,lab)=>`<div class="seg"${lab?` role="group" aria-label="${esc(lab)}"`:''}>${opts.map(([v,l])=>`<button type="button" ${attrs} data-v="${v}" aria-pressed="${cur===v}">${esc(l)}</button>`).join('')}</div>`;
+const YN=()=>[['y',t('yes')],['n',t('no')]];
+const YNU=()=>[['y',t('yes')],['n',t('no')],['u',t('uns')]];
+
+function renderPicker(scope){
+  const sel=scope==='plan'?S.plan.sel:S.claim.sel;
+  return CATS.map(([cid,clab])=>{
+    const items=TYPES.filter(x=>x.cat===cid);
+    return `<div class="pg"><h4>${esc(L(clab))}</h4><div class="chips">${items.map(x=>`<button type="button" class="chip" data-pick="${scope}" data-id="${x.id}" aria-pressed="${sel.includes(x.id)}">${esc(L(x.name))}</button>`).join('')}</div></div>`;
+  }).join('');
+}
+
+function bankDueHTML(e){
+  if(!e.ackDate||!/^\d{4}-\d{2}-\d{2}$/.test(e.ackDate))return '';
+  let d=new Date(e.ackDate+'T00:00:00Z');
+  if(!Number.isFinite(+d))return '';
+  d.setUTCDate(d.getUTCDate()+15);
+  let due=d.toISOString().slice(0,10),today=new Date().toLocaleDateString('en-CA');
+  let settled=['Institution settled','Final ownership confirmed'].includes(e.claim);
+  let isLocker=e.type==='lock';
+  let overdue=!settled&&today>due;
+  let fine=isLocker?'₹5,000/day delay compensation':'Bank Rate + 4% p.a. delay interest';
+  return `<div class="banner ${overdue?'bad':''}" style="margin:6px 0 0;padding:8px 10px"><b>${isLocker?'Locker inventory communication due':'RBI 15-day deposit settlement due'}: ${due}</b>. ${settled?'Marked settled.':overdue?`Overdue — escalate in writing & cite RBI 2025 Directions (${fine}) via ${refLink('RBIHELP')}.`:`15 calendar days from complete documents (${fine} if delayed).`}</div>`;
+}
+
+/* ---------- TAB 1: PLAN & REGISTER ---------- */
+
+function nomHowToHTML(tp, openByDefault=false){
+  const g=NOM_GUIDE[tp.id];if(!g)return '';
+  const hi=S.lang==='hi';
+  return `<details class="acc" style="margin-top:4px;background:var(--bg)" ${openByDefault?'open':''}>
+    <summary style="min-height:38px;font-size:13.5px;color:var(--slate)">${hi?'🔍 नॉमिनी कैसे जाँचें और कैसे जोड़ें?':'🔍 How to check &amp; how to add/update nominee'}</summary>
+    <dl class="kv" style="padding-bottom:8px;font-size:13.5px">
+      <dt>${hi?'कैसे जाँचें':'How to check'}</dt><dd>${esc(L(g.chk))}</dd>
+      <dt>${hi?'कैसे जोड़ें':'How to add'}</dt><dd>${esc(L(g.add))}${g.link?`<div style="margin-top:4px">${refLink(g.link)}</div>`:''}</dd>
+    </dl>
+  </details>`;
+}
+
+function makeWillSummary(){
+  const hi=S.lang==='hi';
+  const lines=[
+    hi?'वसीयत बनाने के लिए संपत्ति और नॉमिनी सारांश (My Will ऐप के साथ उपयोग करें)':'Asset & Nominee Summary for Drafting Your Will (Use alongside the My Will app)',
+    'Date: '+new Date().toLocaleDateString('en-IN'),
+    'Note: Nominees only collect assets; your Will decides legal ownership.',
+    ''
+  ];
+  if(S.entries.length){
+    lines.push('=== RECORDED HOLDINGS ===');
+    for(const e of S.entries){
+      const tp=BY_ID[e.type];
+      const nomStr=e.nominees.length?`${e.nom} (${e.nominees.map(n=>n.name+' '+n.share+'%').join(', ')})`:e.nom;
+      lines.push(`• ${e.label||L(tp.name)} [${L(tp.name)}] | Holding: ${e.holding} | Nominee: ${nomStr}${e.location?' | Papers: '+e.location:''}`);
+    }
+  }else if(S.plan.sel.length){
+    lines.push('=== SELECTED ASSET CATEGORIES ===');
+    for(const id of S.plan.sel){
+      const tp=BY_ID[id],x=S.plan.a[id]||{};
+      const st=tp.kind==='nom'?({y:'Nominee confirmed',n:'Nominee MISSING',u:'Nominee NOT CHECKED'}[x.nom]||'Not checked'):tp.kind==='will'?'Needs Will':'Family awareness';
+      lines.push(`• ${L(tp.name)} — ${st}`);
+    }
+  }else{
+    lines.push('(No holdings selected yet — select categories or add holdings in Plan & Register first.)');
+  }
+  lines.push('','Next step: Open the My Will app to draft your Will so legal heirs match your wishes.');
+  return lines.join('\n');
+}
+
+function viewPlan(){
+  const rd=calcReadiness();
+  const hi=S.lang==='hi';
+  const assetsVal=S.entries.filter(e=>BY_ID[e.type].role==='asset'&&e.amount!==null).reduce((s,e)=>s+e.amount,0);
+  const debtVal=S.entries.filter(e=>BY_ID[e.type].role==='debt'&&e.amount!==null).reduce((s,e)=>s+e.amount,0);
+  const coverVal=S.entries.filter(e=>BY_ID[e.type].role==='cover'&&e.amount!==null).reduce((s,e)=>s+e.amount,0);
+  const runway=S.cash.monthly>0?(S.cash.accessible/S.cash.monthly):null;
+
+  const scoreBox=()=>{
+    if(rd.score===null){
+      return `<div class="card soft"><h3>${hi?'परिवार की तैयारी स्कोर':'Family readiness score'}</h3><p class="mut">${hi?'स्कोर देखने के लिए बाईं ओर से संपत्तियाँ चुनें या उदाहरण लोड करें।':'Tap what you hold on the left, add an entry, or load the fictional example to see your score and top fixes.'}</p></div>`;
+    }
+    const col=rd.score>=80?'var(--green)':rd.score>=50?'var(--amber)':'var(--red)';
+    const C=2*Math.PI*42;
+    const msg=rd.unanswered>0?(hi?'अब तक का स्कोर — बाकी सवालों के जवाब दें।':'Score so far — answer remaining items for the full picture.'):rd.score>=80?(hi?'तैयार — अधिकतर दावे आसान रहेंगे।':'Strong — your family can locate and claim most holdings cleanly.'):rd.score>=50?(hi?'कुछ कमियाँ — नीचे दिए गए काम पहले करें।':'Some gaps — tackle the priority fixes below.'):(hi?'परिवार को बड़ी कठिनाई होगी — पहले सुधार से शुरू करें।':'High friction risk — start with fix #1 today.');
+    return `<div class="card soft" id="scoreCard">
+      <h3>${hi?'परिवार की तैयारी स्कोर':'Family readiness score'}</h3>
+      <div class="ring">
+        <svg width="102" height="102" viewBox="0 0 102 102" aria-hidden="true">
+          <circle cx="51" cy="51" r="42" fill="none" stroke="var(--line)" stroke-width="10"/>
+          <circle cx="51" cy="51" r="42" fill="none" stroke="${col}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(C*rd.score/100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 51 51)"/>
+        </svg>
+        <div><div class="big" style="color:${col}">${rd.score}<span style="font-size:18px">/100</span></div><p style="font-size:14px;margin-top:4px">${esc(msg)}</p></div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <span class="pill g">${rd.st.filter(x=>x.s==='g').length} ${t('st_g')}</span>
+        <span class="pill a">${rd.st.filter(x=>x.s==='a').length} ${t('st_a')}</span>
+        <span class="pill r">${rd.st.filter(x=>x.s==='r').length} ${t('st_r')}</span>
+        ${rd.unanswered?`<span class="pill n">${rd.unanswered} ${hi?'बाकी':'pending'}</span>`:''}
+      </div>
+      ${rd.fixes.length?`<div><strong>${hi?'पहले ये ठीक करें':'Priority fixes'}</strong><ol class="fixes" style="margin-top:6px">${rd.fixes.slice(0,5).map(f=>`<li>${f[1]}</li>`).join('')}</ol>${rd.fixes.length>5?`<details style="margin-top:6px"><summary style="cursor:pointer;color:var(--slate);font-weight:600">${hi?'और सुधार':'More fixes'} (${rd.fixes.length-5})</summary><ol class="fixes" start="6" style="margin-top:6px">${rd.fixes.slice(5).map(f=>`<li>${f[1]}</li>`).join('')}</ol></details>`:''}</div>`:''}
+      <small>${hi?'यह केवल स्व-मूल्यांकन है, क़ानूनी प्रमाणपत्र नहीं।':'Self-assessment only — not a legal readiness certification.'}</small>
+    </div>`;
+  };
+
+  const cashBox=`<div class="card">
+    <div class="row"><h3>${hi?'आपातकालीन नकद पुल':'Independent cash runway'}</h3><span class="pill ${runway===null?'n':runway>=6?'g':runway>=3?'a':'r'}">${runway===null?'—':runway.toFixed(1)+(hi?' माह':' mo')}</span></div>
+    <small>${hi?'खाते फ़्रीज़ होने या 15–90 दिन के दावा समय में परिवार के पास तुरंत उपलब्ध कानूनी पैसा।':'Lawfully accessible family cash while claims take 15–90 days. Not future insurance payouts.'}</small>
+    <form id="cashForm" class="formgrid">
+      <div class="field"><label>${hi?'तुरंत उपलब्ध राशि':'Accessible cash (₹)'}<input name="accessible" inputmode="decimal" value="${S.cash.accessible||''}" placeholder="e.g. 6 L"></label></div>
+      <div class="field"><label>${hi?'मासिक आवश्यक ख़र्च':'Monthly essentials (₹)'}<input name="monthly" inputmode="decimal" value="${S.cash.monthly||''}" placeholder="e.g. 80,000"></label></div>
+      <div class="field full"><button class="btn2" type="submit">${hi?'गणना करें':'Update runway'}</button></div>
+    </form>
+    ${S.cash.monthly>0?`<small>${hi?'कमी — 3 माह: ':'Gap — 3 mo: '}<b>${fmtINR(Math.max(0,S.cash.monthly*3-S.cash.accessible))}</b> · 6 mo: <b>${fmtINR(Math.max(0,S.cash.monthly*6-S.cash.accessible))}</b> · 12 mo: <b>${fmtINR(Math.max(0,S.cash.monthly*12-S.cash.accessible))}</b></small>`:''}
+  </div>`;
+
+  const incapBox=`<div class="card">
+    <h3>${hi?'यदि आप असमर्थ (Incapacitated) हो जाएँ':'If you become incapacitated'}</h3>
+    <p style="font-size:14px">${hi?'नॉमिनी को आपके जीवित रहते खाते चलाने का अधिकार नहीं होता। पावर ऑफ़ अटॉर्नी (POA) मृत्यु पर स्वतः समाप्त हो जाता है।':'A nominee has <b>no lifetime operating authority</b>, and a Power of Attorney generally ends at death. Never rely on shared PINs or informal promises.'}</p>
+    <small>${hi?'चिकित्सकीय एडवांस डायरेक्टिव और संयुक्त/अधिकृत संचालन की शर्तें वकील व बैंक से पहले से जाँचें।':'Verify lawful operating mandates with banks, business continuity signatories, and medical advance directives separately.'}</small>
+  </div>`;
+  const willBridgeBox=`<div class="card soft">
+    <h3>${hi?'चरण 2: अपनी वसीयत बनाएँ':'Step 2: Make Your Will'}</h3>
+    <p style="font-size:14px">${hi?'नॉमिनी केवल संरक्षक है। यहाँ नॉमिनी जाँचने व जोड़ने के बाद, अपने <b>My Will</b> ऐप में वसीयत बनाएँ ताकि नॉमिनी और वारिस मेल खाएँ।':'Nominees only collect; your Will decides who keeps. Once nominations are checked here, open the <b>My Will</b> app to draft your Will.'}</p>
+    <button type="button" class="btn2 btn-sm" data-act="copy-will-sum">${hi?'वसीयत के लिए सूची कॉपी करें':'Copy summary for Will app'}</button>
+    <a class="btn2 btn-sm" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none" href="../my-will/" target="_blank" rel="noopener">${hi?'My Will ऐप खोलें ↗':'Open My Will app ↗'}</a>
+    <div class="status" id="sideWillStatus" role="status"></div>
+  </div>`;
+
+  const auditCards=()=>{
+    const sel=S.plan.sel.map(id=>BY_ID[id]).filter(Boolean);
+    if(!sel.length)return `<p class="empty">${hi?'ऊपर से वे सभी श्रेणियाँ चुनें जो आपके पास हैं — कोई खाता नंबर नहीं चाहिए।':'Tap what you hold above to generate tailored 1-tap nomination checks.'}</p>`;
+    return sel.map(tp=>{
+      const x=S.plan.a[tp.id]||{},st=chipStatus(tp),at=q=>`data-aq="${tp.id}:${q}"`;
+      let qs='';
+      if(tp.kind==='nom'){
+        qs+=`<div class="qrow"><span>${hi?'नॉमिनी दर्ज है?':'Nominee registered?'}</span>${seg(at('nom'),YNU(),x.nom)}</div>`;
+        if(x.nom==='y'){
+          qs+=`<div class="qrow"><span>${hi?'क्या कोई नॉमिनी 18 से कम है?':'Any nominee under 18?'}</span>${seg(at('minor'),YN(),x.minor)}</div>`;
+          qs+=`<div class="qrow"><span>${hi?'क्या नॉमिनी वही है जिसे अंत में संपत्ति देनी है?':'Does nominee match intended heir?'}</span>${seg(at('match'),YN(),x.match)}</div>`;
+        }
+        if(x.nom==='n'||x.nom==='u'){
+          qs+=`<div class="qrow"><span>${hi?'क्या जीवित संयुक्त धारक है?':'Joint holder with survivor clause?'}</span>${seg(at('joint'),YN(),x.joint)}</div>`;
+        }
+      }else if(tp.kind==='will'){
+        qs+=`<div class="qrow"><span>${hi?'क्या यह आपकी वसीयत में शामिल है?':'Covered in your Will?'}</span>${seg(at('will'),YNU(),x.will)}</div>`;
+        if(x.will==='y')qs+=`<div class="qrow"><span>${hi?'क्या मूल काग़ज़ आसानी से मिलेंगे?':'Original deeds easy to locate?'}</span>${seg(at('papers'),YN(),x.papers)}</div>`;
+      }else{
+        qs+=`<div class="qrow"><span>${hi?'क्या परिवार को इसकी पूरी जानकारी है?':'Does your family know about this?'}</span>${seg(at('know'),YN(),x.know)}</div>`;
+      }
+      return `<article class="card" style="padding:14px">
+        <div class="row"><h3 style="font-size:17px">${esc(L(tp.name))}</h3><span class="pill ${st.s}">${t('st_'+st.s)}</span></div>
+        ${qs}
+        ${st.f?`<div class="fix ${st.s}">${esc(st.f)}</div>`:''}
+        ${nomHowToHTML(tp, tp.kind==='nom'&&(x.nom==='n'||x.nom==='u'))}
+      </article>`;
+    }).join('');
+  };
+
+  const registerView=()=>{
+    const ed=editing?S.entries.find(e=>e.id===editing):null;
+    const opts=(arr,v)=>arr.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('');
+    return `
+    <div class="grid3">
+      <div class="stat"><span>${hi?'दर्ज संपत्तियाँ':'Recorded assets'}</span><b>${fmtINR(assetsVal)}</b><small>${hi?'बीमा कवर शामिल नहीं':'Excludes contingent cover'}</small></div>
+      <div class="stat"><span>${hi?'दर्ज ऋण / देनदारी':'Recorded liabilities'}</span><b>${fmtINR(debtVal)}</b><small>${hi?'शुद्ध दर्ज: ':'Recorded net: '}${fmtINR(assetsVal-debtVal)}</small></div>
+      <div class="stat"><span>${hi?'जीवन / दुर्घटना बीमा कवर':'Policy / death cover'}</span><b>${fmtINR(coverVal)}</b><small>${hi?'आकस्मिक कवर, कुल संपत्ति नहीं':'Contingent, not net wealth'}</small></div>
+    </div>
+    <div class="grid2">
+      <section class="card">
+        <h3>${ed?(hi?'प्रविष्टि संपादित करें':'Edit holding'):(hi?'व्यक्तिगत संपत्ति / खाता जोड़ें':'Add a specific holding or obligation')}</h3>
+        <small>${hi?'खाता नंबर, PAN, आधार या पासवर्ड कभी न लिखें — केवल उपनाम और फ़ाइल की जगह लिखें।':'Never enter account numbers, PAN, Aadhaar, PINs or seed phrases — use nicknames & folder locations only.'}</small>
+        <form id="entryForm" class="formgrid">
+          <div class="field full"><label for="etype">${hi?'प्रकार':'Type'}</label>
+            <select id="etype" name="type">${CATS.map(([cid,clab])=>`<optgroup label="${esc(L(clab))}">${TYPES.filter(x=>x.cat===cid).map(x=>`<option value="${x.id}" ${ed?.type===x.id?'selected':''}>${esc(L(x.name))}</option>`).join('')}</optgroup>`).join('')}</select>
+            <div id="entryNomHint">${nomHowToHTML(BY_ID[ed?.type||'sb'], false)}</div>
+          </div>
+          <div class="field"><label>${hi?'उपनाम / संस्था':'Nickname / institution'}<input name="label" maxlength="100" value="${esc(ed?.label||'')}" placeholder="e.g. HDFC Main Savings"></label></div>
+          <div class="field"><label>${hi?'अनुमानित मूल्य (वैकल्पिक)':'Approx. value or debt (optional)'}<input name="amount" inputmode="decimal" value="${ed?.amount??''}" placeholder="e.g. 25 L or 1.2 Cr"></label></div>
+          <div class="field"><label>${hi?'स्वामित्व संरचना':'Holding mode'}<select name="holding">${opts(['Sole','Joint (E or S)','Joint (Jointly)','HUF / Other'],ed?.holding||'Sole')}</select></label></div>
+          <div class="field"><label>${hi?'नामांकन स्थिति':'Nomination status'}<select name="nom">${opts(['Unknown','Confirmed','Missing','N/A'],ed?.nom||'Unknown')}</select></label></div>
+          <div class="field full"><label>${hi?'नॉमिनी विभाजन (वैकल्पिक: नाम | %)':'Nominee split (optional: Nickname | %, max 4 bank / 3 demat-MF)'}<textarea name="nominees" rows="2" placeholder="Spouse | 60&#10;Child | 40">${esc((ed?.nominees||[]).map(n=>n.name+' | '+n.share).join('\n'))}</textarea></label></div>
+          <div class="field full"><label>${hi?'काग़ज़ कहाँ रखे हैं':'Where to find documents'}<input name="location" maxlength="180" value="${esc(ed?.location||'')}" placeholder="e.g. Blue folder, study cupboard"></label></div>
+          <div class="field full"><label>${hi?'नोट्स (गोपनीय नंबर नहीं)':'Notes (no confidential IDs)'}<textarea name="note" rows="2" maxlength="280" placeholder="e.g. Branch RM or CA knows details">${esc(ed?.note||'')}</textarea></label></div>
+          <div class="field full">
+            <label class="chkrow"><input type="checkbox" name="known" ${ed?.known?'checked':''}><span>${hi?'विश्वसनीय परिवारजन इसे ढूँढ़ सकता है':'Trusted family member can locate this item'}</span></label>
+            <label class="chkrow"><input type="checkbox" name="aligned" ${ed?.aligned?'checked':''}><span>${hi?'वसीयत / उत्तराधिकार नियम जाँचे गए':'Succession route & Will alignment reviewed'}</span></label>
+          </div>
+          <div class="row full">
+            <button class="btn" type="submit">${ed?(hi?'बदलाव सहेजें':'Save changes'):(hi?'सूची में जोड़ें':'Add to register')}</button>
+            ${ed?`<button class="btn2" type="button" id="cancelEdit">${hi?'रद्द करें':'Cancel'}</button>`:''}
+          </div>
+          <div class="status full" id="entryStatus" role="status"></div>
+        </form>
+      </section>
+      <section class="card">
+        <div class="row"><h3>${hi?'दर्ज प्रविष्टियाँ':'Recorded holdings'} (${S.entries.length})</h3><button type="button" class="btn2 btn-sm" data-act="print">${hi?'फ़ैमिली फ़ाइल प्रिंट करें':'Print Family File'}</button></div>
+        ${S.entries.length?S.entries.map(e=>{
+          const tp=BY_ID[e.type];
+          const ok=[e.known,['Confirmed','N/A'].includes(e.nom),e.aligned].filter(Boolean).length;
+          return `<div class="listrow">
+            <div class="row">
+              <div><strong>${esc(e.label||L(tp.name))}</strong><br><small>${esc(L(tp.name))} · ${esc(e.holding)} · Nom: ${esc(e.nom)}${e.nominees.length?' ('+esc(e.nominees.map(n=>n.name+' '+n.share+'%').join(', '))+')':''}</small></div>
+              <div style="text-align:right"><b>${e.amount===null?'—':fmtINR(e.amount)}</b><br><span class="pill ${ok===3?'g':ok>=2?'a':'r'}">${ok}/3</span></div>
+            </div>
+            ${e.location?`<small>📁 ${esc(e.location)}</small>`:''}
+            <div class="row">
+              <small>${hi?'दावा स्थिति: ':'Claim: '}${esc(e.claim)}</small>
+              <div style="display:flex;gap:6px">
+                <button type="button" class="btn2 btn-sm" data-edit="${e.id}">${hi?'संपादित':'Edit'}</button>
+                <button type="button" class="btn2 btn-sm danger" data-del="${e.id}">${hi?'हटाएँ':'Remove'}</button>
+              </div>
+            </div>
+            ${['Missing','Unknown'].includes(e.nom)?nomHowToHTML(tp, false):''}
+          </div>`;
+        }).join(''):`<p class="empty">${hi?'अभी कोई व्यक्तिगत प्रविष्टि नहीं है। बाईं ओर जोड़ें या त्वरित जाँच मोड का उपयोग करें।':'No personal holdings added yet. Add specific accounts here (e.g. 2 banks, 1 locker, 3 folios) or use Quick Tap Audit.'}</p>`}
+      </section>
+    </div>`;
+  };
+
+
+  const nomineesGuideView=()=>{
+    const selectedIds=new Set([...S.plan.sel,...S.entries.map(e=>e.type)]);
+    const list=nomFilter==='all'?TYPES:nomFilter==='nomOnly'?TYPES.filter(x=>x.kind==='nom'):TYPES.filter(x=>selectedIds.has(x.id));
+    const displayList=list.length?list:TYPES.filter(x=>x.kind==='nom');
+    const showingFallback=nomFilter==='mine'&&!list.length;
+    return `
+    <div class="card">
+      <div class="row">
+        <div>
+          <h2>${hi?'नॉमिनी जाँच और जोड़ने की मार्गदर्शिका':'How to Check &amp; Add Nominees (2026 Playbook)'}</h2>
+          <p class="mut" style="margin-top:4px">${hi?'पहले हर खाते में जाँचें कि नॉमिनी दर्ज है या नहीं, फिर ऑनलाइन या शाखा से जोड़ें। उसके बाद अपने वसीयत ऐप से वसीयत बनाएँ।':'First verify whether a nominee is actually recorded on each asset, then add or update it using the exact 2026 route below. Once done, use the Will app to decide final legal ownership.'}</p>
+        </div>
+      </div>
+      <div class="subtabs" role="group" aria-label="Nominee guide filter">
+        <button type="button" data-nfilt="mine" aria-pressed="${nomFilter==='mine'}">${hi?'मेरी चुनी संपत्तियाँ':'My selected assets'} (${selectedIds.size})</button>
+        <button type="button" data-nfilt="nomOnly" aria-pressed="${nomFilter==='nomOnly'}">${hi?'सभी नॉमिनेशन योग्य संपत्तियाँ':'All nominatable assets'} (${TYPES.filter(x=>x.kind==='nom').length})</button>
+        <button type="button" data-nfilt="all" aria-pressed="${nomFilter==='all'}">${hi?'सभी 38 प्रकार':'All 38 types'}</button>
+      </div>
+      ${showingFallback?`<div class="banner" style="margin:0">${hi?'आपने अभी कोई संपत्ति नहीं चुनी है — नीचे सभी प्रमुख नॉमिनेशन योग्य संपत्तियाँ दिखाई जा रही हैं।':'No assets selected yet — showing all nominatable Indian asset types below. Tap items in Quick Audit to narrow this list to your own holdings.'}</div>`:''}
+    </div>
+    <div style="display:grid;gap:12px">
+      ${displayList.map(tp=>{
+        const g=NOM_GUIDE[tp.id],x=S.plan.a[tp.id]||{},st=chipStatus(tp);
+        const capTxt=tp.maxNom?`${hi?'अधिकतम':'Max'} ${tp.maxNom} ${hi?'नॉमिनी':(tp.maxNom>1?'nominees':'nominee')}`:(tp.kind==='will'?(hi?'वसीयत आवश्यक (नॉमिनी नहीं)':'Will required (no ownership nominee)'):(hi?'जानकारी / व्यवस्था':'Awareness / special rule'));
+        return `<article class="card" style="padding:15px">
+          <div class="row">
+            <div><h3 style="font-size:17px">${esc(L(tp.name))}</h3><small>${esc(tp.authority)} · <b>${esc(capTxt)}</b></small></div>
+            <span class="pill ${st.s}">${tp.kind==='nom'?(x.nom==='y'?t('st_g'):x.nom==='n'?t('st_r'):x.nom==='u'?t('st_a'):t('st_n')):(st.s==='g'?t('st_g'):t('st_n'))}</span>
+          </div>
+          <dl class="kv">
+            <dt>${hi?'कैसे जाँचें':'How to check'}</dt><dd>${esc(L(g.chk))}</dd>
+            <dt>${hi?'कैसे जोड़ें':'How to add'}</dt><dd>${esc(L(g.add))}</dd>
+            <dt>${hi?'आधिकारिक लिंक':'Official link'}</dt><dd>${refLink(g.link||tp.source)}</dd>
+          </dl>
+          ${tp.kind==='nom'?`<div class="qrow" style="border-top:1px solid var(--line);padding-top:8px"><small><b>${hi?'जाँच के बाद स्थिति अपडेट करें:':'Update status after checking:'}</b></small>${seg(`data-aq="${tp.id}:nom"`,YNU(),x.nom)}</div>`:''}
+        </article>`;
+      }).join('')}
+    </div>
+    <div class="card soft">
+      <h3>${hi?'अगला कदम: वसीयत बनाएँ':'Next Step: Draft Your Will'}</h3>
+      <p style="font-size:14.5px">${hi?'नॉमिनी जोड़ने से दावा तेज़ होता है, लेकिन अंतिम कानूनी मालिकाना हक़ वसीयत से तय होता है। नीचे से अपनी संपत्ति और नॉमिनी सारांश कॉपी करें और My Will ऐप में अपनी वसीयत बनाएँ।':'Adding nominees makes claims fast, but nominees only collect — your Will decides legal ownership. Copy your asset &amp; nominee summary below and use it alongside the <b>My Will</b> app.'}</p>
+      <div class="row">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn" data-act="copy-will-sum">${hi?'वसीयत के लिए सारांश कॉपी करें':'Copy Asset &amp; Nominee Summary for Will'}</button>
+          <a class="btn2" style="display:inline-flex;align-items:center;text-decoration:none" href="../my-will/" target="_blank" rel="noopener">${hi?'वसीयत ऐप खोलें ↗':'Open Will App ↗'}</a>
+        </div>
+        <div class="status" id="willSumStatus" role="status"></div>
+      </div>
+    </div>`;
+  };
+
+  return `
+  <div class="row" style="margin-bottom:14px">
+    <div class="subtabs" role="group" aria-label="Planning mode">
+      <button type="button" data-pmode="audit" aria-pressed="${planMode==='audit'}">${hi?'⚡ त्वरित 60-सेकंड जाँच':'⚡ Quick 60-sec Audit'}</button>
+      <button type="button" data-pmode="nominees" aria-pressed="${planMode==='nominees'}">${hi?'🔍 नॉमिनी कैसे जाँचें व जोड़ें':'🔍 Check &amp; Add Nominees'}</button>
+      <button type="button" data-pmode="register" aria-pressed="${planMode==='register'}">${hi?'📋 विस्तृत संपत्ति रजिस्टर':'📋 Detailed Register'} (${S.entries.length})</button>
+    </div>
+    <button type="button" class="btn2 btn-sm" data-act="sync-claim">${hi?'दावा योजना में सिंक करें →':'Sync to Claim Plan →'}</button>
+  </div>
+  <div class="cols">
+    <div class="sec">
+      ${planMode==='audit'?`
+        <div class="card">
+          <div class="sec-h"><h2><span class="step-num">1</span>${hi?'आपके पास क्या-क्या है?':'What do you hold?'}</h2><p class="mut">${hi?'सभी श्रेणियों पर टैप करें। कोई खाता नंबर आवश्यक नहीं।':'Tap every category you hold. Add individual accounts anytime in the Detailed Register.'}</p></div>
+          ${renderPicker('plan')}
+        </div>
+        <div class="sec-h"><h2><span class="step-num">2</span>${hi?'नामांकन और वसीयत जाँचें':'Check nominations & Will alignment'}</h2></div>
+        <div style="display:grid;gap:10px">${auditCards()}</div>
+        <div class="card">
+          <div class="sec-h"><h2><span class="step-num">3</span>${hi?'बुनियादी व्यवस्था':'Estate essentials'}</h2></div>
+          ${GLOB_QS.map(([k,lab,opts])=>`<div class="qrow"><span>${esc(L(lab))}</span>${seg(`data-gq="${k}"`,opts?opts.map(([v,l])=>[v,L(l)]):YN(),S.plan.g[k])}</div>`).join('')}
+        </div>
+      `:planMode==='nominees'?nomineesGuideView():registerView()}
+    </div>
+    <aside class="side">
+      ${scoreBox()}
+      ${cashBox}
+      ${willBridgeBox}
+      ${incapBox}
+    </aside>
+  </div>`;
+}
+
+/* ---------- TAB 2: AFTER A DEATH ---------- */
+function claimDocsFor(tp){
+  const nm=S.claim.a[tp.id],w=S.claim.will;
+  const base=['dc','kyc',...tp.docs],maybe=[];
+  if(tp.kind==='nom'){
+    if(nm==='n'){
+      if(w==='y'){base.push('will','noc');maybe.push('lhc')}
+      else{base.push('lhc','noc');if(w!=='n')maybe.push('will')}
+    }else if(nm!=='y'){
+      maybe.push('lhc','noc');if(w!=='n')maybe.push('will');
+    }
+  }else if(tp.kind==='will'){
+    if(w==='y'){base.push('will');maybe.push('noc')}
+    else if(w==='n'){base.push('lhc','noc')}
+    else maybe.push('will','lhc','noc');
+  }
+  const b=[...new Set(base)];
+  return {base:b,maybe:[...new Set(maybe)].filter(d=>!b.includes(d))};
+}
+
+function viewClaim(){
+  const hi=S.lang==='hi';
+  const sel=S.claim.sel.map(id=>BY_ID[id]).filter(Boolean);
+  const nomItems=sel.filter(x=>x.kind==='nom');
+  const instSet=new Set(sel.map(x=>x.authority));
+  const docCount={},docSure={};
+  const tasks=[];
+
+  for(const g of GEN_STEPS){
+    tasks.push({id:g[0],stage:g[1],title:L(g[2]),body:`<p>${esc(L(g[3]))}</p>`});
+  }
+  for(const tp of sel){
+    const d=claimDocsFor(tp);
+    for(const c of d.base){(docCount[c]||(docCount[c]=new Set())).add(tp.authority);docSure[c]=1}
+    for(const c of d.maybe)(docCount[c]||(docCount[c]=new Set())).add(tp.authority);
+    const bankHint=tp.bankClock&&S.claim.a[tp.id]!=='y'?`<div class="banner warn" style="margin:6px 0 0;padding:8px 10px"><b>RBI 2025 Simplified Rule:</b> No nominee & no dispute? Commercial banks must settle up to <b>₹15 lakh</b> (co-op banks <b>₹5 lakh</b>) without court Succession Certificate or third-party surety — only claim form, indemnity, heir NOCs & heir proof/declaration. Delay fine: Bank Rate + 4% p.a. (deposits) or ₹5,000/day (lockers).</div>`:'';
+    tasks.push({
+      id:'tp_'+tp.id,stage:tp.stage,title:L(tp.name),sub:tp.authority,docs:d,
+      body:`<p>${esc(L(tp.action))}</p>
+      <dl class="kv">
+        <dt>${hi?'कहाँ जाएँ':'Where'}</dt><dd>${esc(tp.authority)}</dd>
+        <dt>${hi?'दस्तावेज़':'Documents'}</dt><dd><div class="dchips">${d.base.map(c=>`<span>${esc(L(DOCS[c]))}</span>`).join('')}${d.maybe.map(c=>`<span class="maybe">${esc(L(DOCS[c]))}</span>`).join('')}</div>${d.maybe.length?`<small>${hi?'पीले काग़ज़ नॉमिनी और वसीयत पर निर्भर हैं।':'Amber papers may be required depending on nominee/Will status.'}</small>`:''}</dd>
+        <dt>${hi?'सावधानी':'Watch out'}</dt><dd>${esc(L(tp.caveat))} · ${refLink(tp.source)}</dd>
+      </dl>${bankHint}`
+    });
+  }
+  const doneCnt=tasks.filter(x=>S.claim.done[x.id]).length;
+  const docList=Object.entries(docCount).map(([c,set])=>[c,set.size,!!docSure[c]]).sort((a,b)=>(b[2]-a[2])||(b[1]-a[1]));
+  const stageTitles=[[1,hi?'पहले 7 दिन':'First 7 days'],[2,hi?'7–30 दिन':'Days 7–30'],[3,hi?'30–90 दिन':'Days 30–90'],[4,hi?'90 दिन बाद':'After 90 days']];
+
+  const myTracker=S.entries.length?`<div class="card">
+    <div class="row"><h3>${hi?'आपके दर्ज खातों का दावा ट्रैकर और 15-दिन RBI घड़ी':'Personal Claim Tracker & RBI 15-Day Clock'}</h3><small>${S.entries.length} ${hi?'प्रविष्टियाँ':'recorded items'}</small></div>
+    <small>${hi?'संस्थागत भुगतान और अंतिम कानूनी मालिकाना हक़ अलग चरण हैं। बैंक प्रविष्टियों में पूर्ण दस्तावेज़ की रसीद तारीख़ डालें।':'Institutional settlement and final legal ownership are separate milestones. Enter bank acknowledgement date to track the statutory 15-day RBI clock.'}</small>
+    ${S.entries.map(e=>{
+      const tp=BY_ID[e.type];
+      return `<div class="listrow">
+        <div class="row"><div><strong>${esc(e.label||L(tp.name))}</strong> <small>· ${esc(tp.authority)}</small></div><span class="pill ${e.claim==='Final ownership confirmed'?'g':e.claim==='Not started'?'n':'a'}">${esc(e.claim)}</span></div>
+        <div class="formgrid">
+          <div class="field"><label>${hi?'दावा स्थिति':'Claim status'}<select data-cstat="${e.id}">${['Not started','Submitted','Follow-up','Institution settled','Final ownership confirmed'].map(o=>`<option ${e.claim===o?'selected':''}>${o}</option>`).join('')}</select></label></div>
+          ${tp.bankClock?`<div class="field"><label>${hi?'बैंक रसीद तारीख़ (पूर्ण काग़ज़)':'Bank receipt date (complete docs)'}<input type="date" data-ack="${e.id}" value="${esc(e.ackDate)}" max="${new Date().toLocaleDateString('en-CA')}"></label></div>`:''}
+        </div>
+        ${tp.bankClock?bankDueHTML(e):''}
+      </div>`;
+    }).join('')}
+  </div>`:'';
+
+  return `
+  <div class="banner warn"><b>${hi?'जल्दबाज़ी में संपत्ति न बाँटें।':'Do not rush into distribution.'}</b> ${hi?'दस्तावेज़ सुरक्षित करें, मृत्यु के बाद मृतक के UPI/कार्ड/नेट-बैंकिंग न चलाएँ, और ऋण/टैक्स देनदारी जाँचें।':'Secure originals, never transact using the deceased’s credentials, preserve independent household cash, and verify liabilities first.'}</div>
+  <div class="card" style="margin-bottom:18px">
+    <div class="row"><h3>${hi?'दावा मार्गदर्शक (बिना व्यक्तिगत डेटा)':'Claim Pathway Finder (Zero personal data required)'}</h3></div>
+    <div id="wizard" class="formgrid">
+      <div class="field"><label>Asset type<select id="wType"><option value="bank">Bank deposit (SB/FD/RD)</option><option value="locker">Bank locker</option><option value="mf">Mutual fund</option><option value="demat">Demat shares / bonds</option><option value="nps">NPS</option><option value="life">Life insurance</option><option value="epf">EPF / EPS / EDLI</option><option value="property">Property</option></select></label></div>
+      <div class="field"><label>Claimant situation<select id="wRoute"><option value="unknown">Not sure</option><option value="survivor">Surviving joint holder</option><option value="nominee">Registered nominee</option><option value="heir">No nominee / no survivor</option><option value="complex">Dispute / court restraint</option></select></label></div>
+      <div class="field"><label>Valid Will exists?<select id="wWill"><option>Unknown</option><option>No</option><option>Yes</option></select></label></div>
+      <div class="field" id="wModeWrap"><label id="wModeLab">Channel / sector<select id="wMode"></select></label></div>
+      <div class="field" id="wAmtWrap"><label>Total claim value at institution (₹, optional)<input id="wAmt" inputmode="decimal" placeholder="e.g. 12 L"></label></div>
+      <div class="field" id="wRelWrap" hidden><label>Immediate relative? (SEBI Quick Transmission)<select id="wRel"><option>Unknown</option><option>Yes</option><option>No</option></select></label></div>
+    </div>
+    <div id="wOut" class="banner" style="margin:0" role="status"></div>
+  </div>
+
+  ${myTracker}
+
+  <div class="card" style="margin-block:18px">
+    <div class="row">
+      <h3>${hi?'कदम-दर-कदम दावा योजना बनाएँ':'Build a step-by-step Claim Plan'}</h3>
+      ${(S.plan.sel.length||S.entries.length)?`<button type="button" class="btn2 btn-sm" data-act="sync-claim">${hi?'तैयारी टैब से आयात करें':'Import from Plan & Register'}</button>`:''}
+    </div>
+    <div class="qrow"><span>${hi?'क्या उन्होंने वसीयत छोड़ी?':'Did they leave a Will?'}</span>${seg('data-cw="1"',YNU(),S.claim.will)}</div>
+    ${renderPicker('claim')}
+    ${nomItems.length?`<div style="border-top:1px solid var(--line);padding-top:10px;display:grid;gap:8px"><strong>${hi?'क्या इनमें नॉमिनी या संयुक्त धारक दर्ज था?':'Was a nominee or joint holder registered?'}</strong>${nomItems.map(tp=>`<div class="qrow"><span>${esc(L(tp.name))}</span>${seg(`data-cn="${tp.id}"`,YNU(),S.claim.a[tp.id])}</div>`).join('')}</div>`:''}
+  </div>
+
+  ${sel.length?`
+    <div class="grid4" style="margin-bottom:10px">
+      <div class="stat hot"><b>${instSet.size+2}</b><span>${hi?'मृत्यु प्रमाणपत्र की प्रतियाँ लें':'Death certificate copies to get'}</span></div>
+      <div class="stat"><b>${instSet.size}</b><span>${hi?'संस्थाएँ / दफ़्तर':'Distinct offices / institutions'}</span></div>
+      <div class="stat"><b>${docList.length}</b><span>${hi?'तरह के दस्तावेज़':'Document types needed'}</span></div>
+      <div class="stat"><b>${doneCnt}/${tasks.length}</b><span>${hi?'कदम पूरे हुए':'Steps completed'}</span></div>
+    </div>
+    <p class="mut" style="margin-bottom:18px">${hi?'हर दफ़्तर के लिए एक प्रमाणित प्रति + 2 अतिरिक्त। हर अतिरिक्त बैंक या फ़ंड हाउस के लिए एक और जोड़ें।':'Calculated as 1 certified copy per distinct office category + 2 spares. Add 1 for each extra bank, insurer or fund house.'}</p>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>${hi?'क्रमबद्ध कार्य समयरेखा':'Chronological action timeline'}</h3>
+        <div class="tl">
+          ${stageTitles.map(([s,title])=>{
+            const st=tasks.filter(x=>x.stage===s),dn=st.filter(x=>S.claim.done[x.id]).length;
+            return `<div class="stg"><div class="rail"><span class="dot">${s}</span><span class="ln"></span></div><div class="body">
+              <div class="row"><h3 style="font-size:17px">${esc(title)}</h3><small>${dn}/${st.length}</small></div>
+              <div class="bar"><i style="width:${st.length?100*dn/st.length:0}%"></i></div>
+              ${st.map(x=>`<details class="task ${S.claim.done[x.id]?'done':''}"><summary><input type="checkbox" data-cdone="${x.id}" ${S.claim.done[x.id]?'checked':''}><span class="tt">${esc(x.title)}${x.sub?`<small>${esc(x.sub)}</small>`:''}</span><span>▾</span></summary><div class="tb">${x.body}</div></details>`).join('')}
+            </div></div>`;
+          }).join('')}
+        </div>
+      </div>
+      <div class="sec">
+        <div class="card">
+          <h3>${hi?'समेकित दस्तावेज़ सूची':'Master deduplicated document checklist'}</h3>
+          <small>${hi?'इन्हें एक बार एकत्र करें और सत्यापित प्रतियाँ बनवाएँ।':'Collect these once, make photocopies and get them self-attested/notarised as needed.'}</small>
+          <ul class="doclist">
+            ${docList.map(([c,n,sure])=>`<li><span>${esc(L(DOCS[c]))}</span><small>${n} ${hi?'दफ़्तर':(n>1?'offices':'office')}${sure?'':(hi?' · संभावित':' · may be needed')}</small></li>`).join('')}
+          </ul>
+          <div class="row" style="margin-top:8px">
+            <button type="button" class="btn" data-act="copy-plan">${hi?'दावा योजना कॉपी करें':'Copy plain-text plan'}</button>
+            <button type="button" class="btn2 danger" data-act="reset-claim">${hi?'योजना रीसेट करें':'Reset claim plan'}</button>
+          </div>
+          <div class="status" id="claimStatus" role="status"></div>
+        </div>
+        <div class="card soft">
+          <h3>${hi?'देरी या शिकायत कहाँ दर्ज करें':'Where to escalate delays'}</h3>
+          <small>${refLink('RBIHELP')} · ${refLink('SCORES')} · ${refLink('BIMA')} · ${refLink('UDGAM')} · ${refLink('MITRA')} · ${refLink('IEPF')}</small>
+        </div>
+      </div>
+    </div>
+  `:`<p class="empty">${hi?'ऊपर से कम से कम एक संपत्ति चुनें या तैयारी टैब से आयात करें।':'Select at least one holding above (or click Import from Plan & Register) to generate your death certificate count, timeline and deduplicated document list.'}</p>`}`;
+}
+
+function updateWizard(){
+  if(!$('wizard'))return;
+  const tp=$('wType').value,r=$('wRoute').value,w=$('wWill').value,m=$('wMode');
+  const modes=tp==='bank'?['Unknown','Commercial bank','Co-operative bank']:tp==='mf'?['Unknown','Non-demat (SOA)','Demat']:tp==='nps'?['Unknown','Government','Non-government']:['Not applicable'];
+  if(wizLast!==tp||!m.options.length){m.innerHTML=modes.map(x=>`<option>${x}</option>`).join('');wizLast=tp}
+  $('wModeWrap').hidden=modes.length===1;
+  $('wRelWrap').hidden=!(tp==='mf'||tp==='demat')||r!=='heir';
+  $('wAmtWrap').hidden=!['bank','mf','demat'].includes(tp)||r!=='heir';
+
+  const mode=m.value,rawV=$('wAmt').value.trim(),amt=rawV?parseMoney(rawV):NaN;
+  if(rawV&&!Number.isFinite(amt)){$('wOut').textContent='Enter a valid ₹ amount (e.g. 12 L or 450000) or leave blank.';return}
+  let base='Core pack: death certificate, claimant KYC & institution’s standard claim form. ',ans='',links='';
+
+  if(r==='complex'){
+    ans='Seek legal counsel immediately and notify the institution of the dispute or court restraint. Do not attempt simplified processing or distribute funds.';
+    links=refLink('LAW');
+  }else if(tp==='bank'||tp==='locker'){
+    links=refLink('RBI')+' · '+refLink('RBIHELP');
+    if(r==='survivor'||r==='nominee')ans='Verify the recorded survivor clause or nomination. Receipt by nominee/survivor discharges the bank but does not settle final beneficial ownership.';
+    else if(r==='heir'&&w==='No'&&tp==='bank'&&mode!=='Unknown'&&Number.isFinite(amt)){
+      let cap=mode==='Co-operative bank'?5e5:15e5;
+      ans=amt<=cap?`Eligible for RBI’s simplified no-nomination route (up to ₹${cap===5e5?'5 lakh':'15 lakh'}, no dispute/restraint): claim form, indemnity bond, heir NOCs & legal heir certificate/independent declaration. No third-party surety required.`:`Above the minimum statutory floor (₹${cap===5e5?'5 lakh':'15 lakh'}). Ask the bank for its board-approved threshold; above it, a Succession Certificate or Legal Heir Certificate route applies.`;
+    }else ans='Ask the branch for Annex I-A (nominee/survivor) or Annex I-B (legal heirs) under RBI 2025 Directions. A Will, joint mandate or total bank balance changes required documents.';
+    ans+=tp==='locker'?' Locker clock: bank must communicate inventory schedule within 15 calendar days of complete documents (₹5,000/day delay compensation).':' Deposit clock: bank must settle within 15 calendar days of complete documents (Bank Rate + 4% p.a. compensation for delay).';
+  }else if(tp==='mf'||tp==='demat'){
+    links=refLink('TRANS')+' · '+refLink('AMFI')+' · '+refLink('SCORES');
+    if(r==='survivor')ans='Surviving joint holder deletion under SEBI’s July 2026 framework requires minimal documentation (primarily death certificate & standard form).';
+    else if(r==='nominee')ans='Submit registered nominee transmission request to AMC/RTA or DP with claimant CML/KYC. Transmission moves units without triggering a sale.';
+    else if(r==='heir'&&Number.isFinite(amt)){
+      let isDem=tp==='demat'||mode==='Demat',qtp=isDem?30000:10000,simp=isDem?3000000:1000000;
+      ans=amt<=qtp&&$('wRel').value==='Yes'?`Potentially eligible for SEBI’s July 2026 Quick Transmission Processing (QTP cap ₹${qtp.toLocaleString('en-IN')}) for immediate relatives with streamlined paperwork.`:amt<=simp?`Potentially within simplified documentation band (verify exact RTA/DP threshold & aggregation rules). Expect indemnity + NOC from non-claimant heirs.`:`Higher-value un-nominated transmission: check whether probate/succession certificate or enhanced indemnity documentation is required.`;
+    }else ans='Verify holding mode (demat vs SOA), nominee status and value across folios. Ask the DP or RTA for their July 2026 standardised transmission matrix.';
+  }else if(tp==='nps'){
+    links=refLink('NPS');
+    ans=mode==='Government'?'Contact employer nodal office & CRA first — government family pension rules may interact with NPS corpus exit.':mode==='Non-government'?'Submit death exit via PoP/CRA; nominee can generally opt for 100% lump-sum withdrawal or annuity. Existing annuities follow contract terms.':'Identify Government vs All-Citizen sector and check whether an annuity has already commenced.';
+  }else if(tp==='life'){
+    links=refLink('INS')+' · '+refLink('BIMA');
+    ans='Notify insurer promptly. Check Sec 39(7) beneficial nomination (spouse/child/parents), assignments and policy duration (policies <3 years undergo closer verification). Death payout is exempt under Schedule II(2), Income-tax Act 2025.';
+  }else if(tp==='epf'){
+    links=refLink('EPFO');
+    ans='File Composite Death Claim via EPFO portal (UAN) or employer to claim EPF balance (Form 20), EPS family pension (Form 10D) and EDLI death insurance (Form 5IF) together.';
+  }else{
+    links=refLink('LAW')+' · '+refLink('PROB');
+    ans='Establish title & ownership share under personal law or valid Will (mandatory probate under Sec 213 was omitted in Dec 2025, though disputed Wills still require court proof). Complete society transfer & municipal/revenue mutation — remember mutation is not title.';
+  }
+  $('wOut').innerHTML=`<b>Suggested pathway</b><p style="margin-top:4px">${esc(base+ans)}</p><p style="margin-top:6px;font-size:13.5px">${links}</p>`;
+}
+
+/* ---------- TAB 3: WHO INHERITS (INTESTATE SIMULATOR) ---------- */
+const PAL=['#145c4b','#c4281c','#275d7a','#d48c00','#7048a8','#b84c72','#3a8f85','#856436'];
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const frac=(n,d)=>{if(n===d)return S.lang==='hi'?'पूरा':'All';let g=gcd(n,d);return `${n/g}/${d/g}`};
+
+function computeHeirs(){
+  const h=S.heirs,hi=S.lang==='hi';
+  const units=[],rows=[];let msg='',parTog=false;
+  const pre=h.pre.map((p,i)=>({...p,no:h.pre.slice(0,i+1).filter(q=>q.sex===p.sex).length}));
+  const sp=h.spouse==='alive',isM=h.sex==='m';
+  const add=l=>units.push({l});
+  const addKids=()=>{for(let i=0;i<h.sons;i++)add((hi?'बेटा ':'Son ')+(i+1));for(let i=0;i<h.daughters;i++)add((hi?'बेटी ':'Daughter ')+(i+1))};
+  const addBranch=(p,withSp,spLbl)=>{
+    const pl=(p.sex==='s'?(hi?'दिवंगत बेटा ':'Late son '):(hi?'दिवंगत बेटी ':'Late daughter '))+p.no;
+    const m=[];
+    if(withSp&&p.sp)m.push(`${pl} · ${spLbl}`);
+    for(let j=0;j<p.kids;j++)m.push(`${pl} · ${hi?'संतान ':'Child '}${j+1}`);
+    if(m.length)units.push({l:pl,m,br:1});
+  };
+
+  if(h.law==='ucc'){
+    if(sp)add(isM?(hi?'पत्नी':'Wife'):(hi?'पति':'Husband'));
+    addKids();
+    for(const p of pre)addBranch(p,true,hi?'पति/पत्नी':'Spouse');
+    const par=[];
+    if(h.mother)par.push(hi?'माँ':'Mother');
+    if(h.father)par.push(hi?'पिता':'Father');
+    if(par.length===2){units.push({l:hi?'माता-पिता':'Parents',m:par});parTog=true}
+    else if(par.length)add(par[0]);
+    if(!units.length)msg=hi?'कोई वर्ग-1 वारिस नहीं — संपत्ति वर्ग-2 वारिसों (सौतेले माता-पिता, भाई-बहन आदि) को जाती है।':'No Class-1 heir — estate passes to Class-2 heirs (step-parents, siblings, etc.).';
+  }else if(isM){
+    if(sp)add(hi?'पत्नी':'Wife');
+    addKids();
+    if(h.mother)add(hi?'माँ':'Mother');
+    for(const p of pre)addBranch(p,p.sex==='s',hi?'विधवा':'Widow');
+    if(!units.length){
+      if(h.father){add(hi?'पिता':'Father');msg=hi?'कोई वर्ग-1 वारिस नहीं, इसलिए पूरी संपत्ति पिता (वर्ग-2 के पहले वारिस) को जाती है।':'No Class-I heir — entire estate passes to Father (first Class-II heir).'}
+      else msg=hi?'कोई वर्ग-1 वारिस या पिता नहीं — संपत्ति भाई-बहन व अन्य वर्ग-2 वारिसों को क्रम से जाती है। वकील से सलाह लें।':'No Class-I heir or father — estate passes to remaining Class-II heirs (siblings, etc.) in statutory order. Consult a lawyer.';
+    }
+  }else{
+    const hasDesc=h.sons>0||h.daughters>0||pre.some(p=>p.kids>0);
+    if(h.src==='par'&&!hasDesc)msg=hi?'संतान या उनकी संतान न होने पर, माता-पिता से मिली संपत्ति उनके पिता के वारिसों को लौटती है (धारा 15(2)(a))।':'With no children/grandchildren, property inherited from her parents reverts to her father’s heirs (HSA Sec 15(2)(a)).';
+    else if(h.src==='hus'&&!hasDesc)msg=hi?'संतान न होने पर, पति/ससुराल से मिली संपत्ति पति के वारिसों को जाती है (धारा 15(2)(b))।':'With no children/grandchildren, property inherited from husband/in-laws passes to husband’s heirs (HSA Sec 15(2)(b)).';
+    else{
+      if(sp)add(hi?'पति':'Husband');
+      addKids();
+      for(const p of pre)addBranch(p,false,'');
+      if(!units.length){
+        if(h.spouse==='dead')msg=hi?'पति या संतान न होने पर, उनकी स्व-अर्जित संपत्ति पहले पति के वारिसों को जाती है (धारा 15(1)(b)), माता-पिता उसके बाद।':'With no surviving husband or children, her self-acquired estate goes first to her husband’s heirs (HSA Sec 15(1)(b)), ahead of her parents.';
+        else{
+          if(h.mother)add(hi?'माँ':'Mother');
+          if(h.father)add(hi?'पिता':'Father');
+          if(!units.length)msg=hi?'माता-पिता जीवित नहीं — संपत्ति पिता के वारिसों को जाती है।':'No surviving parents — estate passes to her father’s heirs.';
+        }
+      }
+    }
+  }
+  const N=units.length;
+  for(const u of units){
+    if(u.m)for(const l of u.m)rows.push({l,n:1,d:N*u.m.length});
+    else rows.push({l:u.l,n:1,d:N});
+  }
+  return {rows,msg,N,hasBr:units.some(u=>u.br),parTog};
+}
+
+function viewHeirs(){
+  const h=S.heirs,hi=S.lang==='hi';
+  const lawSeg=seg('data-hk="law"',[['hsa',hi?'हिंदू / सिख / जैन / बौद्ध (HSA)':'Hindu / Sikh / Jain / Buddhist (HSA)'],['ucc',hi?'गुजरात UCC (पूर्वावलोकन)':'Gujarat UCC (2026 preview)'],['oth',hi?'अन्य समुदाय व राज्य':'Other communities & states']],h.law);
+  if(h.law==='oth'){
+    const list=[
+      ['Muslims','Governed by Muslim Personal Law (Sunni/Shia rules differ). Testamentary Wills are generally restricted to 1/3rd of net estate unless heirs consent. Consult a specialist lawyer.'],
+      ['Christians','Governed by Indian Succession Act, 1925 (Part V). With spouse and children, spouse takes 1/3rd and children split 2/3rds equally.'],
+      ['Parsis','Special rules under Indian Succession Act: spouse and children take equal shares; surviving parents also receive a statutory share.'],
+      ['Uttarakhand UCC (In force 27 Jan 2025)','Replaces personal succession laws for state residents (excluding Scheduled Tribes). Treats ancestral & self-acquired property uniformly and includes parents in Class-1.'],
+      ['Gujarat & Assam UCC (Enacted 2026)','Gujarat Act No. 15 of 2026 received Presidential assent on 17 Sep 2026 (published 1 Oct 2026), pending state commencement notification. Assam also passed a UCC Bill in 2026.'],
+      ['Goa & Scheduled Tribes','Goa follows its own Civil Code / Succession Act (spousal community of property). Scheduled Tribes follow customary laws (exempt from HSA & State UCCs).']
+    ];
+    return `<div class="sec-h" style="margin-bottom:14px"><h2>${hi?'वसीयत न हो तो वारिस कौन?':'Who inherits if there is no Will?'}</h2><p class="mut">${hi?'शैक्षिक सिम्युलेटर — वैध वसीयत इन सभी नियमों से ऊपर होती है।':'Educational simulator only. A valid Will overrides intestate succession (subject to applicable personal-law limits).'}</p></div>
+    <div class="grid2"><div class="card"><strong>${hi?'लागू क़ानून':'Applicable law'}</strong>${lawSeg}</div><div class="card"><h3>${hi?'अन्य समुदाय और राज्य':'Other communities & state codes'}</h3>${list.map(([a,b])=>`<details class="acc"><summary>${esc(a)}</summary><p>${esc(b)}</p></details>`).join('')}</div></div>`;
+  }
+
+  const stp=(attr,val,lbl)=>`<div class="qrow"><span>${esc(lbl)}</span><div class="stp"><button type="button" ${attr} data-d="-1">−</button><output>${val}</output><button type="button" ${attr} data-d="1">+</button></div></div>`;
+  const r=computeHeirs(),est=parseMoney(h.estate);
+
+  return `<div class="sec-h" style="margin-bottom:14px"><h2>${hi?'वसीयत न हो तो वारिस कौन?':'Who inherits if there is no Will?'}</h2><p class="mut">${hi?'शैक्षिक चित्रण — किसी अदालत या वकील द्वारा कानूनी हिस्सा निर्धारण नहीं।':'Illustrative educational calculator — not a legal determination of shares. Ancestral/HUF shares, pre-2005 deaths or complex pedigrees need a lawyer.'}</p></div>
+  <div class="grid2">
+    <div class="card">
+      <div class="field"><label>${hi?'लागू क़ानून':'Applicable law'}</label>${lawSeg}</div>
+      <div class="field"><label>${hi?'मृतक':'Deceased was'}</label>${seg('data-hk="sex"',[['m',hi?'पुरुष':'Man'],['f',hi?'महिला':'Woman']],h.sex)}</div>
+      <div class="field"><label>${hi?'पति / पत्नी':'Spouse'}</label>${seg('data-hk="spouse"',[['alive',hi?'जीवित':'Alive'],['dead',hi?'पहले दिवंगत':'Died earlier'],['never',hi?'अविवाहित / तलाक़':'Never married / divorced']],h.spouse)}</div>
+      ${h.sex==='f'&&h.law==='hsa'?`<div class="field"><label>${hi?'संपत्ति का स्रोत (HSA धारा 15)':'Source of property (HSA Sec 15)'}</label>${seg('data-hk="src"',[['own',hi?'स्व-अर्जित / उपहार':'Self-acquired / gift'],['par',hi?'माता-पिता से मिली':'Inherited from parents'],['hus',hi?'पति / ससुराल से':'Inherited from husband/in-laws']],h.src)}</div>`:''}
+      ${stp('data-hs="sons"',h.sons,hi?'जीवित बेटे':'Living sons')}
+      ${stp('data-hs="daughters"',h.daughters,hi?'जीवित बेटियाँ':'Living daughters')}
+      <label class="chkrow"><input type="checkbox" data-hc="mother" ${h.mother?'checked':''}><span>${hi?'माँ जीवित':'Mother alive'}</span></label>
+      <label class="chkrow"><input type="checkbox" data-hc="father" ${h.father?'checked':''}><span>${hi?'पिता जीवित':'Father alive'}</span></label>
+      <div style="display:grid;gap:8px;padding-top:6px">
+        <div class="row"><strong>${hi?'पहले दिवंगत संतानें':'Predeceased children'}</strong>
+          ${h.pre.length<6?`<div style="display:flex;gap:6px"><button type="button" class="btn2 btn-sm" data-hadd="s">+ ${hi?'बेटा':'Late son'}</button><button type="button" class="btn2 btn-sm" data-hadd="d">+ ${hi?'बेटी':'Late daughter'}</button></div>`:''}
+        </div>
+        ${h.pre.map((p,i)=>{
+          const spOk=h.law==='ucc'||(h.sex==='m'&&p.sex==='s');
+          return `<div class="card soft" style="padding:10px">
+            <div class="row"><strong>${p.sex==='s'?(hi?'दिवंगत बेटा':'Late son'):(hi?'दिवंगत बेटी':'Late daughter')} #${i+1}</strong><button type="button" class="btn2 btn-sm danger" data-hrm="${i}">×</button></div>
+            ${spOk?`<label class="chkrow" style="padding:4px 0"><input type="checkbox" data-hps="${i}" ${p.sp?'checked':''}><span>${hi?'उनके पति/पत्नी जीवित':'Their spouse alive'}</span></label>`:`<small>${hi?'इस क़ानून में उनके पति/पत्नी वारिस नहीं हैं।':'Their spouse is not an heir under this provision.'}</small>`}
+            ${stp(`data-hpk="${i}"`,p.kids,hi?'उनकी जीवित संतानें':'Their living children')}
+          </div>`;
+        }).join('')}
+      </div>
+      <div class="field"><label>${hi?'अनुमानित संपत्ति मूल्य (वैकल्पिक)':'Illustrative estate value (optional)'}<input id="hEst" value="${esc(h.estate)}" placeholder="e.g. 2 Cr or 75 L"></label></div>
+    </div>
+    <div class="card" aria-live="polite">
+      <h3>${hi?'अनुमानित हिस्से':'Illustrative shares'}</h3>
+      ${r.rows.length?`
+        <div class="stack100">${r.rows.map((x,i)=>`<i style="width:${100*x.n/x.d}%;background:${PAL[i%PAL.length]}"></i>`).join('')}</div>
+        <div style="display:grid;gap:10px">${r.rows.map((x,i)=>{
+          const pct=100*x.n/x.d;
+          return `<div class="hr"><span class="nm"><i style="background:${PAL[i%PAL.length]}"></i>${esc(x.l)}</span><span class="fr">${frac(x.n,x.d)}</span><span class="bar2"><i style="width:${pct}%;background:${PAL[i%PAL.length]}"></i></span><small style="grid-column:1/-1">${pct.toFixed(1)}%${Number.isFinite(est)?' · '+fmtINR(est*x.n/x.d):''}</small></div>`;
+        }).join('')}</div>
+        <small>${r.N} ${hi?'बराबर मुख्य हिस्से।':'equal primary units.'} ${r.hasBr?(hi?'दिवंगत संतान का हिस्सा उनके परिवार में बराबर बँटता है।':'A predeceased child’s branch splits their unit equally.'):''} ${r.parTog?(hi?'दोनों माता-पिता मिलकर 1 हिस्सा लेते हैं।':'Both living parents together share 1 unit.'):''}</small>
+      `:''}
+      ${r.msg?`<div class="banner warn" style="margin:0">${esc(r.msg)}</div>`:''}
+      <div class="banner" style="margin:0;font-size:13.5px">${h.law==='ucc'?'<b>Gujarat UCC Status (Dec 2026):</b> Enacted as Gujarat Act No. 15 of 2026 (Presidential assent 17 Sep 2026), pending state commencement notification. Until notified, personal laws (HSA) continue to apply. Exempts Scheduled Tribes. '+refLink('GUCC'):'<b>Hindu Succession Act, 1956:</b> Applies to self-acquired property of Hindus, Sikhs, Jains & Buddhists dying without a Will. Ancestral/coparcenary property and pre-2005 deaths follow additional rules. '+refLink('LAW')}</div>
+    </div>
+  </div>`;
+}
+
+/* ---------- TAB 4: 2026 RULES & 38-ASSET GUIDE ---------- */
+function viewRules(){
+  const hi=S.lang==='hi';
+  const changes=[
+    ['Nov 2025','Banks: up to 4 nominees','Banking Laws Amendment allows up to 4 nominees on bank deposits (% shares or successive order) and lockers (successive order only).','RBI4'],
+    ['Dec 2025','Mandatory probate abolished','Repealing & Amending Act, 2025 omitted Section 213 of ISA. Probate is no longer compulsory in Mumbai, Kolkata & Chennai (still useful if a Will may be contested).','PROB'],
+    ['Mar 2026','RBI 15-day bank claim clock & ₹15L cap','Mandatory from 31 Mar 2026: settle deposit claims within 15 calendar days of full papers (Bank Rate + 4% delay fine); ₹5,000/day locker delay fine; simplified no-nominee cap ₹15L (₹5L co-op) with no third-party surety.','RBI'],
+    ['Apr 2026','Income-tax Act, 2025 effective','Life insurance death payouts remain fully tax-free under Schedule II(2) (replacing Section 10(10D)). Inherited assets have no inheritance tax; keep original cost records for future capital gains.','IT25'],
+    ['Jul 2026','SEBI Standardised Transmission Framework','Introduces Quick Transmission Processing (₹30,000 demat / ₹10,000 physical), minimal docs for joint-holder deletion, and standardised RTA/DP transmission forms.','TRANS'],
+    ['Sep 2026','SEBI Demat & MF: up to 3 nominees','Modified norms (Circular 29 May 2026, eff. 1 Sep 2026): up to 3 nominees with simpler mandatory fields (name + relationship). Existing accounts are NOT frozen; new single accounts must nominate or formally opt out.','SEBI'],
+    ['2025–2026','State Uniform Civil Codes','Uttarakhand UCC in force since 27 Jan 2025. Gujarat UCC (Act 15 of 2026) received Presidential assent Sep 2026 (awaiting start date); Assam also passed a UCC Bill.','GUCC']
+  ];
+  const myths=[
+    ['A nominee automatically owns the money.','False for banks, demat, mutual funds, PPF and housing societies — the nominee is a caretaker/trustee for legal heirs. Life insurance Sec 39(7) grants beneficial ownership to spouse/children/parents on paper, but High Courts have diverged — always align your Will and nominee.'],
+    ['A joint account automatically belongs 100% to the survivor.','The survivor gets immediate operational access, which is vital for liquidity. However, unless proven as a gift, the deceased’s contribution still follows the Will or succession law if heirs dispute it.'],
+    ['Property mutation proves legal ownership.','Mutation only updates municipal tax or revenue (7/12, khatauni) records. Legal title comes from the registered deed, valid Will or succession law.'],
+    ['Heirs pay inheritance tax in India.','India has no inheritance tax. Income earned after inheritance (rent, interest, dividends) is taxed in the heir’s hands. When selling inherited assets, capital gains use the previous owner’s original cost and holding period.']
+  ];
+  const courts=[
+    ['Legal Heir Certificate','Issued by Tehsildar / local revenue authority. Lists surviving family heirs. Useful for pensions, utility transfers, EPF and smaller un-nominated claims.'],
+    ['Succession Certificate','Issued by a Civil Court. Authorises heirs to collect debts & securities (high-value un-nominated bank deposits, shares) when there is no nominee and no Will.'],
+    ['Probate / Letters of Administration','Court authentication of a Will. No longer mandatory anywhere in India since Dec 2025, but remains strong protection if a Will excludes close heirs or faces dispute.']
+  ];
+
+  const q=guideQ.trim().toLowerCase();
+  const filtered=TYPES.filter(tp=>(guideCat==='all'||tp.cat===guideCat)&&[L(tp.name),tp.authority,L(tp.action),L(tp.caveat),L(tp.fix)].join(' ').toLowerCase().includes(q));
+
+  return `
+  <div class="sec">
+    <div class="sec-h"><h2>${hi?'2025–2026 के 7 प्रमुख नियम बदलाव':'7 Major 2025–2026 Rule Changes'}</h2><p class="mut">${hi?'WhatsApp पर घूमती पुरानी सूचियों से बचें — ये नियम 2025–2026 में बदले हैं।':'Many circulating checklists are outdated. These rules changed across India in 2025 and 2026.'}</p></div>
+    <div class="card">${changes.map(([dt,hd,bd,sr])=>`<div class="ev"><time>${esc(dt)}</time><div><b>${esc(hd)}</b><p style="margin-top:3px;font-size:14.5px;color:var(--muted)">${esc(bd)} ${refLink(sr)}</p></div></div>`).join('')}</div>
+  </div>
+
+  <div class="grid2" style="margin-bottom:24px">
+    <div class="card"><h3>${hi?'चार आम भ्रम':'Four common myths'}</h3>${myths.map(([m,a])=>`<details class="acc"><summary><span class="pill r">Myth</span><span>${esc(m)}</span></summary><p>${esc(a)}</p></details>`).join('')}</div>
+    <div class="card"><h3>${hi?'तीन प्रमुख क़ानूनी दस्तावेज़':'Three court / revenue papers'}</h3>${courts.map(([h,b])=>`<div class="listrow"><strong>${esc(h)}</strong><p style="font-size:14px;color:var(--muted)">${esc(b)}</p></div>`).join('')}</div>
+  </div>
+
+  <div class="card">
+    <div class="row"><h3>${hi?'38 भारतीय संपत्ति प्रकारों की संदर्भ गाइड':'38-Asset Indian Succession Directory'}</h3><small>${filtered.length} / ${TYPES.length}</small></div>
+    <div class="formgrid">
+      <input id="gSearch" type="search" value="${esc(guideQ)}" placeholder="${hi?'खोजें: NPS, लॉकर, HUF, क्लिनिक, शेयर...':'Search e.g. locker, NPS, HUF, clinic, SGB, crypto...'}">
+      <select id="gCat"><option value="all">${hi?'सभी श्रेणियाँ':'All categories'}</option>${CATS.map(([id,lab])=>`<option value="${id}" ${guideCat===id?'selected':''}>${esc(L(lab))}</option>`).join('')}</select>
+    </div>
+    <div id="guideList">
+      ${filtered.map(tp=>`<details class="acc" style="margin-bottom:6px"><summary>${esc(L(tp.name))} <small style="margin-left:auto">${esc(tp.authority)}</small></summary>
+        <dl class="kv" style="padding-bottom:10px">
+          <dt>Authority</dt><dd>${esc(tp.authority)}</dd>
+          <dt>Check nominee</dt><dd>${esc(L(NOM_GUIDE[tp.id].chk))}</dd>
+          <dt>Add / update</dt><dd>${esc(L(NOM_GUIDE[tp.id].add))}</dd>
+          <dt>After death</dt><dd>${esc(L(tp.action))}</dd>
+          <dt>Watch out</dt><dd>${esc(L(tp.caveat))}</dd>
+          <dt>Links</dt><dd>${refLink(NOM_GUIDE[tp.id].link||tp.source)}${NOM_GUIDE[tp.id].link&&NOM_GUIDE[tp.id].link!==tp.source?' · '+refLink(tp.source):''}</dd>
+        </dl>
+      </details>`).join('')||'<p class="empty">No matching asset types.</p>'}
+    </div>
+  </div>`;
+}
+
+/* ---------- TAB 5: VAULT, HANDOVER & FAMILY TEST ---------- */
+function viewVault(){
+  const hi=S.lang==='hi';
+  const famDone=FAMILY_TEST.filter(([k])=>S.family[k]).length;
+  return `
+  <div class="grid2" style="margin-bottom:20px">
+    <section class="card">
+      <h3>${hi?'गोपनीयता और स्थानीय वॉल्ट':'Privacy & Local Storage'}</h3>
+      <p style="font-size:14px">${hi?'यह 100% ऑफ़लाइन सिंगल-फ़ाइल ऐप है। कोई सर्वर, एनालिटिक्स या बाहरी फ़ॉन्ट नहीं।':'Zero servers, zero analytics, zero third-party fonts. By default your data stays in volatile tab memory only.'}</p>
+      <div class="banner" id="vaultStatus" role="status" style="margin:0"></div>
+      ${vaultKey?`
+        <button type="button" class="btn" data-act="v-lock">${hi?'सहेजें और वॉल्ट लॉक करें':'Save & lock vault'}</button>
+      `:`
+        <div style="border-top:1px solid var(--line);padding-top:10px;display:grid;gap:8px">
+          <strong>${hi?'विकल्प A: AES-256-GCM एन्क्रिप्टेड वॉल्ट (अनुशंसित)':'Option A: Encrypted Local Vault (AES-256-GCM · Recommended)'}</strong>
+          <div class="field"><label>${hi?'पासफ़्रेज़ (कम से कम 12 अक्षर)':'New passphrase (12+ characters)'}<input type="password" id="vPass" autocomplete="new-password"></label></div>
+          <div class="field"><label>${hi?'पासफ़्रेज़ दोहराएँ':'Confirm passphrase'}<input type="password" id="vPass2" autocomplete="new-password"></label></div>
+          <button type="button" class="btn" data-act="v-enable">${hi?'एन्क्रिप्टेड सेविंग चालू करें':'Enable encrypted local vault'}</button>
+        </div>
+        <div style="border-top:1px solid var(--line);padding-top:10px">
+          <label class="chkrow"><input type="checkbox" id="plainToggle" ${plainPersist?'checked':''}><span>${hi?'विकल्प B: बिना पासवर्ड ब्राउज़र में सहेजें':'Option B: Remember in this browser (unencrypted)'}<small>${hi?'केवल निजी डिवाइस पर उपयोग करें। संवेदनशील विवरण न लिखें।':'Convenient for quick checklists on a private device; readable by anyone using this browser profile.'}</small></span></label>
+        </div>
+      `}
+      <button type="button" class="btn2 danger" data-act="erase-all">${hi?'सभी स्थानीय रिकॉर्ड मिटाएँ':'Erase all local records & vault'}</button>
+    </section>
+
+    <section class="card">
+      <h3>${hi?'बैकअप, प्रिंट और वार्षिक समीक्षा':'Portable Backup, Print & Annual Review'}</h3>
+      <div class="field"><label>${hi?'बैकअप पासफ़्रेज़ (12+ अक्षर)':'Backup passphrase (12+ characters)'}<input type="password" id="bPass" autocomplete="new-password" placeholder="Store separately from the file"></label></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn" data-act="b-export">${hi?'एन्क्रिप्टेड बैकअप डाउनलोड करें':'Export encrypted .json'}</button>
+      </div>
+      <div class="field"><label>${hi?'बैकअप फ़ाइल चुनें':'Select encrypted backup (.json)'}<input type="file" id="bFile" accept=".json,application/json"></label></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn2" data-act="b-verify">${hi?'बिना बदले सत्यापित करें':'Verify without overwriting'}</button>
+        <button type="button" class="btn2" data-act="b-restore">${hi?'रीस्टोर करें':'Restore backup'}</button>
+      </div>
+      <div class="status" id="backStatus" role="status"></div>
+      <div style="border-top:1px solid var(--line);padding-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn2" data-act="print">${hi?'फ़ैमिली फ़ाइल प्रिंट / PDF':'Print / Save Family Dossier (PDF)'}</button>
+        <button type="button" class="btn2" data-act="copy-note">${hi?'सादा फ़ैमिली नोट कॉपी करें':'Copy plain Family Note'}</button>
+      </div>
+      <form id="metaForm" class="formgrid" style="border-top:1px solid var(--line);padding-top:10px">
+        <div class="field"><label>${hi?'विश्वसनीय संपर्क नोट':'Trusted adviser / contact note'}<input name="contact" value="${esc(S.meta.contact)}" placeholder="e.g. CA & Lawyer in address book"></label></div>
+        <div class="field"><label>${hi?'अगली वार्षिक समीक्षा तारीख़':'Next annual review date'}<input type="date" name="review" value="${esc(S.meta.review)}"></label></div>
+        <div class="row full">
+          <button type="submit" class="btn2">${hi?'सहेजें':'Save review details'}</button>
+          <button type="button" class="btn2" data-act="ics">${hi?'कैलेंडर रिमाइंडर (.ics)':'Export .ics reminder'}</button>
+        </div>
+        <div class="status full" id="metaStatus" role="status"></div>
+      </form>
+    </section>
+  </div>
+
+  <section class="card">
+    <div class="row"><h3>${hi?'परिवार का व्यावहारिक रिहर्सल टेस्ट':'The 8-Point Practical Family Rehearsal'}</h3><span class="pill ${famDone===8?'g':famDone>=4?'a':'n'}">${famDone} / ${FAMILY_TEST.length}</span></div>
+    <p class="mut">${hi?'केवल मान न लें — साल में एक बार परिवार के साथ बैठकर प्रत्येक बिंदु की जाँच करें।':'Sit together once a year and verify each action — do not assume your family knows where everything is.'}</p>
+    <div class="bar"><i style="width:${100*famDone/FAMILY_TEST.length}%"></i></div>
+    <div>${FAMILY_TEST.map(([k,lbl])=>`<label class="chkrow"><input type="checkbox" data-fam="${k}" ${S.family[k]?'checked':''}><span>${esc(L(lbl))}</span></label>`).join('')}</div>
+  </section>`;
+}
+
+function viewLocked(){
+  const hi=S.lang==='hi';
+  return `<section class="card" style="max-width:520px;margin:24px auto">
+    <h2>${hi?'अपना फ़ैमिली वॉल्ट अनलॉक करें':'Unlock your encrypted vault'}</h2>
+    <p class="mut">${hi?'इस ब्राउज़र में एन्क्रिप्टेड डेटा सुरक्षित है। खोलने के लिए अपना पासफ़्रेज़ डालें।':'Encrypted records are stored locally in this browser. Enter your passphrase to unlock.'}</p>
+    <div class="field"><label>${hi?'पासफ़्रेज़':'Passphrase'}<input type="password" id="unlockPass" autocomplete="current-password"></label></div>
+    <div class="row">
+      <button type="button" class="btn" data-act="v-unlock">${hi?'अनलॉक करें':'Unlock vault'}</button>
+      <button type="button" class="btn2 danger" data-act="erase-all">${hi?'स्थानीय वॉल्ट मिटाएँ':'Erase local vault'}</button>
+    </div>
+    <div class="status" id="vaultStatus" role="status"></div>
+    <small>${hi?'पासफ़्रेज़ भूल जाने पर रिकवरी संभव नहीं है।':'Forgotten passphrases cannot be recovered. Erasing affects only this browser, not exported backups.'}</small>
+  </section>`;
+}
+
+/* ---------- Print, Text Export, ICS & Demo ---------- */
+function makeFamilyNote(){
+  const hi=S.lang==='hi';
+  const lines=[hi?'परिवार के लिए वित्तीय मानचित्र (बिना खाता नंबर)':'Family Financial Map (No Account Numbers Included)','Date: '+new Date().toLocaleDateString('en-IN'),''];
+  if(S.meta.contact)lines.push((hi?'संपर्क: ':'Trusted contacts: ')+S.meta.contact);
+  if(S.cash.monthly)lines.push(`Independent cash: ${fmtINR(S.cash.accessible)} (${(S.cash.accessible/S.cash.monthly).toFixed(1)} months of ${fmtINR(S.cash.monthly)}/mo essentials)`);
+  lines.push('');
+  if(S.entries.length){
+    lines.push(hi?'=== दर्ज संपत्तियाँ और खाते ===':'=== Recorded Holdings ===');
+    for(const e of S.entries){
+      const tp=BY_ID[e.type];
+      lines.push(`• ${e.label||L(tp.name)} [${L(tp.name)}] — ${e.holding} · Nominee: ${e.nom}${e.location?' · Papers: '+e.location:''}`);
+    }
+  }else if(S.plan.sel.length){
+    lines.push(hi?'=== चयनित श्रेणियाँ ===':'=== Selected Categories ===');
+    for(const id of S.plan.sel){const tp=BY_ID[id];lines.push(`• ${L(tp.name)} — ${tp.authority}`)}
+  }else lines.push('(No entries added yet)');
+  lines.push('',hi?'नोट: नॉमिनी केवल संरक्षक है, अपने-आप मालिक नहीं। मृत्यु के बाद मृतक के UPI/कार्ड न चलाएँ।':'Reminder: A nominee is a caretaker, not automatically the owner. Never use the deceased’s UPI/cards/net banking after death.');
+  return lines.join('\n');
+}
+
+function makeClaimText(){
+  const sel=S.claim.sel.map(id=>BY_ID[id]).filter(Boolean);
+  const out=['Be Prepared · India · Step-by-Step Claim Plan',''];
+  const stageLabels={1:'First 7 days',2:'Days 7–30',3:'Days 30–90',4:'After 90 days'};
+  for(const s of [1,2,3,4]){
+    out.push(`== ${stageLabels[s]} ==`);
+    for(const g of GEN_STEPS.filter(x=>x[1]===s))out.push(`${S.claim.done[g[0]]?'[x]':'[ ]'} ${L(g[2])}`);
+    for(const tp of sel.filter(x=>x.stage===s)){
+      const d=claimDocsFor(tp);
+      out.push(`${S.claim.done['tp_'+tp.id]?'[x]':'[ ]'} ${L(tp.name)} — ${tp.authority}`);
+      out.push(`    Docs: ${d.base.map(c=>L(DOCS[c])).join('; ')}${d.maybe.length?' | Maybe: '+d.maybe.map(c=>L(DOCS[c])).join('; '):''}`);
+    }
+    out.push('');
+  }
+  return out.join('\n');
+}
+
+function printDossier(){
+  const rd=calcReadiness();
+  $('printarea').innerHTML=`
+    <h1>Be Prepared · Family Financial Dossier</h1>
+    <p>Prepared ${new Date().toLocaleDateString('en-IN')}${S.demo?' · FICTIONAL EXAMPLE':''}. Store privately. Educational map only — NOT a Will, proof of title or authority to act.</p>
+    <h2>Emergency Liquidity & Contacts</h2>
+    <p>Accessible household cash: ${fmtINR(S.cash.accessible)} · Monthly essentials: ${fmtINR(S.cash.monthly)}${S.cash.monthly?` (${(S.cash.accessible/S.cash.monthly).toFixed(1)} months)`:''}</p>
+    <p>Trusted contacts: ${esc(S.meta.contact||'Not recorded')} · Next review: ${esc(S.meta.review||'Not set')} · Readiness score: ${rd.score===null?'—':rd.score+'/100'}</p>
+    <h2>Asset & Obligation Register (${S.entries.length} entries)</h2>
+    ${S.entries.length?S.entries.map(e=>{
+      const tp=BY_ID[e.type];
+      return `<div class="pcard"><b>${esc(e.label||L(tp.name))}</b> (${esc(L(tp.name))}) · ${e.amount===null?'Value blank':fmtINR(e.amount)}<br>Holding: ${esc(e.holding)} · Nomination: ${esc(e.nom)}${e.nominees.length?' ['+esc(e.nominees.map(n=>n.name+' '+n.share+'%').join(', '))+']':''} · Claim: ${esc(e.claim)}<br>Papers: ${esc(e.location||'—')} · Notes: ${esc(e.note||'—')}<br><small>Authority: ${esc(tp.authority)} · Action: ${esc(L(tp.action))}</small></div>`;
+    }).join(''):'<p>No detailed holdings recorded. Selected audit categories: '+esc(S.plan.sel.map(id=>L(BY_ID[id].name)).join(', ')||'None')+'.</p>'}
+    <h2>8-Point Family Rehearsal</h2>
+    ${FAMILY_TEST.map(([k,l])=>`<p>${S.family[k]?'☑':'☐'} ${esc(L(l))}</p>`).join('')}
+    <p style="margin-top:14px"><small>Key 2026 rules: RBI 15-day bank claim settlement & ₹15L/₹5L simplified cap; SEBI up to 3 nominees & July 2026 transmission rules; Sec 213 mandatory probate omitted Dec 2025; no inheritance tax in India (keep cost records).</small></p>`;
+  window.print();
+  $('printarea').innerHTML='';
+}
+
+function downloadFile(name,content,mime='application/json'){
+  let u=URL.createObjectURL(new Blob([content],{type:mime})),a=document.createElement('a');
+  a.href=u;a.download=name;document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(u),1000);
+}
+
+function loadDemo(){
+  const lang=S.lang,theme=S.theme;
+  S=blank();S.lang=lang;S.theme=theme;S.demo=true;
+  S.cash={accessible:550000,monthly:85000};
+  S.meta={contact:'CA Sharma & Adv. Mehta (saved in home diary)',review:'2027-04-01'};
+  S.plan.sel=['sb','fd','lock','shr','mf','ppf','nps','life','home','loan'];
+  S.plan.a={sb:{nom:'y',minor:'n',match:'y'},fd:{nom:'y',minor:'n',match:'y'},lock:{nom:'n',joint:'y'},shr:{nom:'u',joint:'n'},mf:{nom:'y',minor:'n',match:'n'},ppf:{nom:'y',minor:'n',match:'y'},nps:{nom:'n',joint:'n'},life:{nom:'y',minor:'n',match:'y'},home:{will:'n'},loan:{know:'y'}};
+  S.plan.g={will:'u',exec:'y',loc:'y',fresh:'n',incap:'n'};
+  S.entries=[
+    {id:uid(),type:'sb',label:'Primary Joint Savings (HDFC)',amount:850000,holding:'Joint (E or S)',nom:'Confirmed',nominees:[{name:'Spouse',share:100}],location:'Blue bank folder, home study',note:'Branch RM number inside folder',known:true,aligned:true,claim:'Not started',ackDate:''},
+    {id:uid(),type:'lock',label:'Branch Locker #14',amount:null,holding:'Joint (E or S)',nom:'Missing',nominees:[],location:'Key in bedroom safe',note:'Add successive nominees under Nov 2025 rules',known:true,aligned:false,claim:'Not started',ackDate:''},
+    {id:uid(),type:'shr',label:'Zerodha Equity & Gold ETFs',amount:5400000,holding:'Sole',nom:'Unknown',nominees:[],location:'Consolidated CAS in Dropbox',note:'Verify 3-nominee limit & shares',known:true,aligned:false,claim:'Not started',ackDate:''},
+    {id:uid(),type:'mf',label:'Direct Mutual Funds (MF Central)',amount:3800000,holding:'Sole',nom:'Confirmed',nominees:[{name:'Spouse',share:60},{name:'Child',share:40}],location:'Quarterly CAS email folder',note:'Align with Will',known:false,aligned:false,claim:'Not started',ackDate:''},
+    {id:uid(),type:'life',label:'Pure Term Cover (HDFC Life)',amount:15000000,holding:'Sole',nom:'Confirmed',nominees:[{name:'Spouse',share:100}],location:'Green policy binder',note:'Sec 39(7) beneficial nominee',known:true,aligned:true,claim:'Not started',ackDate:''},
+    {id:uid(),type:'home',label:'Family Residence (Vadodara)',amount:16500000,holding:'Joint (E or S)',nom:'N/A',nominees:[],location:'Original sale deed in steel almirah',note:'Update Will with society share cert details',known:true,aligned:false,claim:'Not started',ackDate:''},
+    {id:uid(),type:'loan',label:'Home Loan Balance',amount:1200000,holding:'Joint (E or S)',nom:'N/A',nominees:[],location:'Loan sanction file',note:'Check credit-life cover',known:true,aligned:true,claim:'Not started',ackDate:''}
+  ];
+  S.claim.sel=[...S.plan.sel];S.claim.will='y';
+  for(const id of S.plan.sel)if(S.plan.a[id]?.nom)S.claim.a[id]=S.plan.a[id].nom;
+  S.family={locate:true,cash:true,contacts:true};
+  persistNow();render();
+}
+
+/* ---------- Core Render ---------- */
+const NAV=[['plan','tPlan','tPlanS'],['claim','tClaim','tClaimS'],['heirs','tHeirs','tHeirsS'],['rules','tRules','tRulesS'],['vault','tVault','tVaultS']];
+
+function applyLangStatic(){
+  document.documentElement.lang=S.lang;
+  $('lEn').setAttribute('aria-pressed',S.lang==='en');
+  $('lHi').setAttribute('aria-pressed',S.lang==='hi');
+  for(const el of document.querySelectorAll('[data-i]')){
+    const k=el.dataset.i;if(!T[k])continue;
+    if(el.dataset.html)el.innerHTML=t(k);else el.textContent=t(k);
+  }
+  $('demoBtn').textContent=S.demo?t('ctaDemoReload'):t('ctaDemo');
+}
+
+function updateDock(){
+  const d=$('dock');
+  if(locked||tab!=='plan'){d.hidden=true;return}
+  const rd=calcReadiness();
+  if(rd.score===null){d.hidden=true;return}
+  d.hidden=false;
+  $('dockT').innerHTML=`<b>${rd.score}/100</b> ${S.lang==='hi'?'तैयारी':'Readiness'}${rd.fixes.length?` · ${rd.fixes.length} ${S.lang==='hi'?'सुधार':'fixes'}`:''}`;
+}
+
+function render(){
+  applyTheme();
+  applyLangStatic();
+  updateVaultUI();
+  if(locked){
+    $('nav').innerHTML='';
+    $('main').innerHTML=viewLocked();
+    updateDock();
+    return;
+  }
+  $('nav').innerHTML=`<div class="w tabs-in">${NAV.map(([k,a,b])=>`<button type="button" data-tab="${k}" ${tab===k?'aria-current="page"':''}><b>${esc(t(a))}</b><span>${esc(t(b))}</span></button>`).join('')}</div>`;
+  const demoBar=S.demo?`<div class="banner warn"><b>${S.lang==='hi'?'काल्पनिक उदाहरण सक्रिय है।':'Fictional example active.'}</b> ${S.lang==='hi'?'इन्हें अपने वास्तविक रिकॉर्ड न समझें।':'Do not mistake these entries for your real records.'}</div>`:'';
+  const body={plan:viewPlan,claim:viewClaim,heirs:viewHeirs,rules:viewRules,vault:viewVault}[tab]();
+  $('main').innerHTML=demoBar+body;
+  if(tab==='claim')updateWizard();
+  updateVaultUI();
+  updateDock();
+}
+
+/* ---------- Armed Confirmation Helper (Zero Native confirm/alert) ---------- */
+function armButton(btn,fn){
+  if(btn.dataset.armed==='1'){delete btn.dataset.armed;btn.classList.remove('armed');fn();return}
+  const orig=btn.textContent;
+  btn.dataset.armed='1';btn.classList.add('armed');btn.textContent=t('sure');
+  setTimeout(()=>{if(btn.dataset.armed==='1'){delete btn.dataset.armed;btn.classList.remove('armed');btn.textContent=orig}},4000);
+}
+
+/* ---------- Event Delegation ---------- */
+async function exclusive(fn){if(busy)return;busy=true;try{await fn()}finally{busy=false}}
+
+$('lEn').onclick=()=>{S.lang='en';persistNow();render()};
+$('lHi').onclick=()=>{S.lang='hi';persistNow();render()};
+$('themeBtn').onclick=()=>{S.theme=S.theme==='auto'?'dark':S.theme==='dark'?'light':'auto';persistNow();applyTheme()};
+$('demoBtn').onclick=()=>{if(!S.entries.length&&!S.plan.sel.length)loadDemo();else armButton($('demoBtn'),loadDemo)};
+$('dock').onclick=()=>{let el=$('scoreCard');if(el)el.scrollIntoView({behavior:'smooth',block:'start'})};
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||busy)return;
+  const d=b.dataset,y=window.scrollY;
+
+  if(d.tab||d.go){
+    if(locked)return;
+    tab=d.tab||d.go;editing=null;render();
+    let top=$('navTop').getBoundingClientRect().top;
+    if(top<0)window.scrollTo(0,top+window.scrollY);
+    return;
+  }
+  if(d.pmode){planMode=d.pmode;editing=null;render();return}
+  if(d.nfilt){nomFilter=d.nfilt;render();return}
+  if(d.pick){
+    const arr=d.pick==='plan'?S.plan.sel:S.claim.sel;
+    const i=arr.indexOf(d.id);if(i>=0)arr.splice(i,1);else arr.push(d.id);
+    persistNow();render();window.scrollTo(0,y);return;
+  }
+  if(d.aq){
+    const [id,q]=d.aq.split(':');
+    if(!S.plan.sel.includes(id))S.plan.sel.push(id);
+    (S.plan.a[id]||(S.plan.a[id]={}))[q]=d.v;
+    persistNow();render();window.scrollTo(0,y);return;
+  }
+  if(d.gq){S.plan.g[d.gq]=d.v;persistNow();render();window.scrollTo(0,y);return}
+  if(d.cw){S.claim.will=d.v;persistNow();render();window.scrollTo(0,y);return}
+  if(d.cn){S.claim.a[d.cn]=d.v;persistNow();render();window.scrollTo(0,y);return}
+  if(d.edit){editing=d.edit;planMode='register';render();window.scrollTo(0,220);return}
+  if(b.id==='cancelEdit'){editing=null;render();return}
+  if(d.del){armButton(b,()=>{S.entries=S.entries.filter(x=>x.id!==d.del);if(editing===d.del)editing=null;persistNow();render()});return}
+
+  if(d.hk){S.heirs[d.hk]=d.v;persistNow();render();window.scrollTo(0,y);return}
+  if(d.hs){S.heirs[d.hs]=Math.max(0,Math.min(12,S.heirs[d.hs]+ +d.d));persistNow();render();window.scrollTo(0,y);return}
+  if(d.hadd){if(S.heirs.pre.length<6)S.heirs.pre.push({sex:d.hadd==='d'?'d':'s',sp:true,kids:1});persistNow();render();window.scrollTo(0,y);return}
+  if(d.hrm!==undefined){S.heirs.pre.splice(+d.hrm,1);persistNow();render();window.scrollTo(0,y);return}
+  if(d.hpk!==undefined){let p=S.heirs.pre[+d.hpk];if(p)p.kids=Math.max(0,Math.min(12,p.kids+ +d.d));persistNow();render();window.scrollTo(0,y);return}
+
+  switch(d.act){
+    case 'sync-claim':{
+      const ids=new Set([...S.plan.sel,...S.entries.map(x=>x.type)]);
+      S.claim.sel=[...ids];
+      if(S.plan.g.will)S.claim.will=S.plan.g.will==='n'?'n':'y';
+      for(const id of ids){
+        if(S.plan.a[id]?.nom)S.claim.a[id]=S.plan.a[id].nom;
+        else{
+          const matching=S.entries.filter(x=>x.type===id);
+          if(matching.length){
+            if(matching.every(x=>x.nom==='Confirmed'))S.claim.a[id]='y';
+            else if(matching.some(x=>x.nom==='Missing'))S.claim.a[id]='n';
+            else S.claim.a[id]='u';
+          }
+        }
+      }
+      tab='claim';persistNow();render();window.scrollTo(0,0);break;
+    }
+    case 'print':printDossier();break;
+    case 'copy-note':navigator.clipboard?.writeText(makeFamilyNote()).then(()=>{if($('backStatus'))$('backStatus').textContent='Family note copied to clipboard (no account numbers).'}).catch(()=>{if($('backStatus'))$('backStatus').textContent='Clipboard blocked — use Print / Save PDF instead.'});break;
+    case 'copy-will-sum':navigator.clipboard?.writeText(makeWillSummary()).then(()=>{for(const id of ['willSumStatus','sideWillStatus'])if($(id))$(id).textContent='Summary copied — keep it handy while drafting in the My Will app.'}).catch(()=>{for(const id of ['willSumStatus','sideWillStatus'])if($(id))$(id).textContent='Clipboard blocked on this browser.'});break;
+    case 'copy-plan':navigator.clipboard?.writeText(makeClaimText()).then(()=>{if($('claimStatus'))$('claimStatus').textContent='Claim plan copied to clipboard.'}).catch(()=>{if($('claimStatus'))$('claimStatus').textContent='Clipboard blocked on this browser.'});break;
+    case 'reset-claim':armButton(b,()=>{S.claim=blank().claim;persistNow();render()});break;
+    case 'ics':{
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(S.meta.review)){if($('metaStatus'))$('metaStatus').textContent='Pick and save a review date first.';break}
+      const dt=S.meta.review.replace(/-/g,'');
+      downloadFile('Be_Prepared_Annual_Review.ics',`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Be Prepared India//v3//EN\r\nBEGIN:VEVENT\r\nUID:${uid()}@beprepared.local\r\nDTSTAMP:${new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+Z/,'Z')}\r\nDTSTART;VALUE=DATE:${dt}\r\nRRULE:FREQ=YEARLY\r\nSUMMARY:Annual Family Financial Preparedness Review\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n`,'text/calendar');
+      if($('metaStatus'))$('metaStatus').textContent='Calendar reminder (.ics) downloaded.';break;
+    }
+    case 'v-enable':exclusive(async()=>{
+      const p1=$('vPass')?.value||'',p2=$('vPass2')?.value||'',st=$('vaultStatus');
+      try{
+        if(p1.length<12||p1!==p2)throw Error('Passphrases must match and be at least 12 characters.');
+        if(!crypto?.subtle)throw Error('WebCrypto unavailable in this browser context.');
+        const salt=crypto.getRandomValues(new Uint8Array(16)),k=await deriveKey(p1,salt);
+        localStorage.setItem(VAULT_KEY,JSON.stringify(await seal(S,k,salt)));
+        localStorage.removeItem(PLAIN_KEY);plainPersist=false;
+        vaultKey=k;vaultSalt=salt;dirty=false;render();
+      }catch(err){if(st)st.textContent=err.message}
+    });break;
+    case 'v-lock':exclusive(async()=>{
+      await saveQueue;
+      if(dirty||storageMsg){if($('vaultStatus'))$('vaultStatus').textContent='Unsaved changes — export an encrypted backup before locking.';return}
+      vaultKey=null;vaultSalt=null;S=blank();locked=true;render();
+    });break;
+    case 'v-unlock':exclusive(async()=>{
+      const p=$('unlockPass')?.value||'',st=$('vaultStatus');
+      try{
+        const env=JSON.parse(localStorage.getItem(VAULT_KEY)||'null');
+        const res=await openEnv(env,p);
+        S=res.state;vaultKey=res.k;vaultSalt=res.salt;locked=false;dirty=false;tab='plan';render();
+      }catch(err){if(st)st.textContent='Unlock failed — check your passphrase.'}
+    });break;
+    case 'b-export':exclusive(async()=>{
+      const p=$('bPass')?.value||'',st=$('backStatus');
+      try{
+        if(p.length<12)throw Error('Use a backup passphrase of at least 12 characters.');
+        if(!crypto?.subtle)throw Error('WebCrypto unavailable in this context.');
+        const salt=crypto.getRandomValues(new Uint8Array(16)),k=await deriveKey(p,salt);
+        downloadFile('Be_Prepared_v3_Encrypted_Backup.json',JSON.stringify(await seal(S,k,salt)));
+        $('bPass').value='';
+        st.textContent='Encrypted backup downloaded. Test restoring it with Verify below.';
+      }catch(err){st.textContent=err.message}
+    });break;
+    case 'b-verify':exclusive(async()=>{
+      const p=$('bPass')?.value||'',f=$('bFile')?.files?.[0],st=$('backStatus');
+      try{
+        if(!f||f.size>5e6)throw Error('Select a backup file under 5 MB.');
+        if(p.length<12)throw Error('Enter the backup passphrase above.');
+        const res=await openEnv(JSON.parse(await f.text()),p);
+        st.textContent=`Verified OK: ${res.state.entries.length} holdings & ${res.state.plan.sel.length} audit categories. Current session unchanged.`;
+      }catch(err){st.textContent='Verification failed — check file & passphrase.'}
+    });break;
+    case 'b-restore':armButton(b,()=>exclusive(async()=>{
+      const p=$('bPass')?.value||'',f=$('bFile')?.files?.[0],st=$('backStatus');
+      try{
+        if(!f||f.size>5e6)throw Error('Select a backup file under 5 MB.');
+        if(p.length<12)throw Error('Enter the backup passphrase above.');
+        const res=await openEnv(JSON.parse(await f.text()),p);
+        S=res.state;persistNow();tab='plan';render();
+      }catch(err){if(st)st.textContent='Restore failed — check file & passphrase.'}
+    }));break;
+    case 'erase-all':armButton(b,()=>exclusive(async()=>{
+      await saveQueue;
+      try{localStorage.removeItem(VAULT_KEY);localStorage.removeItem(PLAIN_KEY)}catch(err){}
+      vaultKey=null;vaultSalt=null;locked=false;plainPersist=false;dirty=false;storageMsg='';S=blank();tab='plan';render();
+    }));break;
+  }
+});
+
+document.addEventListener('change',e=>{
+  const x=e.target;
+  if(x.dataset.cdone){S.claim.done[x.dataset.cdone]=x.checked;persistNow();render();return}
+  if(x.dataset.cstat){let en=S.entries.find(i=>i.id===x.dataset.cstat);if(en){en.claim=x.value;persistNow();render()}return}
+  if(x.dataset.ack){let en=S.entries.find(i=>i.id===x.dataset.ack);if(en){en.ackDate=x.value;persistNow();render()}return}
+  if(x.dataset.hc){S.heirs[x.dataset.hc]=x.checked;persistNow();render();return}
+  if(x.dataset.hps!==undefined){let p=S.heirs.pre[+x.dataset.hps];if(p){p.sp=x.checked;persistNow();render()}return}
+  if(x.dataset.fam){S.family[x.dataset.fam]=x.checked;persistNow();render();return}
+  if(x.id==='gCat'){guideCat=x.value;render();return}
+  if(x.id==='etype'){const h=$('entryNomHint');if(h&&BY_ID[x.value])h.innerHTML=nomHowToHTML(BY_ID[x.value],false);return}
+  if(x.id==='plainToggle'){
+    plainPersist=x.checked;
+    if(!plainPersist){try{localStorage.removeItem(PLAIN_KEY)}catch(err){}}
+    persistNow();updateVaultUI();return;
+  }
+  if(x.closest('#wizard'))updateWizard();
+});
+
+document.addEventListener('input',e=>{
+  const x=e.target;
+  if(x.id==='gSearch'){guideQ=x.value;const pos=x.selectionStart;render();const el=$('gSearch');if(el){el.focus();el.setSelectionRange(pos,pos)}return}
+  if(x.id==='hEst'){S.heirs.estate=x.value.slice(0,30);const pos=x.selectionStart;persistNow();render();const el=$('hEst');if(el){el.focus();el.setSelectionRange(pos,pos)}return}
+  if(x.closest('#wizard'))updateWizard();
+});
+
+document.addEventListener('submit',e=>{
+  e.preventDefault();
+  const f=e.target,d=new FormData(f);
+  if(f.id==='cashForm'){
+    const a=String(d.get('accessible')||'').trim(),m=String(d.get('monthly')||'').trim();
+    const av=a?parseMoney(a):0,mv=m?parseMoney(m):0;
+    if(!Number.isFinite(av)||!Number.isFinite(mv))return;
+    S.cash={accessible:av,monthly:mv};persistNow();render();return;
+  }
+  if(f.id==='metaForm'){
+    S.meta.contact=String(d.get('contact')||'').slice(0,200);
+    S.meta.review=String(d.get('review')||'');
+    persistNow();if($('metaStatus'))$('metaStatus').textContent='Review details saved.';return;
+  }
+  if(f.id==='entryForm'){
+    const st=$('entryStatus'),type=String(d.get('type')),tp=BY_ID[type];
+    const amtRaw=String(d.get('amount')||'').trim(),amount=amtRaw?parseMoney(amtRaw):null;
+    if(amtRaw&&!Number.isFinite(amount)){st.textContent='Enter a valid amount (e.g. 20 L, 1.5 Cr or 250000).';return}
+    const nomRaw=String(d.get('nominees')||'').trim();
+    let nominees=[];
+    if(nomRaw){
+      if(d.get('nom')!=='Confirmed'){st.textContent='Record nominee shares only when Nomination status is Confirmed.';return}
+      const lines=nomRaw.split('\n').map(s=>s.trim()).filter(Boolean);
+      const cap=tp.maxNom||4;
+      if(lines.length>cap){st.textContent=`Maximum ${cap} nominees allowed for ${L(tp.name)} under 2026 rules.`;return}
+      for(const l of lines){
+        const m=l.match(/^([^|]{1,60})\|\s*(\d+(?:\.\d{1,2})?)\s*%?$/);
+        if(!m||!m[1].trim()||+m[2]<=0||+m[2]>100){st.textContent='Use "Nickname | Percentage" on each line (e.g. Spouse | 60).';return}
+        nominees.push({name:m[1].trim(),share:+m[2]});
+      }
+      if(Math.abs(nominees.reduce((s,n)=>s+n.share,0)-100)>0.01){st.textContent='Nominee percentages must total 100%.';return}
+    }
+    const prev=editing?S.entries.find(x=>x.id===editing):null;
+    // Preserve claim status & bank ack date even when editing nickname/notes (fixes v2 bug!)
+    const entry={
+      id:prev?prev.id:uid(),type,label:String(d.get('label')||'').slice(0,100),amount,
+      holding:String(d.get('holding')),nom:String(d.get('nom')),nominees,
+      location:String(d.get('location')||'').slice(0,180),note:String(d.get('note')||'').slice(0,280),
+      known:d.has('known'),aligned:d.has('aligned'),
+      claim:prev&&prev.type===type?prev.claim:'Not started',
+      ackDate:prev&&prev.type===type?prev.ackDate:''
+    };
+    if(prev)S.entries=S.entries.map(x=>x.id===prev.id?entry:x);
+    else S.entries.push(entry);
+    if(!S.plan.sel.includes(type))S.plan.sel.push(type);
+    editing=null;persistNow();render();
+    if($('entryStatus'))$('entryStatus').textContent='Holding saved.';
+  }
+});
+
+window.addEventListener('beforeunload',e=>{if(dirty&&!plainPersist){e.preventDefault();e.returnValue=''}});
+render();
+})();
+</script>
+</body>
+</html>

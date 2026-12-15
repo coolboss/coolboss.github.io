@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Be Prepared &amp; My Will · India</title>
+<meta name="description" content="Two free companion apps for Indian families. Be Prepared checks nominees and plans claims. My Will drafts your Will. English and Hindi, no sign-up, no tracking.">
+<style>
+:root{--bg:#f4f5f2;--paper:#fff;--ink:#13211d;--muted:#52635d;--line:#cfdad5;--green:#145c4b;--blue:#224088;--red:#b32017;--gold:#e0b020;--on:#fff;
+  --serif:Georgia,"Noto Serif Devanagari","Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI","Noto Sans Devanagari","Nirmala UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1715;--paper:#15221f;--ink:#e7efec;--muted:#9cb0a8;--line:#2d4039;--green:#66c7ad;--blue:#8fb0ff;--red:#ff7a70;--gold:#f0c84b;--on:#0c1513}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans)}
+main{max-width:720px;margin:0 auto;padding:22px 18px 48px}
+.top{display:flex;justify-content:flex-end;gap:6px}
+.top button{font:600 14px var(--sans);min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+.top button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+h1{font:600 clamp(30px,7vw,44px)/1.12 var(--serif);letter-spacing:-.02em;margin:18px 0 8px;text-wrap:balance}
+.lead{margin:0;color:var(--muted);max-width:46ch}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.map{margin:22px 0 6px}
+.map svg{display:block;width:100%;height:auto}
+.map text{font-family:var(--sans);fill:var(--ink)}
+.map a:hover .edge{stroke-width:4}
+.app{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;border-top:1px solid var(--line);padding:16px 0 8px}
+.app h2{font:600 21px/1.2 var(--serif);margin:0;color:var(--c)}
+.app p{margin:2px 0 0;color:var(--muted);font-size:15px}
+.open{background:var(--c);color:var(--on);text-decoration:none;font-weight:700;font-size:15px;padding:11px 18px;border-radius:999px;white-space:nowrap}
+details{grid-column:1/-1}
+summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;font-weight:600;font-size:14.5px;color:var(--c);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"▾";margin-left:7px}
+details[open]>summary::after{transform:rotate(180deg)}
+details ul{margin:0 0 12px;padding-left:20px;font-size:15px}
+details li{margin:4px 0}
+.gen{--c:var(--ink);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:4px 0}
+footer{margin-top:20px;font-size:13.5px;color:var(--muted)}
+footer a{color:var(--ink)}
+</style>
+</head>
+<body>
+<main>
+  <div class="top" role="group" aria-label="Language">
+    <button type="button" id="en" aria-pressed="true">English</button>
+    <button type="button" id="hi" aria-pressed="false">हिंदी</button>
+  </div>
+  <h1 data-hi="आपका परिवार पैसा पा सके। सही लोग उसे रख सकें।">Your family can collect it. The right people can keep it.</h1>
+  <p class="lead" data-hi="नॉमिनी केवल संपत्ति लेता है। मालिक कौन होगा, यह वसीयत तय करती है। दो मुफ़्त ऐप, दोनों काम के लिए।">A nominee only collects. A Will decides who owns. Two free apps, one for each job.</p>
+
+  <div class="map">
+  <svg viewBox="0 0 360 208" role="group" aria-label="Be Prepared and My Will work as a loop">
+    <defs><marker id="m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+    <path d="M112 50 C145 18 215 18 246 47" fill="none" stroke="var(--muted)" stroke-width="2.4" marker-end="url(#m)"/>
+    <path d="M248 150 C215 182 145 182 114 153" fill="none" stroke="var(--muted)" stroke-width="2.4" marker-end="url(#m)"/>
+    <text x="180" y="18" text-anchor="middle" font-size="12.5" data-hi="संपत्ति सूची कॉपी करें">copy your asset list</text>
+    <text x="180" y="198" text-anchor="middle" font-size="12.5" data-hi="नॉमिनी को वसीयत से मिलाएँ">match nominees to the Will</text>
+    <a href="./be-prepared/" aria-label="Open Be Prepared">
+      <circle class="edge" cx="76" cy="100" r="58" fill="var(--paper)" stroke="var(--green)" stroke-width="2.6"/>
+      <path d="M43 80h22l6 8h38v40H43z" fill="var(--green)" opacity=".16"/>
+      <path d="M43 80h22l6 8h38v40H43z" fill="none" stroke="var(--green)" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M53 102l5 5 9-10M53 116l5 5 9-10" fill="none" stroke="var(--green)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M76 103h23M76 117h16" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="104" cy="75" r="9" fill="var(--gold)"/><text x="104" y="79.5" text-anchor="middle" font-size="12" font-weight="700" style="fill:#13211d">₹</text>
+      <text x="70" y="179" text-anchor="middle" font-size="15" font-weight="700">Be Prepared</text>
+    </a>
+    <a href="./my-will/" aria-label="Open My Will">
+      <circle class="edge" cx="284" cy="100" r="58" fill="var(--paper)" stroke="var(--blue)" stroke-width="2.6"/>
+      <path d="M260 64h36l14 14v58h-50z" fill="var(--blue)" opacity=".12"/>
+      <path d="M260 64h36l14 14v58h-50zM296 64v14h14" fill="none" stroke="var(--blue)" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M269 86h31M269 96h31M269 106h20" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M268 124c5-9 8-9 7-2s4 4 8-2 5 2 11 0" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-linecap="round"/>
+      <text x="290" y="179" text-anchor="middle" font-size="15" font-weight="700">My Will</text>
+    </a>
+    <text x="180" y="96" text-anchor="middle" font-size="13" font-weight="700" data-hi="दोनों का">keep both</text>
+    <text x="180" y="113" text-anchor="middle" font-size="13" font-weight="700" data-hi="मेल रखें">in step</text>
+  </svg>
+  </div>
+
+  <section class="app" style="--c:var(--green)">
+    <div><h2>1. Be Prepared</h2><p data-hi="नॉमिनी जाँचें, परिवार के लिए फ़ाइल बनाएँ">Check nominees and build the family file</p></div>
+    <a class="open" href="./be-prepared/" data-hi="खोलें">Open</a>
+    <details><summary data-hi="इसमें क्या है">What is inside</summary><ul>
+      <li data-hi="38 तरह की संपत्ति: नॉमिनी कैसे जाँचें और जोड़ें">38 asset types: how to check and add a nominee</li>
+      <li data-hi="तैयारी का स्कोर और पहले क्या ठीक करें">Readiness score, with what to fix first</li>
+      <li data-hi="मृत्यु के बाद: क्रम से दावे, काग़ज़ और बैंक की 15 दिन की सीमा">After a death: claim steps, papers and the 15-day bank clock</li>
+      <li data-hi="वसीयत न हो तो वारिस कौन">Who inherits if there is no Will</li></ul></details>
+  </section>
+  <section class="app" style="--c:var(--blue)">
+    <div><h2>2. My Will</h2><p data-hi="छह चरणों में वसीयत का मसौदा बनाएँ">Draft your Will in six stages</p></div>
+    <a class="open" href="./my-will/" data-hi="खोलें">Open</a>
+    <details><summary data-hi="इसमें क्या है">What is inside</summary><ul>
+      <li data-hi="गवाह, विकल्प और छूटे नामों की स्वचालित जाँच">Automatic checks for witnesses, backups and left-out family</li>
+      <li data-hi="अंग्रेज़ी मसौदा: Word या प्रिंट">Draft in English, as Word or print</li>
+      <li data-hi="जटिल मामलों के लिए वकील ब्रीफ़">A lawyer brief for complex cases</li>
+      <li data-hi="दस्तख़त के दिन की सूची और हैंडओवर शीट">Signing-day checklist and handover sheet</li></ul></details>
+  </section>
+  <div class="gen"><details><summary data-hi="गोपनीयता और सीमाएँ">Privacy and limits</summary><ul>
+      <li data-hi="जो आप लिखते हैं वह आपके डिवाइस पर रहता है। कोई साइन-अप या ट्रैकिंग नहीं।">What you type stays on your device. No sign-up, no tracking.</li>
+      <li data-hi="टैब बंद करने से पहले सहेजें; शुरू में कुछ भी अपने-आप सहेजा नहीं जाता।">Save before you close the tab. Nothing is stored until you choose to.</li>
+      <li data-hi="आधार, PAN, पासवर्ड या खाता नंबर कभी न लिखें।">Never enter Aadhaar, PAN, passwords or account numbers.</li>
+      <li data-hi="वसीयत तभी वैध है जब वह काग़ज़ पर दो गवाहों के सामने स्याही से हस्ताक्षरित हो।">A Will counts only when signed in ink on paper before two witnesses.</li></ul></details></div>
+
+  <footer data-hi="शैक्षिक जानकारी, क़ानूनी या टैक्स सलाह नहीं। ऐप में नियमों की तारीख़: 15 दिसंबर 2026।">Educational guidance, not legal or tax advice. Rules in both apps are dated 15 Dec 2026.</footer>
+</main>
+<script>
+(()=>{
+  const els=[...document.querySelectorAll('[data-hi]')];
+  els.forEach(e=>e.dataset.en=e.textContent);
+  const set=l=>{document.documentElement.lang=l;els.forEach(e=>e.textContent=e.dataset[l]);
+    for(const k of ['en','hi'])document.getElementById(k).setAttribute('aria-pressed',k===l)};
+  document.getElementById('en').onclick=()=>set('en');
+  document.getElementById('hi').onclick=()=>set('hi');
+})();
+</script>
+</body>
+</html>
