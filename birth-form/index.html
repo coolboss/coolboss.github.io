@@ -263,7 +263,7 @@ var Core = (function () {
   var C = { 'ક': 'K', 'ખ': 'KH', 'ગ': 'G', 'ઘ': 'GH', 'ઙ': 'N', 'ચ': 'CH', 'છ': 'CHH', 'જ': 'J', 'ઝ': 'Z', 'ઞ': 'N', 'ટ': 'T', 'ઠ': 'TH', 'ડ': 'D', 'ઢ': 'DH', 'ણ': 'N', 'ત': 'T', 'થ': 'TH', 'દ': 'D', 'ધ': 'DH', 'ન': 'N', 'પ': 'P', 'ફ': 'F', 'બ': 'B', 'ભ': 'BH', 'મ': 'M', 'ય': 'Y', 'ર': 'R', 'લ': 'L', 'વ': 'V', 'શ': 'SH', 'ષ': 'SH', 'સ': 'S', 'હ': 'H', 'ળ': 'L' };
   var V = { 'અ': 'A', 'આ': 'A', 'ઇ': 'I', 'ઈ': 'I', 'ઉ': 'U', 'ઊ': 'U', 'ઋ': 'RU', 'એ': 'E', 'ઐ': 'AI', 'ઍ': 'E', 'ઓ': 'O', 'ઔ': 'AU', 'ઑ': 'O' };
   var M = { 'ા': 'A', 'િ': 'I', 'ી': 'I', 'ુ': 'U', 'ૂ': 'U', 'ૃ': 'RI', 'ે': 'E', 'ૈ': 'AI', 'ૅ': 'E', 'ો': 'O', 'ૌ': 'AU', 'ૉ': 'O' };
-  var WORDS = { 'સોસાયટી': 'SOCIETY', 'સોસાઈટી': 'SOCIETY', 'કાઉન્ટી': 'COUNTY', 'એપાર્ટમેન્ટ': 'APARTMENT', 'એપાર્ટમેન્ટ્સ': 'APARTMENTS', 'ફ્લેટ': 'FLAT', 'ફ્લેટ્સ': 'FLATS', 'રોડ': 'ROAD', 'નગર': 'NAGAR', 'પાર્ક': 'PARK', 'ટાવર': 'TOWER', 'ટાવર્સ': 'TOWERS', 'રેસીડેન્સી': 'RESIDENCY', 'રેસિડેન્સી': 'RESIDENCY', 'રેસિડેન્સીસ': 'RESIDENCES', 'હાઇટ્સ': 'HEIGHTS', 'હાઈટ્સ': 'HEIGHTS', 'બંગ્લોઝ': 'BUNGALOWS', 'બંગલોઝ': 'BUNGALOWS', 'કોમ્પ્લેક્સ': 'COMPLEX', 'સ્ટેશન': 'STATION', 'સ્કૂલ': 'SCHOOL', 'હોસ્પિટલ': 'HOSPITAL', 'સર્કલ': 'CIRCLE', 'કોલોની': 'COLONY', 'ડુપ્લેક્સ': 'DUPLEX', 'વિલા': 'VILLA', 'હાઉસિંગ': 'HOUSING', 'બોર્ડ': 'BOARD', 'પાસે': 'NEAR', 'નજીક': 'NEAR', 'સામે': 'OPP', 'પાછળ': 'BEHIND', 'મેઇન': 'MAIN', 'મેઈન': 'MAIN', 'સ્ટ્રીટ': 'STREET', 'મંદિર': 'MANDIR', 'ગાર્ડન': 'GARDEN', 'ગ્રીન': 'GREEN', 'સિટી': 'CITY', 'હાઉસ': 'HOUSE', 'બ્લોક': 'BLOCK', 'ફેઝ': 'PHASE', 'વડોદરા': 'VADODARA', 'સિંહ': 'SINH', 'ગુજરાત': 'GUJARAT', 'રાજસ્થાન': 'RAJASTHAN', 'મહારાષ્ટ્ર': 'MAHARASHTRA', 'મધ્યપ્રદેશ': 'MADHYA PRADESH', 'અમદાવાદ': 'AHMEDABAD', 'મહેસાણા': 'MAHESANA', 'છોટાઉદેપુર': 'CHHOTAUDEPUR', 'પ્રજાપતિ': 'PRAJAPATI', 'ગણપતિ': 'GANPATI', 'શ્રી': 'SHREE', 'ગોત્રી': 'GOTRI', 'એ': 'A', 'બી': 'B', 'સી': 'C', 'ડી': 'D' };
+  var WORDS = { 'સોસાયટી': 'SOCIETY', 'સોસાઈટી': 'SOCIETY', 'કાઉન્ટી': 'COUNTY', 'એપાર્ટમેન્ટ': 'APARTMENT', 'એપાર્ટમેન્ટ્સ': 'APARTMENTS', 'ફ્લેટ': 'FLAT', 'ફ્લેટ્સ': 'FLATS', 'રોડ': 'ROAD', 'નગર': 'NAGAR', 'પાર્ક': 'PARK', 'ટાવર': 'TOWER', 'ટાવર્સ': 'TOWERS', 'રેસીડેન્સી': 'RESIDENCY', 'રેસિડેન્સી': 'RESIDENCY', 'રેસિડેન્સીસ': 'RESIDENCES', 'હાઇટ્સ': 'HEIGHTS', 'હાઈટ્સ': 'HEIGHTS', 'બંગ્લોઝ': 'BUNGALOWS', 'બંગલોઝ': 'BUNGALOWS', 'કોમ્પ્લેક્સ': 'COMPLEX', 'સ્ટેશન': 'STATION', 'સ્કૂલ': 'SCHOOL', 'હોસ્પિટલ': 'HOSPITAL', 'સર્કલ': 'CIRCLE', 'કોલોની': 'COLONY', 'ડુપ્લેક્સ': 'DUPLEX', 'વિલા': 'VILLA', 'હાઉસિંગ': 'HOUSING', 'બોર્ડ': 'BOARD', 'પાસે': 'NEAR', 'નજીક': 'NEAR', 'સામે': 'OPP', 'પાછળ': 'BEHIND', 'મેઇન': 'MAIN', 'મેઈન': 'MAIN', 'સ્ટ્રીટ': 'STREET', 'મંદિર': 'MANDIR', 'ગાર્ડન': 'GARDEN', 'ગ્રીન': 'GREEN', 'સિટી': 'CITY', 'હાઉસ': 'HOUSE', 'બ્લોક': 'BLOCK', 'ફેઝ': 'PHASE', 'વડોદરા': 'VADODARA', 'સિંહ': 'SINH', 'એમ્પાયર': 'EMPIRE', 'પેરેડાઇઝ': 'PARADISE', 'પેરેડાઈઝ': 'PARADISE', 'હિલ': 'HILL', 'વ્યુ': 'VIEW', 'રોયલ': 'ROYAL', 'સ્કાય': 'SKY', 'હોમ્સ': 'HOMES', 'અટલાદરા': 'ATLADARA', 'સુભાનપુરા': 'SUBHANPURA', 'માંજલપુર': 'MANJALPUR', 'મકરપુરા': 'MAKARPURA', 'અલકાપુરી': 'ALKAPURI', 'દિવાળીપુરા': 'DIWALIPURA', 'ફતેગંજ': 'FATEGANJ', 'વાઘોડિયા': 'WAGHODIA', 'તાંદલજા': 'TANDALJA', 'તાંદળજા': 'TANDALJA', 'હરણી': 'HARNI', 'સમા': 'SAMA', 'છાણી': 'CHHANI', 'ભાયલી': 'BHAYLI', 'કારેલીબાગ': 'KARELIBAUG', 'વાસણા': 'VASNA', 'અકોટા': 'AKOTA', 'સાવલી': 'SAVLI', 'કરજણ': 'KARJAN', 'ડભોઈ': 'DABHOI', 'ન્યૂ': 'NEW', 'ન્યુ': 'NEW', 'ઓલ્ડ': 'OLD', 'ગુજરાત': 'GUJARAT', 'રાજસ્થાન': 'RAJASTHAN', 'મહારાષ્ટ્ર': 'MAHARASHTRA', 'મધ્યપ્રદેશ': 'MADHYA PRADESH', 'અમદાવાદ': 'AHMEDABAD', 'મહેસાણા': 'MAHESANA', 'છોટાઉદેપુર': 'CHHOTAUDEPUR', 'પ્રજાપતિ': 'PRAJAPATI', 'ગણપતિ': 'GANPATI', 'શ્રી': 'SHREE', 'ગોત્રી': 'GOTRI', 'એ': 'A', 'બી': 'B', 'સી': 'C', 'ડી': 'D' };
 
   function word(w) {
     w = w.replace(/[\u200c\u200d]/g, '');
@@ -454,8 +454,21 @@ var Core = (function () {
     });
     return v;
   }
+  /* the phone often writes "રમેશ ભાઈ" as two words: join the ending to the name, unless it is the surname */
+  function joinName(s) {
+    return tidy(s).split(' ').reduce(function (o, w, i, all) {
+      if (i && i < all.length - 1 && /^(સિંહ|સિંગ|બા|બેન|બહેન|ભાઈ|ભાઇ|કુમાર|લાલ|જી|ચંદ્ર|દાસ)$/.test(w)) o[o.length - 1] += w; else o.push(w);
+      return o;
+    }, []).join(' ');
+  }
+  /* house number: spoken numbers become figures */
+  function house(s) {
+    var o = [];
+    tidy(latin(s)).split(' ').forEach(function (w) { if (/.[\/\-]./.test(w)) return o.push(w.split(/([\/\-])/).map(function (x) { return /^[\/\-]$/.test(x) ? x : house(x); }).join('')); var n = w in N, d = /^\d+$/.test(w); if (n || d) { var x = n ? String(N[w]) : w; if (o.length && /^\d+$/.test(o[o.length - 1])) o[o.length - 1] += x; else o.push(x); } else o.push(toEnglish(w)); });
+    return o.join(' ');
+  }
   function splitName(s) { var a = tidy(s).split(' ').filter(Boolean); return a.length < 2 ? [a[0] || '', '', ''] : [a[0], a.slice(1, -1).join(' '), a[a.length - 1]]; }
-  return { toEnglish: toEnglish, tidy: tidy, digits: digits, num: num, date: date, time: time, weight: weight, choose: choose, closest: closest, message: message, read: read, splitName: splitName, parseDmy: parseDmy, dmy: dmy, latin: latin, LINES: LINES };
+  return { toEnglish: toEnglish, tidy: tidy, digits: digits, num: num, date: date, time: time, weight: weight, choose: choose, closest: closest, message: message, read: read, splitName: splitName, joinName: joinName, house: house, parseDmy: parseDmy, dmy: dmy, latin: latin, LINES: LINES };
 })();
 if (typeof module !== 'undefined') module.exports = Core;
 
@@ -552,7 +565,7 @@ function heard(q, alts) {
     else if (q.t === 'num') { r = Core.num(s); if (r && (+r < q.lo || +r > q.hi)) r = ''; }
     else if (q.t === 'date') r = Core.date(s);
     else if (q.t === 'weight') r = Core.weight(s);
-    else if (q.t === 'plain') r = Core.toEnglish(Core.latin(s));
+    else if (q.t === 'plain') r = Core.house(s);
     else if (q.t === 'ward') r = Core.closest(s, WARD);
     else if (q.t === 'time') { r = Core.time(s) || ''; }
     else if (q.t === 'opt') { r = Core.choose(s, q.list); r = r ? r.v : ''; }
@@ -565,6 +578,7 @@ function heard(q, alts) {
   keep(); paint(); tell('બરાબર હોય તો આગળ, નહીં તો ફરી બોલો.');
 }
 function both(q, s) {
+  if (q.t === 'name') s = Core.joinName(s);
   var gu = /[\u0A80-\u0AFF]/.test(s) ? s : '', en = Core.toEnglish(s);
   if (q.t === 'name') { var a = Core.splitName(en), g = Core.splitName(gu); [0, 1, 2].forEach(function (i) { v[q.k + (i + 1)] = a[i]; v[q.k + (i + 1) + 'g'] = g[i]; }); }
   else { v[q.k] = en; v[q.k + 'g'] = gu; }
