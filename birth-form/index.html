@@ -477,6 +477,8 @@ if (typeof module !== 'undefined') module.exports = Core;
 (function () {
 'use strict';
 var PHONE = '919737312255';
+var IPHONE = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+var NOIOS = 'iPhone પર ગુજરાતી બોલીને ભરી શકાતું નથી. આ લિંક Android ફોનના Chrome માં ખોલો, અથવા અહીં ટાઇપ કરો.';
 var MIC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a4 4 0 0 0 4-4V6a4 4 0 0 0-8 0v5a4 4 0 0 0 4 4Zm7-4a1.2 1.2 0 0 0-2.4 0 4.6 4.6 0 0 1-9.2 0A1.2 1.2 0 0 0 5 11a7 7 0 0 0 5.8 6.9V20H8.500a1.200 1.200 0 0 0 0 2.400h7a1.200 1.200 0 0 0 0-2.400h-2.300v-2.100A7 7 0 0 0 19 11Z"/></svg>';
 var WARD = 'Adarshnagar,Akota,Atladara,Atladara UCHC,Bapod,Bhayli,Bill,Chhani,Chhani UCHC,Danteshwar,Diwalipura,Ektanagar,Fateganj,Fatepura,Gajarawadi,Gokulnagar,Gorwa,Gotri,Harni,Kapurai,Khodiyarnagar,Kishanwadi,Kishanwadi UCHC,Makarpura,Maneja,Manjalpur,Manjalpur UCHC,Mujmahuda,Navapura,Navayard,Navi Dharti,Panigate,Ramdevnagar,Sama,Sawad,Shiyabag,Subhanpura,Sudamapuri,Tandalja,Tarsali,Undera,Vadsar,Warsiya,Yamunamil'.split(',');
 function o(v, gu, en, re) { return { v: v, gu: gu, en: en === undefined ? v : en, re: re }; }
@@ -538,6 +540,7 @@ function shown(q) {
 function stop() { if (rec) { var r = rec; rec = null; try { r.abort(); } catch (e) {} } document.querySelectorAll('.live').forEach(function (b) { b.classList.remove('live'); }); }
 function listen(btn, lang, done) {
   if (rec) return stop();
+  if (IPHONE && !SR) return tell(NOIOS, 1);
   if (!SR) return tell('આ ફોનમાં અહીં માઇક ચાલતું નથી. ખાનામાં ટેપ કરીને કીબોર્ડનું માઇક વાપરો.', 1);
   var r = rec = new SR(), got = false;
   r.lang = lang; r.interimResults = true; r.maxAlternatives = 4; r.continuous = false;
@@ -548,7 +551,8 @@ function listen(btn, lang, done) {
   };
   r.onerror = function (e) {
     if (rec !== r) return; got = true; stop();
-    if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { hands = false; tell('માઇકની પરવાનગી આપો: ઉપર તાળાના નિશાન પર ટેપ કરી Microphone ચાલુ કરો.', 1); }
+    if (IPHONE && /not-allowed|language-not-supported/.test(e.error)) { hands = false; tell(NOIOS, 1); }
+    else if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { hands = false; tell('માઇકની પરવાનગી આપો: ઉપર તાળાના નિશાન પર ટેપ કરી Microphone ચાલુ કરો.', 1); }
     else tell(e.error === 'network' ? 'ઇન્ટરનેટ નથી. ફરી પ્રયત્ન કરો.' : 'સંભળાયું નહીં. લાલ થાય પછી ફરી બોલો.', 1);
   };
   r.onend = function () { if (rec === r) { stop(); if (!got) tell('સંભળાયું નહીં. ફરી બોલો.', 1); } };
@@ -611,7 +615,7 @@ function home() {
   var again = Object.keys(v).length;
   app.innerHTML = '<main class="start"><h1>બોલીને જન્મ ફોર્મ ભરો<small>Speak the birth form</small></h1>' +
     '<svg viewBox="0 0 400 190" role="img" aria-label="બોલો, ફોર્મ ભરાય, WhatsApp થી ઓફિસ જાય"><g fill="none" stroke="#14503c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="62" cy="80" r="40" fill="#14503c"/><path d="M116 60q12 20 0 40M130 50q20 30 0 60"/><rect x="160" y="30" width="78" height="104" rx="5" fill="#fff"/><path d="M172 52h34M172 70h54M172 88h54M172 106h40"/><path d="M252 82h34m-11-10 11 10-11 10"/><rect x="304" y="30" width="64" height="104" rx="10" fill="#e9f1ed"/><path d="M318 62h36M318 78h24"/><path d="m320 104 9 9 20-20" stroke-width="5"/></g><g transform="translate(42 60) scale(1.7)" fill="#fff"><path d="M12 15a4 4 0 0 0 4-4V6a4 4 0 0 0-8 0v5a4 4 0 0 0 4 4Z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8.500 22h7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g><g font-family="Hind Vadodara,sans-serif" font-size="19" font-weight="600" fill="#14503c" text-anchor="middle"><text x="68" y="168">બોલો</text><text x="199" y="168">ફોર્મ ભરાય</text><text x="336" y="168">WhatsApp</text></g></svg>' +
-    '<ol class="steps"><li>બંને આધાર કાર્ડ અને ડિસ્ચાર્જ કાર્ડ સામે રાખો.</li><li>એક એક સવાલનો જવાબ બોલો.</li><li>છેલ્લે WhatsApp થી ઓફિસમાં મોકલો.</li></ol>' +
+    (IPHONE ? '<p class="card">' + NOIOS + '</p>' : '') + '<ol class="steps"><li>બંને આધાર કાર્ડ અને ડિસ્ચાર્જ કાર્ડ સામે રાખો.</li><li>એક એક સવાલનો જવાબ બોલો.</li><li>છેલ્લે WhatsApp થી ઓફિસમાં મોકલો.</li></ol>' +
     '<p class="card">આધાર નંબર અહીં ન બોલો. ઓફિસ કાર્ડ જોઈને લખશે.</p>' +
     '<details><summary>અવાજ અને માહિતીનું શું થાય છે?</summary><p>અવાજને અક્ષરમાં ફેરવવાનું કામ ફોનનું બ્રાઉઝર (Google) કરે છે. આ પાનું કંઈ મોકલતું કે કાયમ સાચવતું નથી. ફોર્મ ફક્ત તમે WhatsApp માં Send દબાવો ત્યારે જાય છે.</p></details>' +
     '<button class="link" data-a="office">ઓફિસ: ભરેલું ફોર્મ છાપો</button></main><div class="foot">' + (again ? '<button class="b2" data-a="new">નવું ફોર્મ</button>' : '') + '<button class="b1" data-a="' + (again ? 'review' : 'begin') + '">' + (again ? 'અધૂરું ફોર્મ ખોલો' : 'શરૂ કરો') + '</button></div>';
