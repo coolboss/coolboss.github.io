@@ -49,6 +49,13 @@ details{border-top:1px solid var(--line);padding-top:10px}summary{color:var(--g)
 @media print{@page{size:A4;margin:0}body>*:not(#paper),#office{display:none!important}#paper{display:block!important;padding:0;background:#fff;overflow:visible}#paper>section{break-after:page}#paper>section:last-child{break-after:auto}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .lg{display:inline-flex;flex:none;border:1.6px solid var(--g);border-radius:8px;overflow:hidden}.lg button{border:0;background:#fff;color:var(--g);font-weight:600;font-size:16px;min-height:44px;padding:4px 18px}.lg .on{background:var(--g);color:#fff}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.pair{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;border-bottom:1px solid var(--line);padding-bottom:14px}.in{min-width:0}.oth{justify-content:flex-start;margin:0}.oth:empty{display:none}.ask{color:#8a4b00;font-weight:600}.sm{padding:0}.alt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;font-size:15px;color:#52635b}.alt button{border:1.4px solid #7f9188;border-radius:8px;background:#fff;min-height:44px;padding:4px 12px;font-weight:600;font-size:16px}
 [hidden]{display:none!important}
+#card{max-width:860px;margin:0 auto;padding:0 16px 16px}#card h2{margin:14px 0 6px;font-size:19px;color:var(--g)}#card .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px 14px}#card label{font-size:15px;color:#3d4c45}#card input,#card textarea,#card select{display:block;width:100%;font-size:17px;padding:8px 10px;border:1.6px solid #7f9188;border-radius:7px;background:#fff;color:var(--ink);min-height:44px}#card .wide{grid-column:1/-1}#card .b1{margin-top:14px;padding:6px 30px;display:inline-grid;flex:none}
+@page card{size:A4 landscape;margin:0}
+.dcs{page:card;width:1122px;height:792px;background:#fff;color:#161616;display:grid;grid-template-columns:1fr 1fr;text-align:left;font:16px/1.35 'Hind Vadodara',Arial,sans-serif;overflow:hidden}
+.dcs>div{padding:34px 40px;display:flex;flex-direction:column;gap:22px;min-width:0}.dcs>div+div{border-left:1px dashed #999}
+.dcs h1{margin:0;font-size:23.5px;line-height:1.2;font-weight:700;color:#161616;letter-spacing:0;white-space:nowrap}.dcs .ad{font-size:14px}.dcs .dr{display:flex;justify-content:space-between;font-size:14.5px;border-bottom:2px solid #161616;padding-bottom:8px}.dcs .dr b{font-weight:700}
+.dcs h3{margin:0;text-align:center;font-size:20px;font-weight:700}.dcs p{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:end}.dcs p>span{font-size:15px;font-weight:500}.dcs p>b{font-size:18px;font-weight:600;border-bottom:1px solid #888;min-height:28px;overflow-wrap:anywhere;white-space:pre-line}
+.dcs .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.dcs table{border-collapse:collapse;width:100%}.dcs td{border:1.3px solid #161616;padding:6px 10px;font-size:15px;width:50%}.dcs td b{display:block;font-size:18px;font-weight:700}.dcs .sg{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:40px;font-size:14.5px}.dcs .sg i{display:flex;height:112px;align-items:flex-end;justify-content:center}.dcs .sg img{max-width:100%;max-height:112px;object-fit:contain}.dcs .sg span{display:block;border-top:1.3px solid #161616;padding-top:5px}#card .mk{border:1.6px solid var(--g);border-radius:8px;padding:12px 14px;margin-top:16px;display:grid;gap:10px}#card .mk .row1{display:flex;gap:10px;align-items:end;flex-wrap:wrap}#card .mk input[type=password]{width:190px}#card .mk input[type=checkbox]{display:inline;width:24px;height:24px;min-height:0;vertical-align:-6px;margin:0 8px 0 0}#card .mk b{color:var(--g)}#card .mk .b2{min-height:44px;font-size:16px}#card .mk details{border-top:1px solid var(--line)}
 
 
 .pp .h{margin:0;display:flex;align-items:center;gap:10px;font-size:18px;font-weight:700;line-height:25px;color:#14503c}
@@ -78,9 +85,10 @@ details{border-top:1px solid var(--line);padding-top:10px}summary{color:var(--g)
   <h1>છાપો · Print the filled form</h1>
   <p>WhatsApp માં આવેલો આખો મેસેજ અહીં પેસ્ટ કરો.<br>Paste the whole WhatsApp message here.</p>
   <textarea id="msg" aria-label="WhatsApp message"></textarea>
-  <div class="row"><button class="b1" id="show">ફોર્મ બતાવો · Show form</button><button class="b2" id="print" hidden>છાપો · Print</button><button class="b2" id="wipe">સાફ કરો · Clear</button></div>
+  <div class="row"><button class="b1" id="show">ફોર્મ બતાવો · Show form</button><button class="b2" id="print" hidden>છાપો · Print</button><button class="b2" id="dc">ડિસ્ચાર્જ કાર્ડ · Discharge card</button><button class="b2" id="wipe">સાફ કરો · Clear</button></div>
   <p id="omsg" class="say bad" role="status" style="text-align:left"></p>
 </div>
+<div id="card" hidden></div>
 <div id="paper" hidden></div>
 <template id="p1"><div style="width: 794px; height: 1123px; box-sizing: border-box; padding: 40px 44px 40px; display: flex; flex-direction: column; justify-content: space-between; background: #ffffff; color: #161616; font-family: 'Hind Vadodara', sans-serif">
 <header style="display: flex; justify-content: space-between; align-items: flex-end; gap: 26px; border-bottom: 2.5px solid #14503c; padding-bottom: 9px">
@@ -264,7 +272,7 @@ var Core = (function () {
   var C = { 'ક': 'K', 'ખ': 'KH', 'ગ': 'G', 'ઘ': 'GH', 'ઙ': 'N', 'ચ': 'CH', 'છ': 'CHH', 'જ': 'J', 'ઝ': 'Z', 'ઞ': 'N', 'ટ': 'T', 'ઠ': 'TH', 'ડ': 'D', 'ઢ': 'DH', 'ણ': 'N', 'ત': 'T', 'થ': 'TH', 'દ': 'D', 'ધ': 'DH', 'ન': 'N', 'પ': 'P', 'ફ': 'F', 'બ': 'B', 'ભ': 'BH', 'મ': 'M', 'ય': 'Y', 'ર': 'R', 'લ': 'L', 'વ': 'V', 'શ': 'SH', 'ષ': 'SH', 'સ': 'S', 'હ': 'H', 'ળ': 'L' };
   var V = { 'અ': 'A', 'આ': 'A', 'ઇ': 'I', 'ઈ': 'I', 'ઉ': 'U', 'ઊ': 'U', 'ઋ': 'RU', 'એ': 'E', 'ઐ': 'AI', 'ઍ': 'E', 'ઓ': 'O', 'ઔ': 'AU', 'ઑ': 'O' };
   var M = { 'ા': 'A', 'િ': 'I', 'ી': 'I', 'ુ': 'U', 'ૂ': 'U', 'ૃ': 'RI', 'ે': 'E', 'ૈ': 'AI', 'ૅ': 'E', 'ો': 'O', 'ૌ': 'AU', 'ૉ': 'O' };
-  var WORDS = { 'સોસાયટી': 'SOCIETY', 'સોસાઈટી': 'SOCIETY', 'કાઉન્ટી': 'COUNTY', 'એપાર્ટમેન્ટ': 'APARTMENT', 'એપાર્ટમેન્ટ્સ': 'APARTMENTS', 'ફ્લેટ': 'FLAT', 'ફ્લેટ્સ': 'FLATS', 'રોડ': 'ROAD', 'નગર': 'NAGAR', 'પાર્ક': 'PARK', 'ટાવર': 'TOWER', 'ટાવર્સ': 'TOWERS', 'રેસીડેન્સી': 'RESIDENCY', 'રેસિડેન્સી': 'RESIDENCY', 'રેસિડેન્સીસ': 'RESIDENCES', 'હાઇટ્સ': 'HEIGHTS', 'હાઈટ્સ': 'HEIGHTS', 'બંગ્લોઝ': 'BUNGALOWS', 'બંગલોઝ': 'BUNGALOWS', 'કોમ્પ્લેક્સ': 'COMPLEX', 'સ્ટેશન': 'STATION', 'સ્કૂલ': 'SCHOOL', 'હોસ્પિટલ': 'HOSPITAL', 'સર્કલ': 'CIRCLE', 'કોલોની': 'COLONY', 'ડુપ્લેક્સ': 'DUPLEX', 'વિલા': 'VILLA', 'હાઉસિંગ': 'HOUSING', 'બોર્ડ': 'BOARD', 'પાસે': 'NEAR', 'નજીક': 'NEAR', 'સામે': 'OPP', 'પાછળ': 'BEHIND', 'મેઇન': 'MAIN', 'મેઈન': 'MAIN', 'સ્ટ્રીટ': 'STREET', 'મંદિર': 'MANDIR', 'ગાર્ડન': 'GARDEN', 'ગ્રીન': 'GREEN', 'સિટી': 'CITY', 'હાઉસ': 'HOUSE', 'બ્લોક': 'BLOCK', 'ફેઝ': 'PHASE', 'વડોદરા': 'VADODARA', 'સિંહ': 'SINH', 'એમ્પાયર': 'EMPIRE', 'પેરેડાઇઝ': 'PARADISE', 'પેરેડાઈઝ': 'PARADISE', 'હિલ': 'HILL', 'વ્યુ': 'VIEW', 'રોયલ': 'ROYAL', 'સ્કાય': 'SKY', 'હોમ્સ': 'HOMES', 'અટલાદરા': 'ATLADARA', 'સુભાનપુરા': 'SUBHANPURA', 'માંજલપુર': 'MANJALPUR', 'મકરપુરા': 'MAKARPURA', 'અલકાપુરી': 'ALKAPURI', 'દિવાળીપુરા': 'DIWALIPURA', 'ફતેગંજ': 'FATEGANJ', 'વાઘોડિયા': 'WAGHODIA', 'તાંદલજા': 'TANDALJA', 'તાંદળજા': 'TANDALJA', 'હરણી': 'HARNI', 'સમા': 'SAMA', 'છાણી': 'CHHANI', 'ભાયલી': 'BHAYLI', 'કારેલીબાગ': 'KARELIBAUG', 'વાસણા': 'VASNA', 'અકોટા': 'AKOTA', 'સાવલી': 'SAVLI', 'કરજણ': 'KARJAN', 'ડભોઈ': 'DABHOI', 'ન્યૂ': 'NEW', 'ન્યુ': 'NEW', 'ઓલ્ડ': 'OLD', 'ગુજરાત': 'GUJARAT', 'રાજસ્થાન': 'RAJASTHAN', 'મહારાષ્ટ્ર': 'MAHARASHTRA', 'મધ્યપ્રદેશ': 'MADHYA PRADESH', 'અમદાવાદ': 'AHMEDABAD', 'મહેસાણા': 'MAHESANA', 'છોટાઉદેપુર': 'CHHOTAUDEPUR', 'પ્રજાપતિ': 'PRAJAPATI', 'ગણપતિ': 'GANPATI', 'શ્રી': 'SHREE', 'ગોત્રી': 'GOTRI', 'એ': 'A', 'બી': 'B', 'સી': 'C', 'ડી': 'D' };
+  var WORDS = { 'સોસાયટી': 'SOCIETY', 'સોસાઈટી': 'SOCIETY', 'કાઉન્ટી': 'COUNTY', 'એપાર્ટમેન્ટ': 'APARTMENT', 'એપાર્ટમેન્ટ્સ': 'APARTMENTS', 'ફ્લેટ': 'FLAT', 'ફ્લેટ્સ': 'FLATS', 'રોડ': 'ROAD', 'નગર': 'NAGAR', 'નંબર': 'NO', 'પાર્ક': 'PARK', 'ટાવર': 'TOWER', 'ટાવર્સ': 'TOWERS', 'રેસીડેન્સી': 'RESIDENCY', 'રેસિડેન્સી': 'RESIDENCY', 'રેસિડેન્સીસ': 'RESIDENCES', 'હાઇટ્સ': 'HEIGHTS', 'હાઈટ્સ': 'HEIGHTS', 'બંગ્લોઝ': 'BUNGALOWS', 'બંગલોઝ': 'BUNGALOWS', 'કોમ્પ્લેક્સ': 'COMPLEX', 'સ્ટેશન': 'STATION', 'સ્કૂલ': 'SCHOOL', 'હોસ્પિટલ': 'HOSPITAL', 'સર્કલ': 'CIRCLE', 'કોલોની': 'COLONY', 'ડુપ્લેક્સ': 'DUPLEX', 'વિલા': 'VILLA', 'હાઉસિંગ': 'HOUSING', 'બોર્ડ': 'BOARD', 'પાસે': 'NEAR', 'નજીક': 'NEAR', 'સામે': 'OPP', 'પાછળ': 'BEHIND', 'મેઇન': 'MAIN', 'મેઈન': 'MAIN', 'સ્ટ્રીટ': 'STREET', 'મંદિર': 'MANDIR', 'ગાર્ડન': 'GARDEN', 'ગ્રીન': 'GREEN', 'સિટી': 'CITY', 'હાઉસ': 'HOUSE', 'બ્લોક': 'BLOCK', 'ફેઝ': 'PHASE', 'વડોદરા': 'VADODARA', 'સિંહ': 'SINH', 'એમ્પાયર': 'EMPIRE', 'પેરેડાઇઝ': 'PARADISE', 'પેરેડાઈઝ': 'PARADISE', 'હિલ': 'HILL', 'વ્યુ': 'VIEW', 'રોયલ': 'ROYAL', 'સ્કાય': 'SKY', 'હોમ્સ': 'HOMES', 'અટલાદરા': 'ATLADARA', 'સુભાનપુરા': 'SUBHANPURA', 'માંજલપુર': 'MANJALPUR', 'મકરપુરા': 'MAKARPURA', 'અલકાપુરી': 'ALKAPURI', 'દિવાળીપુરા': 'DIWALIPURA', 'ફતેગંજ': 'FATEGANJ', 'વાઘોડિયા': 'WAGHODIA', 'તાંદલજા': 'TANDALJA', 'તાંદળજા': 'TANDALJA', 'હરણી': 'HARNI', 'સમા': 'SAMA', 'છાણી': 'CHHANI', 'ભાયલી': 'BHAYLI', 'કારેલીબાગ': 'KARELIBAUG', 'વાસણા': 'VASNA', 'અકોટા': 'AKOTA', 'સાવલી': 'SAVLI', 'કરજણ': 'KARJAN', 'ડભોઈ': 'DABHOI', 'ન્યૂ': 'NEW', 'ન્યુ': 'NEW', 'ઓલ્ડ': 'OLD', 'ગુજરાત': 'GUJARAT', 'રાજસ્થાન': 'RAJASTHAN', 'મહારાષ્ટ્ર': 'MAHARASHTRA', 'મધ્યપ્રદેશ': 'MADHYA PRADESH', 'અમદાવાદ': 'AHMEDABAD', 'મહેસાણા': 'MAHESANA', 'છોટાઉદેપુર': 'CHHOTAUDEPUR', 'પ્રજાપતિ': 'PRAJAPATI', 'ગણપતિ': 'GANPATI', 'શ્રી': 'SHREE', 'ગોત્રી': 'GOTRI', 'એ': 'A', 'બી': 'B', 'સી': 'C', 'ડી': 'D' };
 
   function word(w) {
     w = w.replace(/[\u200c\u200d]/g, '');
@@ -538,7 +546,7 @@ var Core = (function () {
     ['10 Mother lives', 'res'], ['10 Type', 'rtype'], ['10 Place', 'rtown', 'both'], ['10 Taluka', 'rsub', 'both'], ['10 District', 'rdist', 'both'], ['10 State', 'rstate', 'both'],
     ['12 Father education', 'fed'], ['13 Mother education', 'med'], ['11 Father religion', 'fre'], ['11 Mother religion', 'mre'], ['14 Father occupation', 'foc'], ['15 Mother occupation', 'moc'],
     ['16 Age at marriage', 'agemar'], ['17 Age now', 'agenow'], ['18 Children born alive', 'kids'],
-    ['1 Birth date', 'dob'], ['1 Time', 'time'], ['21 Weight', 'wt'], ['22 Weeks', 'wk'], ['2 Sex', 'sex'], ['20 Delivery', 'del'], ['Indoor no', 'indoor']];
+    ['Admitted', 'doa'], ['Discharged', 'dod'], ['1 Birth date', 'dob'], ['1 Time', 'time'], ['21 Weight', 'wt'], ['22 Weeks', 'wk'], ['2 Sex', 'sex'], ['20 Delivery', 'del'], ['Indoor no', 'indoor']];
   var HEAD = 'BIRTH FORM, SPOKEN DRAFT';
   function message(v) {
     var o = ['*' + HEAD + '*', 'બોલીને ભરેલું ફોર્મ'];
@@ -588,33 +596,59 @@ var Core = (function () {
     }
     return o.join(' ');
   }
+  /* one number word -> its value, however the phone spells it: અઠ્ઠાવીસ, અઠાવીસ, અઠયાવિસ, ટ્વેન્ટી, twenty */
+  function bones(w) { return w.toLowerCase().replace(/[\u200c\u200d,.]/g, '').replace(/્ય/g, '').replace(/ઠય/g, 'ઠ').replace(/્/g, '').replace(/ી/g, 'િ').replace(/ૂ/g, 'ુ').replace(/[ઈય]/g, 'ઇ').replace(/ઊ/g, 'ઉ').replace(/ૉ/g, 'ો').replace(/ઑ/g, 'ઓ').replace(/ૅ/g, 'ે').replace(/ઍ/g, 'એ').replace(/ં/g, 'ન').replace(/મન/g, 'ન').replace(/શ/g, 'સ').replace(/ઝ/g, 'જ').replace(/(.)\1+/g, '$1'); }
+  var NB = null, SPOKEN = 'ઝીરો,ઝિરો=0|વન=1|ટુ,ટૂ=2|થ્રી=3|ફોર=4|ફાઇવ,ફાઈવ=5|સિક્સ=6|સેવન=7|એઇટ,એટ,એઈટ=8|નાઇન,નાઈન=9|ટેન=10|ઇલેવન,ઈલેવન=11|ટ્વેલ્વ=12|થર્ટીન=13|ફોર્ટીન,ફોરટીન=14|ફિફ્ટીન=15|સિક્સ્ટીન,સિક્સટીન=16|સેવન્ટીન,સેવનટીન=17|એઇટીન,એટીન=18|નાઇન્ટીન,નાઇનટીન=19|ટ્વેન્ટી,ટ્વેંટી,ટવેન્ટી=20|થર્ટી,થર્ટિ=30|ફોર્ટી,ફોરટી=40|ફિફ્ટી,ફિફટી=50|સિક્સ્ટી,સિક્સટી=60|સેવન્ટી,સેવનટી=70|એઇટી,એટી=80|નાઇન્ટી,નાઇનટી=90|અઠાવીસ,અઠ્યાવીસ=28|અઠાવન=58|અઠાણું=98|ઓગણીસ,ઓગણિસ=19|એંસી|નેવુ=90';
+  function value(w) {
+    w = String(w === undefined ? '' : w).toLowerCase().replace(/[,.]$/, '');
+    if (!w) return null; if (/^\d+$/.test(w)) return w;
+    if (/(first|second|third|(fif|six|seven|eigh|nin|ten|four|twelf|teen|tie)th)$/.test(w)) return null;
+    if (w in N) return N[w];
+    if (!/[\u0A80-\u0AFF]/.test(w)) return null;
+    if (!NB) { NB = {}; Object.keys(N).forEach(function (k) { if (/[\u0A80-\u0AFF]/.test(k)) NB[bones(k)] = N[k]; }); SPOKEN.split('|').forEach(function (p) { var a = p.split('='); a[0].split(',').forEach(function (g) { if (!(bones(g) in NB)) NB[bones(g)] = +a[1]; }); }); }
+    var b = bones(w); return b.length > 1 && b in NB ? NB[b] : null;
+  }
+  function tens(w, x) { return typeof x === 'number' && x >= 20 && x % 10 === 0 && (/^[a-z]/i.test(w) || /ટી$|ટિ$/.test(w)); }
   /* spoken numbers from word i on: "four hundred two", "ચારસો બે", "twenty eight", "zero eight" -> figures */
   function figures(t, i) {
     var o = '', last = null, ten = false, hun = false, start = i;
-    var val = function (w) { if (w === undefined) return null; w = w.toLowerCase(); if (/^\d+$/.test(w)) return w; return w in N && !/(first|second|third|(fif|six|seven|eigh|nin|ten|four|twelf|teen|tie)th)$/.test(w) ? N[w] : null; };
+    var val = value;
     for (; i < t.length; i++) {
       var w = t[i].toLowerCase(), h = w.match(/^(.+)સો$/), x;
       if (w === 'બસો' || w === 'બસ્સો' || h && h[1] in N) { if (last !== null) break; o = String((h && h[1] in N ? N[h[1]] : 2) * 100); last = 100; hun = true; ten = false; continue; }
-      if (/^(સો|hundred)$/.test(w) && last !== null && last > 0 && last < 10 && o.length === 1) { o = String(last * 100); last = 100; hun = true; continue; }
+      if (/^(સો|hundred|હંડ્રેડ|હન્ડ્રેડ)$/.test(w) && last !== null && last > 0 && last < 10 && o.length === 1) { o = String(last * 100); last = 100; hun = true; continue; }
       if (w === 'and' && hun && val(t[i + 1]) !== null) continue;
       x = val(t[i]); if (x === null) break;
       if (hun && +x < 100 && last === 100) { o = String(+o + +x); }
       else if (ten && typeof x === 'number' && x > 0 && x < 10) { o = String(+o + x); last = x; ten = false; continue; }
       else o += x;
-      ten = typeof x === 'number' && x >= 20 && x % 10 === 0 && /^[a-z]/.test(w); last = +x; if (last === 100) last = 101;
+      ten = tens(w, x); last = +x; if (last === 100) last = 101;
     }
     return i > start && o ? { s: o, i: i } : null;
   }
   /* "બી અઠ્ઠાવીસ", "B 28", "b twenty eight", "બી-૨૮" -> B-28, the rest of the words as they were */
-  var LET = {}; ('એ=A|બી,બિ=B|સી,સિ=C|ડી,ડિ=D|ઈ,ઇ=E|એફ=F|જી=G|એચ=H|આઈ,આઇ=I|જે=J|કે=K|એલ=L|એમ=M|એન=N|ઓ=O|પી,પિ=P|ક્યુ,ક્યૂ=Q|આર=R|એસ=S|ટી,ટિ=T|યુ,યૂ=U|વી,વિ=V|ડબલ્યુ,ડબલ્યૂ=W|એક્સ=X|વાય=Y|ઝેડ=Z').split('|').forEach(function (p) { var a = p.split('='); a[0].split(',').forEach(function (g) { LET[g] = a[1]; }); });
+  var LET = {}; ('એ=A|બી,બિ,ભી,bee,be=B|સી,સિ,see,sea=C|ડી,ડિ,dee=D|ઈ,ઇ=E|એફ=F|જી=G|એચ=H|આઈ,આઇ=I|જે=J|કે=K|એલ=L|એમ=M|એન=N|ઓ=O|પી,પિ=P|ક્યુ,ક્યૂ=Q|આર=R|એસ=S|ટી,ટિ=T|યુ,યૂ=U|વી,વિ=V|ડબલ્યુ,ડબલ્યૂ=W|એક્સ=X|વાય=Y|ઝેડ=Z').split('|').forEach(function (p) { var a = p.split('='); a[0].split(',').forEach(function (g) { LET[g] = a[1]; }); });
   function unit(s) {
-    var t = tidy(latin(s)).replace(/\s*([\-\/])\s*/g, '$1').split(' ').filter(Boolean), o = [], i, r;
-    t = t.reduce(function (a, w) { var m = w.match(/^([^\-\/]+)([\-\/])([^\-\/]+)$/), l = m && (LET[m[1]] || (/^[a-z]$/i.test(m[1]) ? m[1].toUpperCase() : '')); if (l && m[2] === '/') a.push(l + '/' + (figures([m[3]], 0) || { s: LET[m[3]] || m[3] }).s); else if (l && figures([m[3].replace(/,$/, '')], 0)) a.push(l, m[3]); else a.push(w); return a; }, []);
+    var t = tidy(latin(s).replace(/^\s*(ઘર|મકાન|હાઉસ|house)\s+(નંબર|નં|number|no)\.?\s+(?=\S)/i, '').replace(/\s+,\s*/g, ', ').replace(/[\u2010-\u2015\u2212]/g, '-').replace(/(^|\s)(ડેશ|ડૅશ|હાઇફન|હાઈફન|હાયફન|dash|hyphen|minus)(?=\s|$)/gi, ' - ').replace(/(^|\s)(સ્લેશ|સ્લૅશ|ઓબ્લિક|બટા|slash|oblique)(?=\s|$)/gi, ' / ').replace(/\.(?=\s|$)/g, ' ')).replace(/\s*([\-\/])\s*/g, '$1').split(' ').filter(Boolean), o = [], i, r;
+    /* pull apart what the phone wrote together: B28, બી૨૮, બીઅઠ્ઠાવીસ, ટ્વેન્ટીએઇટ, twenty-eight */
+    t = t.reduce(function (a, w) {
+      var m = w.match(/^([^\d\-\/,]{1,4})(\d+,?)$/), k;
+      if (m && (LET[m[1].toLowerCase()] || /^[a-z]$/i.test(m[1]))) { a.push(m[1], m[2]); return a; }
+      if (/^[a-z]+-[a-z]+$/i.test(w) && value(w.split('-')[0]) !== null && value(w.split('-')[1]) !== null) return a.concat(w.split('-'));
+      if (/^[\u0A80-\u0AFF]+$/.test(w) && value(w) === null) {
+        for (k = 1; k < Math.min(5, w.length - 2); k++) if (LET[w.slice(0, k)] && !/^[\u0ABC-\u0ACD\u0A82]/.test(w.slice(k)) && value(w.slice(k)) !== null) { a.push(w.slice(0, k), w.slice(k)); return a; }
+        for (k = 3; k < w.length - 1; k++) if (!/^[\u0ABC-\u0ACD\u0A82]/.test(w.slice(k)) && tens(w.slice(0, k), value(w.slice(0, k))) && value(w.slice(k)) > 0 && value(w.slice(k)) < 10) { a.push(w.slice(0, k), w.slice(k)); return a; }
+      }
+      a.push(w); return a;
+    }, []);
+    /* "B number 28", "house number B 28", "B 28 number" */
+    t = t.filter(function (w, n) { return !(/^(number|no|નંબર|નં)$/i.test(w) && (n === 0 || value(t[n - 1]) !== null && n === t.length - 1 || LET[t[n - 1].toLowerCase()] || /^[a-z]$/i.test(t[n - 1]))); });
+    t = t.reduce(function (a, w) { var m = w.match(/^([^\-\/]+)([\-\/])([^\-\/]+)$/), l = m && (LET[m[1].toLowerCase()] || (/^[a-z]$/i.test(m[1]) ? m[1].toUpperCase() : '')); if (l && m[2] === '/') a.push(l + '/' + (figures([m[3]], 0) || { s: LET[m[3]] || m[3] }).s); else if (l && figures([m[3].replace(/,$/, '')], 0)) a.push(l, m[3]); else a.push(w); return a; }, []);
     for (i = 0; i < t.length;) {
-      var w = t[i], l = LET[w] || (/^[a-z]$/i.test(w) ? w.toUpperCase() : ''), tail = '';
+      var w = t[i], l = LET[w.toLowerCase()] || (/^[a-z]$/i.test(w) ? w.toUpperCase() : ''), tail = '';
       var label = /^(flat|plot|no|number|house|block|bungalow|ફ્લેટ|પ્લોટ|નંબર|બ્લોક|મકાન|બંગલો)$/i.test(w), next = t.slice(i + 1).map(function (x) { return x.replace(/,$/, ''); });
       if ((l || label) && !(/^રસ્તા|^rasta/i.test(t[i + 2] || '')) && (r = figures(next, 0))) { if (/,$/.test(t[i + r.i])) tail = ','; if (l) o.push(l + '-' + r.s + tail); else o.push(w, r.s + tail); i += 1 + r.i; continue; }
-      if (i === 0 && t.length > 1 && !/^\d+$/.test(w) && (r = figures(t, 0)) && +r.s > 10) { o.push(r.s); i = r.i; continue; }
+      if (i === 0 && t.length > 1 && !/^\d+$/.test(w) && (w.toLowerCase() in N || t.length > 1 && LET[(t[0] || '')]) && (r = figures(t, 0)) && +r.s > 10) { o.push(r.s); i = r.i; continue; }
       o.push(w); i++;
     }
     return o.join(' ');
@@ -678,9 +712,11 @@ var Q = [].concat(person('f', 'પિતા', 'Father', 4), person('m', 'મા�
     { k: 'fre', p: 3, n: 11, q: 'પિતાનો ધર્મ', en: "Father's religion", t: 'opt', list: REL, s: 'Father religion' }, { k: 'mre', p: 3, n: 11, q: 'માતાનો ધર્મ', en: "Mother's religion", t: 'opt', list: REL, s: 'Mother religion' },
     { k: 'foc', p: 3, n: 14, q: 'પિતા શું કામ કરે છે?', en: "Father's occupation", t: 'opt', list: OCC, s: 'Father work' }, { k: 'moc', p: 3, n: 15, q: 'માતા શું કામ કરે છે?', en: "Mother's occupation", t: 'opt', list: OCC, s: 'Mother work' },
     { k: 'agemar', p: 3, n: 16, q: 'લગ્ન વખતે માતાની ઉંમર', en: "Mother's age at first marriage", t: 'num', lo: 10, hi: 50, s: 'Age at marriage' }, { k: 'agenow', p: 3, n: 17, q: 'આ જન્મ વખતે માતાની ઉંમર', en: "Mother's age at this birth", t: 'num', lo: 14, hi: 55, s: 'Age now' }, { k: 'kids', p: 3, n: 18, q: 'આ બાળક સાથે કુલ કેટલાં બાળકો જીવિત જન્મ્યાં?', en: 'Children born alive, with this child', t: 'num', lo: 1, hi: 15, s: 'Children' },
+    { k: 'doa', p: 4, n: 0, q: 'દાખલ થયાની તારીખ', en: 'Date of admission', eg: 'જેમ કે: દસ જાન્યુઆરી', t: 'date', s: 'Admitted', dc: 1, opt: 1 }, { k: 'dod', p: 4, n: 0, q: 'રજા આપ્યાની તારીખ', en: 'Date of discharge', eg: 'જેમ કે: દસ જાન્યુઆરી', t: 'date', s: 'Discharged', dc: 1, opt: 1 },
     { k: 'dob', p: 4, n: 1, q: 'જન્મ તારીખ', en: 'Birth date', eg: 'જેમ કે: દસ જાન્યુઆરી', t: 'date', s: 'Birth date', dc: 1 }, { k: 'time', p: 4, n: 1, q: 'જન્મનો સમય', en: 'Birth time', eg: 'જેમ કે: સવારે નવ ને પાંત્રીસ', t: 'time', s: 'Time', dc: 1 }, { k: 'wt', p: 4, n: 21, q: 'બાળકનું વજન', en: 'Birth weight', eg: 'જેમ કે: બે કિલો આઠસો પચાસ ગ્રામ', t: 'weight', s: 'Weight, kg', dc: 1 }, { k: 'wk', p: 4, n: 22, q: 'કેટલા અઠવાડિયાં?', en: 'Weeks of pregnancy', t: 'num', lo: 20, hi: 44, s: 'Weeks', dc: 1 },
     { k: 'sex', p: 4, n: 2, q: 'બાળક', en: 'Sex', t: 'opt', list: [o('Male', 'પુરુષ', 'Male', /પુરુષ|છોકરો|બાબો|દીકરો|બોય|(^|\s)મેલ|\bmale|boy|\bson\b/), o('Female', 'સ્ત્રી', 'Female', /સ્ત્રી|છોકરી|બેબી|દીકરી|ગર્લ|ફિમેલ|ફીમેલ|female|girl|daughter/), o('Transgender', 'ટ્રાન્સજેન્ડર', 'Transgender', /ટ્રાન્સ|trans/)], s: 'Sex', dc: 1 }, { k: 'del', p: 4, n: 20, q: 'ડિલિવરી કેવી રીતે થઈ?', en: 'Delivery', t: 'opt', list: [o('Normal', 'નોર્મલ', 'Normal', /નોર્મલ|normal/), o('Caesarean', 'સિઝેરિયન', 'Caesarean', /સિઝ|સીઝ|c.?section|caes|ces/), o('Forceps / Vacuum', 'Forceps / Vacuum', '', /ફોર્સેપ|ચીપિયો|વેક્યૂમ|વેક્યુમ|forcep|vacu/)], s: 'Delivery', dc: 1 }, { k: 'indoor', p: 4, n: '', q: 'ઇન્ડોર નંબર', en: 'Indoor number', t: 'plain', s: 'Indoor no.', opt: 1, dc: 1 }]);
-var GU = { 'Father': 'પિતા', 'Father mobile': 'પિતાનો મોબાઇલ', 'Mother': 'માતા', 'Mother mobile': 'માતાનો મોબાઇલ', 'Child named?': 'બાળકનું નામ નક્કી?', 'Child': 'બાળક', 'Where': 'ક્યાં', 'Village / town': 'ગામ / શહેર', 'Taluka': 'તાલુકો', 'Taluka name': 'તાલુકાનું નામ', 'District': 'જિલ્લો', 'State': 'રાજ્ય', 'Building': 'મકાન, સોસાયટી', 'Locality': 'વિસ્તાર, રોડ', 'House no.': 'ઘર નંબર', 'PIN': 'પિન', 'Ward': 'વોર્ડ', 'Same address?': 'કાયમી એ જ?', 'Mother lives': 'માતા ક્યાં રહે', 'Father education': 'પિતાનું ભણતર', 'Mother education': 'માતાનું ભણતર', 'Father religion': 'પિતાનો ધર્મ', 'Mother religion': 'માતાનો ધર્મ', 'Father work': 'પિતાનું કામ', 'Mother work': 'માતાનું કામ', 'Age at marriage': 'લગ્ન વખતે ઉંમર', 'Age now': 'હાલની ઉંમર', 'Children': 'જીવિત જન્મેલાં બાળકો', 'Birth date': 'જન્મ તારીખ', 'Time': 'સમય', 'Weight, kg': 'વજન, કિલો', 'Weeks': 'અઠવાડિયાં', 'Sex': 'જાતિ', 'Delivery': 'ડિલિવરી', 'Indoor no.': 'ઇન્ડોર નંબર' };
+var VER = '26 Dec 2026, 3';
+var GU = { 'Admitted': 'દાખલ', 'Discharged': 'રજા', 'Father': 'પિતા', 'Father mobile': 'પિતાનો મોબાઇલ', 'Mother': 'માતા', 'Mother mobile': 'માતાનો મોબાઇલ', 'Child named?': 'બાળકનું નામ નક્કી?', 'Child': 'બાળક', 'Where': 'ક્યાં', 'Village / town': 'ગામ / શહેર', 'Taluka': 'તાલુકો', 'Taluka name': 'તાલુકાનું નામ', 'District': 'જિલ્લો', 'State': 'રાજ્ય', 'Building': 'મકાન, સોસાયટી', 'Locality': 'વિસ્તાર, રોડ', 'House no.': 'ઘર નંબર', 'PIN': 'પિન', 'Ward': 'વોર્ડ', 'Same address?': 'કાયમી એ જ?', 'Mother lives': 'માતા ક્યાં રહે', 'Father education': 'પિતાનું ભણતર', 'Mother education': 'માતાનું ભણતર', 'Father religion': 'પિતાનો ધર્મ', 'Mother religion': 'માતાનો ધર્મ', 'Father work': 'પિતાનું કામ', 'Mother work': 'માતાનું કામ', 'Age at marriage': 'લગ્ન વખતે ઉંમર', 'Age now': 'હાલની ઉંમર', 'Children': 'જીવિત જન્મેલાં બાળકો', 'Birth date': 'જન્મ તારીખ', 'Time': 'સમય', 'Weight, kg': 'વજન, કિલો', 'Weeks': 'અઠવાડિયાં', 'Sex': 'જાતિ', 'Delivery': 'ડિલિવરી', 'Indoor no.': 'ઇન્ડોર નંબર' };
 var PG = ['નામ', 'સરનામું', 'પરિવાર', 'હોસ્પિટલ'], PGE = ['Names', 'Address', 'Family', 'Hospital'];
 var EGE = { 'ખબર ન હોય તો આગળ વધો': 'If you do not know, go next', 'છ આંકડા બોલો': 'Say six digits', 'દસ આંકડા બોલો': 'Say ten digits', 'જેમ કે: 12': 'For example: 12', 'જેમ કે: દસ જાન્યુઆરી': 'For example: tenth January', 'જેમ કે: બે કિલો આઠસો પચાસ ગ્રામ': 'For example: two kilo eight hundred fifty grams', 'જેમ કે: સવારે નવ ને પાંત્રીસ': 'For example: nine thirty five in the morning', 'નામ, વચ્ચેનું નામ, અટક': 'First, middle, surname' };
 var ALT = null;
@@ -843,7 +879,7 @@ function home() {
     (IPHONE ? '<p class="card">' + noIos() + '</p>' : '') + S('<ol class="steps"><li>બંને આધાર કાર્ડ અને ડિસ્ચાર્જ કાર્ડ સામે રાખો.</li><li>એક એક સવાલનો જવાબ બોલો.</li><li>છેલ્લે WhatsApp થી ઓફિસમાં મોકલો.</li></ol>', '<ol class="steps"><li>Keep both Aadhaar cards and the discharge card in front of you.</li><li>Speak each answer in English. The Gujarati is written for you.</li><li>At the end, send it to the office on WhatsApp.</li></ol>') +
     '<p class="card">' + S('આધાર નંબર અહીં ન બોલો. ઓફિસ કાર્ડ જોઈને લખશે.', 'Do not speak Aadhaar numbers. The office types them from the cards.') + '</p>' +
     '<details><summary>' + S('અવાજ અને માહિતીનું શું થાય છે?', 'What happens to the voice and the details?') + '</summary><p>' + S('અવાજને અક્ષરમાં ફેરવવાનું કામ ફોનનું બ્રાઉઝર (Google) કરે છે. આ પાનું કંઈ મોકલતું કે કાયમ સાચવતું નથી. ફોર્મ ફક્ત તમે WhatsApp માં Send દબાવો ત્યારે જાય છે.', 'The phone browser (Google) turns the voice into text. This page sends nothing itself and keeps nothing for good. The form goes only when you press Send in WhatsApp.') + '</p></details>' +
-    '<button class="link" data-a="office">' + S('ઓફિસ: ભરેલું ફોર્મ છાપો', 'Office: print the filled form') + '</button></main><div class="foot">' + (again ? '<button class="b2" data-a="new">' + S('નવું ફોર્મ', 'New form') + '</button>' : '') + '<button class="b1" data-a="' + (again ? 'review' : 'begin') + '">' + (again ? S('અધૂરું ફોર્મ ખોલો', 'Open unfinished form') : S('શરૂ કરો', 'Start')) + '</button></div>';
+    '<button class="link" data-a="office">' + S('ઓફિસ: ફોર્મ અને ડિસ્ચાર્જ કાર્ડ છાપો', 'Office: print the form and discharge card') + '</button><p style="margin:0;font-size:14px;color:#52635b">Version ' + VER + '</p></main><div class="foot">' + (again ? '<button class="b2" data-a="new">' + S('નવું ફોર્મ', 'New form') + '</button>' : '') + '<button class="b1" data-a="' + (again ? 'review' : 'begin') + '">' + (again ? S('અધૂરું ફોર્મ ખોલો', 'Open unfinished form') : S('શરૂ કરો', 'Start')) + '</button></div>';
 }
 function out() {
   /* what the office helper and the printed form need */
@@ -951,10 +987,111 @@ function draw(d) {
   var D = Core.parseDmy(d.dob); if (D) put(S[3].querySelector('[style*="width: 200px"]'), Core.dmy(new Date(D.getFullYear(), D.getMonth(), D.getDate() + 21)));
   [1, 2, 3].forEach(function (i) { put(S[i].querySelector('header span[style*="border-bottom"]'), [d.m1, d.m2, d.m3].filter(Boolean).join(' ')); });
 }
-G('show').onclick = function () { var d = Core.read(G('msg').value); G('omsg').textContent = d ? '' : 'આ બોલીને ભરેલા ફોર્મનો મેસેજ નથી. આખો મેસેજ પેસ્ટ કરો.'; G('print').hidden = !d; if (d) document.fonts.ready.then(function () { draw(d); }); else paper.hidden = true; };
+G('show').onclick = function () { var d = Core.read(G('msg').value); G('omsg').textContent = d ? '' : 'આ બોલીને ભરેલા ફોર્મનો મેસેજ નથી. આખો મેસેજ પેસ્ટ કરો.'; G('card').hidden = true; G('print').hidden = !d; if (d) document.fonts.ready.then(function () { draw(d); }); else paper.hidden = true; };
 G('print').onclick = function () { print(); };
-G('wipe').onclick = function () { G('msg').value = ''; paper.innerHTML = ''; paper.hidden = true; G('print').hidden = true; G('omsg').textContent = ''; };
-function route() { var f = location.hash === '#office'; G('office').hidden = !f; app.hidden = f; if (!f) paper.hidden = true; stop(); }
+/* ---------- discharge card in the hospital's own format, from the same details ---------- */
+var CF = [['Patient', [['name', 'Name'], ['age', 'Age'], ['add', 'Address', 'wide'], ['doa', 'Admitted (day month year)'], ['dod', 'Discharged (day month year)']]],
+  ['Birth', [['dob', 'Birth date'], ['time', 'Time'], ['sex', 'Sex', '', ['', 'Male', 'Female', 'Transgender']], ['wt', 'Weight, kg'], ['wk', 'Weeks'], ['del', 'Delivery', '', ['', 'Normal', 'Caesarean', 'Forceps / Vacuum']]]],
+  ['Doctor checks', [['pdx', 'Provisional diagnosis', 'wide'], ['fdx', 'Final diagnosis', 'wide'], ['comp', 'Complaints', 'wide'], ['mgmt', 'Management', 'wide', 1], ['rx', 'Rx, advice on discharge', 'wide', 1], ['fu', 'Follow-up', 'wide']]]];
+var cd = {}, signed = '', stampOn = true;
+/* Stamp and signature are never part of this page. They stay in this browser on this computer; the signature is locked with the doctor's PIN. */
+function mark(k, v) { try { if (v === null) localStorage.removeItem('mdv-' + k); else if (v !== undefined) localStorage.setItem('mdv-' + k, v); return localStorage.getItem('mdv-' + k) || ''; } catch (e) { return ''; } }
+function b64(a) { var o = '', u = new Uint8Array(a); for (var i = 0; i < u.length; i++) o += String.fromCharCode(u[i]); return btoa(o); }
+function raw(t) { return Uint8Array.from(atob(t), function (c) { return c.charCodeAt(0); }); }
+async function keyOf(pin, salt) { var k = await crypto.subtle.importKey('raw', new TextEncoder().encode(pin), 'PBKDF2', false, ['deriveKey']); return crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: salt, iterations: 400000 }, k, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']); }
+async function lock(text, pin) { var salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12)); return JSON.stringify({ s: b64(salt), i: b64(iv), d: b64(await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, await keyOf(pin, salt), new TextEncoder().encode(text))) }); }
+async function unlock(box, pin) { try { var o = JSON.parse(box); return new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: raw(o.i) }, await keyOf(pin, raw(o.s)), raw(o.d))); } catch (e) { return ''; } }
+/* photo on white paper -> ink only, paper removed, edges trimmed */
+async function ink(file) {
+  var im = await createImageBitmap(file), z = Math.min(1, 1100 / Math.max(im.width, im.height)), W = Math.round(im.width * z), H = Math.round(im.height * z), c = document.createElement('canvas'), x = c.getContext('2d');
+  c.width = W; c.height = H; x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.drawImage(im, 0, 0, W, H);
+  var P = x.getImageData(0, 0, W, H), D = P.data, B = 48, gw = Math.ceil(W / B) + 1, gh = Math.ceil(H / B) + 1, bg = new Float32Array(gw * gh), i, j, a, b, m, q;
+  for (j = 0; j < gh; j++) for (i = 0; i < gw; i++) { var L = []; for (b = Math.max(0, (j - 1) * B); b < Math.min(H, (j + 1) * B); b += 4) for (a = Math.max(0, (i - 1) * B); a < Math.min(W, (i + 1) * B); a += 4) { q = (b * W + a) * 4; L.push(Math.min(D[q], D[q + 1], D[q + 2])); } L.sort(function (u, w) { return u - w; }); bg[j * gw + i] = L.length ? L[Math.floor(L.length * 0.85)] : 255; }
+  var all = Array.from(bg).sort(function (u, w) { return u - w; }), mid = all[all.length >> 1], rows = new Uint16Array(H), cols = new Uint16Array(W);
+  for (b = 0; b < H; b++) for (a = 0; a < W; a++) {
+    var gx = a / B, gy = b / B, ix = gx | 0, iy = gy | 0, fx = gx - ix, fy = gy - iy, g = Math.max(mid * 0.72, (bg[iy * gw + ix] * (1 - fx) + bg[iy * gw + ix + 1] * fx) * (1 - fy) + (bg[(iy + 1) * gw + ix] * (1 - fx) + bg[(iy + 1) * gw + ix + 1] * fx) * fy);
+    q = (b * W + a) * 4; m = Math.min(D[q], D[q + 1], D[q + 2]) / g; var al = Math.max(0, Math.min(1, (0.86 - m) / 0.3));
+    for (j = 0; j < 3; j++) D[q + j] = Math.max(0, Math.min(255, D[q + j] / g * 235 - 20));
+    D[q + 3] = Math.round(al * 255); if (al > 0.4) { rows[b]++; cols[a]++; }
+  }
+  var f = function (t, n) { var s = 0, e = t.length - 1; while (s < e && t[s] < n) s++; while (e > s && t[e] < n) e--; return [s, e]; }, ry = f(rows, 3), cx = f(cols, 3), w = cx[1] - cx[0] + 1, h = ry[1] - ry[0] + 1;
+  if (w < 40 || h < 15) return '';
+  x.putImageData(P, 0, 0); var o = document.createElement('canvas'), k = Math.min(1, 700 / w); o.width = Math.round(w * k); o.height = Math.round(h * k); o.getContext('2d').drawImage(c, cx[0], ry[0], w, h, 0, 0, o.width, o.height); return o.toDataURL('image/png');
+}
+function unsign(why) { if (!signed) return; signed = ''; marks(); if (why) G('mmsg').textContent = why; }
+function marks() {
+  var st = mark('stamp'), sg = mark('sign');
+  G('marks').innerHTML = '<b>Stamp and signature</b>' + (st ? '<label><input type="checkbox" id="mst"' + (stampOn ? ' checked' : '') + '>Print the stamp</label>' : '') +
+    (sg ? (signed ? '<div class="row1"><span>Signed. Any change to the card removes the signature.</span><button class="b2" id="muns">Remove signature</button></div>' : '<div class="row1"><label>Doctor\'s PIN, after checking this card<input type="password" id="mpin" autocomplete="off"></label><button class="b2" id="msign">Add my signature</button></div>') : '') +
+    (st || sg ? '' : '<span>Not set up on this computer. The card prints with blank space to sign and stamp by hand.</span>') + '<span id="mmsg" class="say bad" role="status" style="text-align:left"></span>' +
+    '<details><summary>Set up, once on this computer</summary><div class="g" style="margin:8px 0"><label>Photo of the stamp on white paper<input type="file" accept="image/*" id="fst"></label><label>Photo of the signature on white paper<input type="file" accept="image/*" id="fsg"></label><label>Doctor\'s PIN, 6 or more<input type="password" id="np1" autocomplete="new-password"></label><label>Same PIN again<input type="password" id="np2" autocomplete="new-password"></label></div><button class="b2" id="msave">Save on this computer only</button> <button class="link" id="mdel">Delete both</button></details>';
+}
+function cardForm() {
+  G('card').innerHTML = CF.map(function (s) { return '<h2>' + s[0] + '</h2>' + (s[0] === 'Doctor checks' ? '<p style="margin:0 0 8px">Filled by itself. Correct what is different for this patient.</p>' : '') + '<div class="g">' + s[1].map(function (f) { var v0 = esc(cd[f[0]] || ''), a = 'data-c="' + f[0] + '"'; return '<label class="' + (f[2] || '') + '">' + f[1] + (f[3] === 1 ? '<textarea rows="2" ' + a + '>' + v0 + '</textarea>' : f[3] ? '<select ' + a + '>' + f[3].map(function (o) { return '<option' + (o === (cd[f[0]] || '') ? ' selected' : '') + '>' + o + '</option>'; }).join('') + '</select>' : '<input ' + a + ' value="' + v0 + '" autocomplete="off">') + '</label>'; }).join('') + '</div>'; }).join('') + '<div class="alt" style="justify-content:flex-start;margin-top:10px"><span>Reason:</span>' + WHY.map(function (w) { return '<button type="button" data-why="' + w + '">' + w + '</button>'; }).join('') + '</div><button type="button" class="link" id="keepu">Keep complaints, Rx and follow-up as my usual text for this delivery</button><p id="umsg" role="status" style="margin:0"></p><p id="cmsg" class="say bad" role="status" style="text-align:left"></p><div class="mk" id="marks"></div><button class="b1" id="cprint">Print discharge card</button>';
+  marks();
+}
+function cardCheck() {
+  var A = Core.parseDmy(cd.doa), D = Core.parseDmy(cd.dod), B = Core.parseDmy(cd.dob), e = [];
+  if (!cd.name) e.push('Name is blank'); if (!B) e.push('Birth date is blank'); if (!cd.time) e.push('Time is blank'); if (!cd.sex) e.push('Sex is blank'); if (!cd.wt) e.push('Weight is blank');
+  if (A && B && B < A) e.push('Birth date is before admission'); if (D && B && D < B) e.push('Discharge is before the birth'); if (A && D && D < A) e.push('Discharge is before admission');
+  return e;
+}
+function cardDraw() {
+  var L = function (t, k) { return '<p><span>' + t + '</span><b>' + esc(cd[k] || '') + '</b></p>'; }, T = function (t, x) { return '<td>' + t + '<b>' + (esc(x || '') || '&nbsp;') + '</b></td>'; };
+  paper.hidden = false;
+  paper.innerHTML = '<section class="dcs"><div><div style="text-align:right;font-size:14px">Ph.: 97373 12255</div><div><h1>MADHUVAN MATERNITY AND EYE HOSPITAL</h1><div class="ad">Kailash Apartment, Opp. Hari Nagar Water Tank, Gotri Road, VADODARA-390021.</div></div><div class="dr"><span><b>DR. SANGEETA R. PARIKH</b><br>M.S. (OPHTHALMOLOGY)</span><span style="text-align:right"><b>DR. RAJESH PARIKH</b><br>M.S. (OB/GYN)</span></div><h3>DISCHARGE CARD</h3>' +
+    L('Name :', 'name') + L('Age :', 'age') + L('Add. :', 'add') + '<div class="two">' + L('D.O.A. :', 'doa') + L('D.O.D. :', 'dod') + '</div>' + L('Provisional Diagnosis :', 'pdx') + L('Final Diagnosis :', 'fdx') + L('Complaints :', 'comp') + '</div>' +
+    '<div><b style="font-size:16px">Birth details :</b><table><tr>' + T('Date of birth', cd.dob) + T('Time', cd.time) + '</tr><tr>' + T('Sex', cd.sex) + T('Birth weight', cd.wt ? cd.wt + ' kg' : '') + '</tr><tr>' + T('Delivery', cd.del) + T('Weeks of pregnancy', cd.wk) + '</tr></table>' +
+    L('Management :', 'mgmt') + '<p><span>Lab. Investigations :</span><b>Given on a separate sheet</b></p>' + L('Rx adv. on Discharge :', 'rx') + L('Follow-up :', 'fu') + '<div class="sg"><div><i>' + (stampOn && mark('stamp') ? '<img alt="Hospital stamp" src="' + mark('stamp') + '">' : '') + '</i><span>Hospital stamp</span></div><div><i>' + (signed ? '<img alt="Signature" src="' + signed + '">' : '') + '</i><span>Doctor\'s signature</span></div></div></div></section>';
+}
+/* what the card can say by itself, in the words the hospital uses: LSCS, 6 weeks */
+var AUTO = ['pdx', 'fdx', 'mgmt', 'comp', 'rx', 'fu'], own = {}, WHY = ['Previous CS', 'CPD', 'Fetal distress', 'Breech', 'PIH'];
+function usual() { try { return JSON.parse(mark('usual') || '{}'); } catch (e) { return {}; } }
+function auto() {
+  var how = { Normal: 'Normal vaginal delivery', Caesarean: 'LSCS', 'Forceps / Vacuum': 'Forceps / vacuum delivery' }[cd.del] || '', u = usual()[cd.del] || {};
+  var a = { pdx: cd.wk ? 'Pregnancy, ' + cd.wk + ' weeks' : '', fdx: how, mgmt: how && cd.dob ? how + ' on ' + cd.dob : how, comp: u.comp || '', rx: u.rx || '', fu: u.fu || '6 weeks' };
+  AUTO.forEach(function (k) { if (own[k]) return; cd[k] = a[k]; var e = G('card').querySelector('[data-c="' + k + '"]'); if (e) e.value = a[k]; });
+}
+G('dc').onclick = function () {
+  var d = Core.read(G('msg').value);
+  if (!d) { G('omsg').textContent = 'પહેલાં WhatsApp નો આખો મેસેજ પેસ્ટ કરો. First paste the whole WhatsApp message.'; return; }
+  var bits = [d.ahouse, d.abldg, d.aloc, d.atown].filter(function (x, n, z) { return x && z.indexOf(x) === n; });
+  cd = { name: [d.m1, d.m2, d.m3].filter(Boolean).join(' '), age: d.agenow ? d.agenow + ' years' : '', add: bits.join(', ').toUpperCase() + (d.apin ? ' - ' + d.apin : ''), doa: d.doa, dod: d.dod, dob: d.dob, time: d.time, sex: d.sex, wt: d.wt, wk: d.wk, del: d.del };
+  own = {}; signed = ''; stampOn = true; G('print').hidden = true; G('omsg').textContent = ''; G('card').hidden = false; cardForm(); auto(); cardDraw();
+};
+G('card').addEventListener('input', function (e) { var k = e.target.dataset.c; if (k) { cd[k] = e.target.value; if (AUTO.indexOf(k) >= 0) own[k] = 1; else auto(); unsign('The card was changed, so the signature was removed. Check it and sign again.'); cardDraw(); } });
+G('card').addEventListener('change', function (e) { var k = e.target.dataset.c, x; if (!k) return; x = /^(doa|dod|dob)$/.test(k) ? Core.date(cd[k] || '') : k === 'wt' ? Core.weight(cd[k] || '') : k === 'time' ? (Core.time(cd[k] || '') || {}).t : cd[k]; if (x && x !== cd[k]) { unsign('The card was changed, so the signature was removed. Check it and sign again.'); cd[k] = x; } if (x) e.target.value = x; auto(); cardDraw(); });
+G('card').addEventListener('change', function (e) { if (e.target.id === 'mst') { stampOn = e.target.checked; cardDraw(); } });
+G('card').addEventListener('click', async function (e) {
+  var id = e.target.id, say = function (t) { G('mmsg').textContent = t; };
+  if (id === 'muns') { unsign(); cardDraw(); }
+  if (id === 'mdel') { mark('stamp', null); mark('sign', null); signed = ''; marks(); cardDraw(); G('mmsg').textContent = 'Both deleted from this computer.'; }
+  if (id === 'msign') { var m = cardCheck(); if (m.length) return say('First complete the card: ' + m.join('. ')); var before = JSON.stringify(cd), p = await unlock(mark('sign'), G('mpin').value); if (JSON.stringify(cd) !== before) return; if (!p) { G('mpin').value = ''; return say('Wrong PIN.'); } signed = p; marks(); cardDraw(); }
+  if (id === 'msave') {
+    var a = G('fst').files[0], b = G('fsg').files[0], p1 = G('np1').value, p2 = G('np2').value, i1 = '', i2 = '';
+    if (!a && !b) return say('Choose a photo first.');
+    if (b && (p1.length < 6 || p1 !== p2)) return say(p1.length < 6 ? 'The PIN needs 6 or more.' : 'The two PINs are different.');
+    say('Working…');
+    try { if (a) i1 = await ink(a); if (b) i2 = await ink(b); } catch (x) { return say('This photo could not be opened. Use a JPG or PNG.'); }
+    if ((a && !i1) || (b && !i2)) return say('No ink was found in the photo. Take it again on plain white paper.');
+    var ok = true; if (i1) ok = mark('stamp', i1) === i1; if (i2) { var bx = await lock(i2, p1); ok = mark('sign', bx) === bx && ok; }
+    signed = ''; marks(); cardDraw(); G('mmsg').textContent = ok ? 'Saved on this computer.' : 'This browser did not allow saving.';
+  }
+});
+G('card').addEventListener('click', function (e) {
+  var w = e.target.dataset.why;
+  if (w) { var t = (cd.pdx || '').split(', ').filter(Boolean), n = t.indexOf(w); if (n < 0) t.push(w); else t.splice(n, 1); cd.pdx = t.join(', '); own.pdx = 1; G('card').querySelector('[data-c="pdx"]').value = cd.pdx; unsign('The card was changed, so the signature was removed. Check it and sign again.'); cardDraw(); }
+  if (e.target.id === 'keepu') {
+    var all = [cd.comp, cd.rx, cd.fu].join(' ').toUpperCase(), nm = (cd.name || '').toUpperCase().split(/\s+/).filter(function (x) { return x.length > 2 && all.indexOf(x) >= 0; });
+    if (!cd.del) return void (G('umsg').textContent = 'Choose the delivery first.');
+    if (nm.length || /\d\d\/\d\d\/\d{4}/.test(all)) return void (G('umsg').textContent = 'Not kept: this text has the patient\'s name or a date in it.');
+    var u = usual(); u[cd.del] = { comp: cd.comp || '', rx: cd.rx || '', fu: cd.fu || '' };
+    G('umsg').textContent = mark('usual', JSON.stringify(u)) ? 'Kept on this computer. The next ' + cd.del + ' card will have it.' : 'This browser did not allow saving.';
+  }
+});
+G('card').addEventListener('click', function (e) { if (e.target.id !== 'cprint') return; var m = cardCheck(); G('cmsg').textContent = m.join('. '); if (!m.length) print(); });
+G('wipe').onclick = function () { G('msg').value = ''; paper.innerHTML = ''; paper.hidden = true; G('print').hidden = true; G('card').hidden = true; G('card').innerHTML = ''; cd = {}; signed = ''; G('omsg').textContent = ''; };
+function route() { var f = location.hash === '#office'; G('office').hidden = !f; app.hidden = f; if (!f) { paper.hidden = true; G('card').hidden = true; } stop(); }
 addEventListener('hashchange', route); addEventListener('pagehide', stop);
 try { var s0 = JSON.parse(sessionStorage.getItem('mdv-birth') || 'null'); if (s0) v = s0.v || {}; } catch (e) {}
 route(); paint();
