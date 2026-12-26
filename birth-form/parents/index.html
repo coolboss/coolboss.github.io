@@ -751,7 +751,7 @@ if (PARENT) Q = Q.filter(function (q) { return q.p < 4 && q.t !== 'ward'; });
 var PX = { f: ['આધાર કાર્ડ પ્રમાણે જ. જન્મના દાખલામાં આ જ નામ આવશે.', 'Exactly as on the Aadhaar card. The birth certificate will carry this name.'], cn: ['નક્કી ન હોય તો "ના" કહો. નામ પછી પણ ઉમેરી શકાય.', 'If not decided, say no. The name can be added later.'], c: ['નામ, પિતાનું નામ, અટક. સ્પેલિંગ ધ્યાનથી જુઓ.', 'Check the spelling carefully.'], awhere: ['બાળકના જન્મ વખતે તમે ખરેખર જ્યાં રહેતાં હો તે સરનામું.', 'Where you really live at the time of the birth.'], sm: ['વતન કે કાયમી ઘરનું સરનામું જુદું હોય તો "ના" કહો.', 'Say no if your native or permanent home is different.'], kids: ['આ બાળકને ગણીને.', 'Count this baby too.'] };
 PX.m = PX.f;
 if (PARENT) Q.forEach(function (q) { if (PX[q.k]) { q.ex = PX[q.k][0]; q.exE = PX[q.k][1]; } });
-var VER = '26 Dec 2026, 7';
+var VER = '26 Dec 2026, 8';
 var GU = { 'Complaint': 'દાખલ થવાનું કારણ', 'LSCS reason': 'સિઝેરિયનનું કારણ', 'Medicines': 'દવા', 'Admitted': 'દાખલ', 'Discharged': 'રજા', 'Father': 'પિતા', 'Father mobile': 'પિતાનો મોબાઇલ', 'Mother': 'માતા', 'Mother mobile': 'માતાનો મોબાઇલ', 'Child named?': 'બાળકનું નામ નક્કી?', 'Child': 'બાળક', 'Where': 'ક્યાં', 'Village / town': 'ગામ / શહેર', 'Taluka': 'તાલુકો', 'Taluka name': 'તાલુકાનું નામ', 'District': 'જિલ્લો', 'State': 'રાજ્ય', 'Building': 'મકાન, સોસાયટી', 'Locality': 'વિસ્તાર, રોડ', 'House no.': 'ઘર નંબર', 'PIN': 'પિન', 'Ward': 'વોર્ડ', 'Same address?': 'કાયમી એ જ?', 'Mother lives': 'માતા ક્યાં રહે', 'Father education': 'પિતાનું ભણતર', 'Mother education': 'માતાનું ભણતર', 'Father religion': 'પિતાનો ધર્મ', 'Mother religion': 'માતાનો ધર્મ', 'Father work': 'પિતાનું કામ', 'Mother work': 'માતાનું કામ', 'Age at marriage': 'લગ્ન વખતે ઉંમર', 'Age now': 'હાલની ઉંમર', 'Children': 'જીવિત જન્મેલાં બાળકો', 'Birth date': 'જન્મ તારીખ', 'Time': 'સમય', 'Weight, kg': 'વજન, કિલો', 'Weeks': 'અઠવાડિયાં', 'Sex': 'જાતિ', 'Delivery': 'ડિલિવરી', 'Indoor no.': 'ઇન્ડોર નંબર' };
 var PG = ['નામ', 'સરનામું', 'પરિવાર', 'હોસ્પિટલ'], PGE = ['Names', 'Address', 'Family', 'Hospital'];
 if (PARENT) { PG.pop(); PGE.pop(); }
@@ -776,25 +776,39 @@ function shown(q) {
 /* ---------- listening ---------- */
 function stop() { if (rec) { var r = rec; rec = null; try { r.abort(); } catch (e) {} } document.querySelectorAll('.live').forEach(function (b) { b.classList.remove('live'); }); }
 function listen(btn, lang, done) {
-  if (rec) { var same = btn.classList.contains('live'); stop(); return same ? undefined : setTimeout(function () { listen(btn, lang, done); }, 300); }
+  if (rec) { var same = btn.classList.contains('live'); stop(); if (same) return tell(S('માઇક બંધ છે. બોલવા માટે ફરી ટેપ કરો.', 'The microphone is off. Tap it again to speak.')); return setTimeout(function () { listen(btn, lang, done); }, 300); }
   if (IPHONE && !SR) return tell(noIos(), 1);
   if (!SR) return tell(S('આ ફોનમાં અહીં માઇક ચાલતું નથી. ખાનામાં ટેપ કરીને કીબોર્ડનું માઇક વાપરો.', 'The microphone does not work in this browser. Tap a box and use the keyboard microphone.'), 1);
-  var r = rec = new SR(), got = false;
-  r.lang = lang; r.interimResults = true; r.maxAlternatives = 4; r.continuous = false;
-  r.onresult = function (e) {
-    var x = e.results[e.results.length - 1], alt = Array.prototype.map.call(x, function (a) { return a.transcript.trim(); });
-    if (!x.isFinal) return tell(alt[0]);
-    got = true; hands = true; stop(); done(alt);
-  };
-  r.onerror = function (e) {
-    if (rec !== r) return; got = true; stop();
-    if (e.error === 'language-not-supported') { hands = false; tell(S('આ ફોનમાં ગુજરાતી બોલવું ચાલતું નથી. ઉપર English દબાવીને બોલો, અથવા લખો.', 'This phone cannot listen in this language. Type here instead.'), 1); }
-    else if (IPHONE && /not-allowed/.test(e.error)) { hands = false; tell(noIos(), 1); }
-    else if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { hands = false; tell(S('માઇકની પરવાનગી આપો: ઉપર તાળાના નિશાન પર ટેપ કરી Microphone ચાલુ કરો.', 'Allow the microphone: tap the lock sign at the top and switch Microphone on.'), 1); }
-    else tell(e.error === 'network' ? S('ઇન્ટરનેટ નથી. ફરી પ્રયત્ન કરો.', 'No internet. Try again.') : S('સંભળાયું નહીં. લાલ થાય પછી ફરી બોલો.', 'Not heard. Speak after it turns red.'), 1);
-  };
-  r.onend = function () { if (rec === r) { stop(); if (!got) tell(S('સંભળાયું નહીં. ફરી બોલો.', 'Not heard. Speak again.'), 1); } };
-  try { r.start(); btn.classList.add('live'); tell(lang === 'gu-IN' ? 'ગુજરાતીમાં બોલો…' : 'Speak in English…'); } catch (e) { stop(); }
+  /* phones close the microphone after about 5 silent seconds: open it again by itself, up to 4 times, before asking for a new tap */
+  var OFF = S('માઇક બંધ થયું. ફરી ટેપ કરો અને લાલ થાય પછી બોલો.', 'The microphone is off. Tap it again and speak after it turns red.');
+  function begin(n) {
+    var r = rec = new SR(), got = false, last = null, t0 = Date.now();
+    r.lang = lang; r.interimResults = true; r.maxAlternatives = 4; r.continuous = false;
+    function closed() {
+      if (rec !== r || got) return; got = true;
+      if (last) { hands = true; stop(); return done(last); }
+      if (n < 4 && !document.hidden && Date.now() - t0 > 700) { rec = null; return begin(n + 1); }
+      stop(); tell(OFF, 1);
+    }
+    r.onresult = function (e) {
+      if (rec !== r || got) return;
+      var x = e.results[e.results.length - 1], alt = Array.prototype.map.call(x, function (a) { return a.transcript.trim(); });
+      if (!x.isFinal) { if (alt[0]) last = alt; return tell(alt[0]); }
+      got = true; hands = true; stop(); done(alt);
+    };
+    r.onerror = function (e) {
+      if (rec !== r || got) return;
+      if (e.error === 'no-speech') return closed();
+      got = true; stop();
+      if (e.error === 'language-not-supported') { hands = false; tell(S('આ ફોનમાં ગુજરાતી બોલવું ચાલતું નથી. ઉપર English દબાવીને બોલો, અથવા લખો.', 'This phone cannot listen in this language. Type here instead.'), 1); }
+      else if (IPHONE && /not-allowed/.test(e.error)) { hands = false; tell(noIos(), 1); }
+      else if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { hands = false; tell(S('માઇકની પરવાનગી આપો: ઉપર તાળાના નિશાન પર ટેપ કરી Microphone ચાલુ કરો.', 'Allow the microphone: tap the lock sign at the top and switch Microphone on.'), 1); }
+      else tell(e.error === 'network' ? S('ઇન્ટરનેટ નથી. ફરી પ્રયત્ન કરો.', 'No internet. Try again.') : OFF, 1);
+    };
+    r.onend = closed;
+    try { r.start(); btn.classList.add('live'); if (n < 2) tell(lang === 'gu-IN' ? 'માઇક ચાલુ છે. હવે ગુજરાતીમાં બોલો.' : S('માઇક ચાલુ છે. હવે અંગ્રેજીમાં બોલો.', 'The microphone is on. Speak in English now.')); } catch (e) { stop(); tell(OFF, 1); }
+  }
+  begin(1);
 }
 function tell(t, bad) { var s = $('.say'); if (s) { s.textContent = t; s.classList.toggle('bad', !!bad); } }
 
@@ -811,7 +825,7 @@ function freeAnswer(q, alts) {
     if (!hit) { SAID.forEach(function (x) { if (q.k !== 'rx' && x[0].test(t)) t = x[1]; }); if (!/[\u0A80-\u0AFF]/.test(t)) v[q.k + 'x'] = t.charAt(0).toUpperCase() + t.slice(1); }
     if (!v[q.k + 'x']) { keep(); paint(); return tell(S('યાદીમાં નથી. માઇક દબાવી અંગ્રેજીમાં બોલો, અથવા લખો.', 'Not in the list. Press the microphone and say it in English, or type it.'), !hit); }
   }
-  keep(); paint(); tell(S('બરાબર હોય તો આગળ, નહીં તો ફરી બોલો.', 'If it is right, go next. If not, speak again.'));
+  keep(); paint(); tell(S('લખાઈ ગયું. બરાબર હોય તો આગળ, નહીં તો માઇક ફરી દબાવીને બોલો.', 'Written. If it is right, go next. If not, tap the microphone and speak again.'));
 }
 function heard(q, alts, lang) {
   if (q.free) return freeAnswer(q, alts);
@@ -843,7 +857,7 @@ function heard(q, alts, lang) {
     return named(q, r, lang);
   }
   else v[q.k] = r;
-  keep(); paint(); tell(S('બરાબર હોય તો આગળ, નહીં તો ફરી બોલો.', 'If it is right, go next. If not, speak again.'));
+  keep(); paint(); tell(S('લખાઈ ગયું. બરાબર હોય તો આગળ, નહીં તો માઇક ફરી દબાવીને બોલો.', 'Written. If it is right, go next. If not, tap the microphone and speak again.'));
 }
 function named(q, s, lang) {
   both(q, s, lang); keep(); paint();
@@ -930,24 +944,35 @@ function paint() {
   if (at === -1) return home();
   if (!q) return review();
   app.innerHTML = bar(q.p) + '<main><div><div class="top"><span class="no">' + (PARENT ? live().indexOf(q) + 1 : q.n || '·') + '</span>' + langs() + '</div><h1>' + S(q.q, q.en) + '<small>' + S(q.en, q.q) + '</small></h1></div>' + (q.eg ? '<p class="eg">' + S(q.eg, EGE[q.eg] || q.eg) + '</p>' : '') + (q.ex ? '<p class="eg">' + (q.cl ? '<b>' + S('કાર્ડમાં: ', 'On the card: ') + q.cl + '</b><br>' : '') + S(q.ex, q.exE) + '</p>' : '') + (q.dc ? '<p class="card">' + S('હોસ્પિટલની ફાઇલ જોઈને બોલો.', 'Read it from the hospital file.') + '</p>' : '') +
-    '<button class="mic" aria-label="' + S('બોલો', 'Speak') + '">' + MIC + '</button><p class="say" role="status">' + (has(q) ? '' : isOthers(q) ? S('માઇક દબાવો અને અંગ્રેજીમાં બોલો', 'Press the microphone and say it in English') : S('માઇક દબાવો અને ગુજરાતીમાં બોલો', 'Press the microphone and speak in English')) + '</p>' + body(q) + '</main>' +
+    '<button class="mic" aria-label="' + S('બોલો', 'Speak') + '">' + MIC + '</button><p class="say" role="status">' + (has(q) ? '' : isOthers(q) ? S('માઇક પર ટેપ કરો. લાલ થાય પછી અંગ્રેજીમાં બોલો.', 'Tap the microphone. Say it in English after it turns red.') : S('માઇક પર ટેપ કરો. લાલ થાય પછી ગુજરાતીમાં બોલો.', 'Tap the microphone. Speak in English after it turns red.')) + '</p>' + body(q) + '</main>' +
     '<div class="foot"><button class="b2" data-a="prev">' + S('પાછળ', 'Back') + '</button><button class="b1" data-a="next">' + nextText(q) + '</button></div>';
 }
 function nextText(q) { return has(q) ? S('બરાબર, આગળ', 'Right, next') : S('છોડો, આગળ', 'Skip, next'); }
 function langs() { return '<span class="lg" role="group" aria-label="Language"><button data-lg="gu" class="' + S('on', '') + '" aria-pressed="' + (LG === 'gu') + '">ગુજરાતી</button><button data-lg="en" class="' + S('', 'on') + '" aria-pressed="' + (LG === 'en') + '">English</button></span>';
 }
+var IL = 'gu';
+function micPicture() {
+  var one = '<path d="M12 15a4 4 0 0 0 4-4V6a4 4 0 0 0-8 0v5a4 4 0 0 0 4 4Z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8.5 22h7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>';
+  function m(x, c) { return '<circle cx="' + x + '" cy="62" r="36" fill="' + c + '"/><g transform="translate(' + (x - 18) + ' 43) scale(1.5)" fill="#fff">' + one + '</g>'; }
+  function t(x, y, a, c, w) { return '<text x="' + x + '" y="' + y + '" fill="' + c + '" font-weight="' + (w || 500) + '">' + a + '</text>'; }
+  var g = '#14503c', d = '#b3261e', k = '#15201b', L = S(['લીલું: બંધ', 'એક વાર', 'ટેપ કરો', 'લાલ: ચાલુ', 'હવે બોલો', '', 'ફરી લીલું?', 'ફરી ટેપ કરો', 'પછી બોલો'], ['Green: off', 'Tap it', 'once', 'Red: on', 'Speak now', '', 'Green again?', 'Tap again,', 'then speak']);
+  return '<svg viewBox="0 0 400 178" role="img" aria-label="' + S('માઇક લીલું હોય તો બંધ છે, ટેપ કરો. લાલ થાય પછી બોલો. ફરી લીલું થાય તો ફરી ટેપ કરો.', 'Green microphone is off, tap it. Speak when it is red. If it turns green again, tap again.') + '">' +
+    m(66, g) + m(200, d) + m(334, g) + '<circle cx="200" cy="62" r="44" fill="none" stroke="' + d + '" stroke-width="3" opacity=".45"/><circle cx="200" cy="62" r="52" fill="none" stroke="' + d + '" stroke-width="2" opacity=".22"/>' +
+    '<g fill="none" stroke="#52635b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M112 62h26m-9-9 9 9-9 9"/><path d="M262 62h26m-9-9 9 9-9 9"/></g>' +
+    '<g font-family="Hind Vadodara,sans-serif" font-size="17.5" text-anchor="middle">' + t(66, 128, L[0], g, 700) + t(66, 150, L[1], k) + t(66, 171, L[2], k) + t(200, 128, L[3], d, 700) + t(200, 150, L[4], k) + t(334, 128, L[6], g, 700) + t(334, 150, L[7], k) + t(334, 171, L[8], k) + '</g></svg>';
+}
 function home() {
   var again = Object.keys(v).length;
   app.innerHTML = '<main class="start"><h1>' + (PARENT ? S('બાળકના જન્મની નોંધણી', 'Birth registration') + '<small>' + S('Birth registration form for parents · Madhuvan Hospital', 'માતા-પિતા માટેનું ફોર્મ · મધુવન હોસ્પિટલ') : S('બોલીને જન્મ ફોર્મ ભરો', 'Speak the birth form') + '<small>' + S('Speak the birth form', 'બોલીને જન્મ ફોર્મ ભરો')) + '</small></h1><div>' + langs() + '</div>' +
-    '<svg viewBox="0 0 400 190" role="img" aria-label="બોલો, ફોર્મ ભરાય, WhatsApp થી ઓફિસ જાય"><g fill="none" stroke="#14503c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="62" cy="80" r="40" fill="#14503c"/><path d="M116 60q12 20 0 40M130 50q20 30 0 60"/><rect x="160" y="30" width="78" height="104" rx="5" fill="#fff"/><path d="M172 52h34M172 70h54M172 88h54M172 106h40"/><path d="M252 82h34m-11-10 11 10-11 10"/><rect x="304" y="30" width="64" height="104" rx="10" fill="#e9f1ed"/><path d="M318 62h36M318 78h24"/><path d="m320 104 9 9 20-20" stroke-width="5"/></g><g transform="translate(42 60) scale(1.7)" fill="#fff"><path d="M12 15a4 4 0 0 0 4-4V6a4 4 0 0 0-8 0v5a4 4 0 0 0 4 4Z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8.500 22h7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g><g font-family="Hind Vadodara,sans-serif" font-size="19" font-weight="600" fill="#14503c" text-anchor="middle"><text x="68" y="168">બોલો</text><text x="199" y="168">ફોર્મ ભરાય</text><text x="336" y="168">WhatsApp</text></g></svg>' +
+    (PARENT ? micPicture() :     '<svg viewBox="0 0 400 190" role="img" aria-label="બોલો, ફોર્મ ભરાય, WhatsApp થી ઓફિસ જાય"><g fill="none" stroke="#14503c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="62" cy="80" r="40" fill="#14503c"/><path d="M116 60q12 20 0 40M130 50q20 30 0 60"/><rect x="160" y="30" width="78" height="104" rx="5" fill="#fff"/><path d="M172 52h34M172 70h54M172 88h54M172 106h40"/><path d="M252 82h34m-11-10 11 10-11 10"/><rect x="304" y="30" width="64" height="104" rx="10" fill="#e9f1ed"/><path d="M318 62h36M318 78h24"/><path d="m320 104 9 9 20-20" stroke-width="5"/></g><g transform="translate(42 60) scale(1.7)" fill="#fff"><path d="M12 15a4 4 0 0 0 4-4V6a4 4 0 0 0-8 0v5a4 4 0 0 0 4 4Z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8.500 22h7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g><g font-family="Hind Vadodara,sans-serif" font-size="19" font-weight="600" fill="#14503c" text-anchor="middle"><text x="68" y="168">બોલો</text><text x="199" y="168">ફોર્મ ભરાય</text><text x="336" y="168">WhatsApp</text></g></svg>') +
     (IPHONE ? '<p class="card">' + noIos() + '</p>' : '') + (PARENT ? S('<ol class="steps"><li>માતા અને પિતાનાં આધાર કાર્ડ સામે રાખો.</li><li>એક એક સવાલનો જવાબ બોલો અથવા લખો.</li><li>છેલ્લે WhatsApp થી હોસ્પિટલને મોકલો.</li></ol>', '<ol class="steps"><li>Keep both parents\' Aadhaar cards in front of you.</li><li>Speak or type each answer. The Gujarati is written for you.</li><li>At the end, send it to the hospital on WhatsApp.</li></ol>') : S('<ol class="steps"><li>બંને આધાર કાર્ડ અને હોસ્પિટલની ફાઇલ સામે રાખો.</li><li>એક એક સવાલનો જવાબ બોલો.</li><li>છેલ્લે WhatsApp થી ઓફિસમાં મોકલો.</li></ol>', '<ol class="steps"><li>Keep both Aadhaar cards and the hospital file in front of you.</li><li>Speak each answer in English. The Gujarati is written for you.</li><li>At the end, send it to the office on WhatsApp.</li></ol>')) +
     '<p class="card">' + (PARENT ? S('આધાર નંબર અહીં ન બોલો કે ન લખો.', 'Do not say or type Aadhaar numbers here.') : S('આધાર નંબર અહીં ન બોલો. ઓફિસ કાર્ડ જોઈને લખશે.', 'Do not speak Aadhaar numbers. The office types them from the cards.')) + '</p>' +
     '<details><summary>' + S('અવાજ અને માહિતીનું શું થાય છે?', 'What happens to the voice and the details?') + '</summary><p>' + S('અવાજને અક્ષરમાં ફેરવવાનું કામ ફોનનું બ્રાઉઝર (Google) કરે છે. આ પાનું કંઈ મોકલતું કે કાયમ સાચવતું નથી. ફોર્મ ફક્ત તમે WhatsApp માં Send દબાવો ત્યારે જાય છે.', 'The phone browser (Google) turns the voice into text. This page sends nothing itself and keeps nothing for good. The form goes only when you press Send in WhatsApp.') + (PARENT ? S(' અધૂરું ફોર્મ ફક્ત તમારા ફોનમાં 7 દિવસ રહે છે.', ' An unfinished form stays only in your own phone, for 7 days.') : '') + '</p></details>' +
     (PARENT ? '<p style="margin:0;font-size:14px;color:#52635b">Version ' + VER + '</p></main>' : '<details id="bring"><summary>' + S('માતા-પિતાનો મેસેજ આવ્યો છે', 'The parents have sent their message') + '</summary><p>' + S('WhatsApp માં તેમનો મેસેજ કોપી કરો અને અહીં પેસ્ટ કરો. પછી ફક્ત હોસ્પિટલની વિગત બોલો.', 'Copy their WhatsApp message and paste it here. Then speak only the hospital part.') + '</p><textarea id="pmsg" rows="4" aria-label="Parents message" style="width:100%;padding:10px;border:1.6px solid #7f9188;border-radius:8px;font-size:15px"></textarea><p class="say bad" id="perr" role="status" style="text-align:left"></p></details>' +
-    '<details id="give"><summary>' + S('માતા-પિતાને ફોર્મ મોકલો', 'Send the form to parents') + '</summary><label class="f">' + S('તેમનો મોબાઇલ નંબર', 'Their mobile number') + '<span class="in"><input id="pno" inputmode="numeric" maxlength="18" autocomplete="off"></span></label><p class="say bad" id="gerr" role="status" style="text-align:left"></p><button class="b2" data-a="give">' + S('WhatsApp ખોલો', 'Open WhatsApp') + '</button></details>' +
+    '<details id="give"><summary>' + S('માતા-પિતાને ફોર્મ મોકલો', 'Send the form to parents') + '</summary><label class="f">' + S('તેમનો મોબાઇલ નંબર', 'Their mobile number') + '<span class="in"><input id="pno" inputmode="numeric" maxlength="18" autocomplete="off"></span></label><p style="margin:12px 0 6px">' + S('દર્દીની ભાષા. રીત અને લિંક બંને સાથે જશે.', 'The patient\'s language. The instructions and the link go together.') + '</p><div class="lg" id="il">' + [['gu', 'ગુજરાતી'], ['hi', 'हिन्दी'], ['en', 'English']].map(function (x) { return '<button type="button" data-il="' + x[0] + '" aria-pressed="' + (IL === x[0]) + '" class="' + (IL === x[0] ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</div><p class="say bad" id="gerr" role="status" style="text-align:left"></p><button class="b2" data-a="give">' + S('WhatsApp ખોલો', 'Open WhatsApp') + '</button> <button class="link" data-a="gcopy">' + S('મેસેજ કોપી કરો', 'Copy the message') + '</button></details>' +
     '<button class="link" data-a="office">' + S('ઓફિસ: ફોર્મ અને ડિસ્ચાર્જ કાર્ડ છાપો', 'Office: print the form and discharge card') + '</button><p style="margin:0;font-size:14px;color:#52635b">Version ' + VER + '</p></main>') + '<div class="foot">' + (again ? '<button class="b2" data-a="new">' + (PARENT ? S('ફરીથી શરૂ', 'Start again') : S('નવું ફોર્મ', 'New form')) + '</button>' : '') + '<button class="b1" data-a="' + (again ? 'review' : 'begin') + '">' + (again ? S('અધૂરું ફોર્મ ખોલો', 'Open unfinished form') : S('શરૂ કરો', 'Start')) + '</button></div>';
 }
-var INVITE = 'મધુવન હોસ્પિટલ, વડોદરા\n\nબાળકના જન્મની નોંધણી માટે આ ફોર્મ બોલીને કે લખીને ભરો:\n' + LINK + '\n\n1. માતા અને પિતાનાં આધાર કાર્ડ સામે રાખો.\n2. આધાર નંબર લખવો નહીં.\n3. છેલ્લે "WhatsApp થી મોકલો" દબાવો.\n\nMadhuvan Hospital: please fill this birth registration form by speaking or typing, and send it on WhatsApp at the end.';
+var INVITES = {"gu": "*મધુવન હોસ્પિટલ, વડોદરા*\n*બાળકના જન્મની નોંધણીનું ફોર્મ*\n\nઆ ફોર્મ હમણાં ભરીને મોકલી દો. જન્મની તારીખ, સમય અને વજન હોસ્પિટલ પછી ઉમેરશે.\n\nફોર્મ ખોલવા અહીં ટેપ કરો:\nhttps://coolboss.github.io/birth-form/parents/\n\n*પહેલાં આ તૈયાર રાખો*\n• માતા અને પિતાનાં આધાર કાર્ડ\n• શાંત જગ્યા અને ચાલુ ઇન્ટરનેટ\n\n*બોલીને કેવી રીતે ભરવું*\n1. ફોર્મ ખૂલે એટલે ઉપર \"ગુજરાતી\" પસંદ કરો અને નીચે \"શરૂ કરો\" દબાવો.\n2. ગોળ માઇક પર એક વાર ટેપ કરો. ફોન પરવાનગી માગે તો \"Allow\" દબાવો.\n3. 🔴 *માઇક લાલ થાય પછી જ બોલો.* લાલ એટલે ફોન સાંભળે છે.\n4. 🟢 *માઇક લીલું હોય ત્યારે તે બંધ છે.* ત્યારે બોલેલું લખાતું નથી. ફરી ટેપ કરો અને લાલ થાય પછી બોલો.\n5. તમે થોડી વાર ન બોલો તો માઇક જાતે લીલું થઈ જાય છે. ફોન બગડ્યો નથી, ફક્ત ફરી ટેપ કરો.\n6. તમારો જવાબ નીચે લખાઈને દેખાશે. સાચો હોય તો \"બરાબર, આગળ\" દબાવો. પછીના સવાલમાં માઇક જાતે લાલ થશે, ત્યારે બોલો.\n7. ખોટું લખાય તો માઇક ફરી દબાવીને ફરી બોલો, અથવા ખાનામાં ટેપ કરીને લખો.\n8. જવાબ ખબર ન હોય તો \"છોડો, આગળ\" દબાવો.\n\n*શું પૂછાશે*\nમાતા-પિતાનાં પૂરાં નામ અને મોબાઇલ, સરનામું, ભણતર, ધર્મ, કામ, ઉંમર અને બાળકોની સંખ્યા.\n\n*ધ્યાન રાખો*\n• નામ આધાર કાર્ડ પ્રમાણે જ. જન્મના દાખલામાં આ જ નામ આવશે.\n• બાળકનું નામ નક્કી ન હોય તો \"ના\" કહો.\n• આધાર નંબર ક્યાંય બોલવો કે લખવો નહીં.\n\n*છેલ્લે મોકલવાનું ભૂલશો નહીં*\n1. આખું ફોર્મ વાંચો. લાલ લાઇન એટલે જવાબ બાકી છે, તેના પર ટેપ કરો.\n2. નીચેનાં બે ખાનાંમાં ટિક કરો.\n3. \"WhatsApp થી મોકલો\" દબાવો.\n4. WhatsApp ખૂલે ત્યાં *Send ➤ દબાવો.* Send દબાવ્યા વગર ફોર્મ અમને મળતું નથી.\n\niPhone હોય તો લિંક Safari માં ખોલો અને \"English\" પસંદ કરીને બોલો, અથવા લખો.\n\nન ફાવે તો ચિંતા ન કરો. હોસ્પિટલમાં અમારો સ્ટાફ ભરવામાં મદદ કરશે. ફોન: 97373 12255", "hi": "*मधुवन हॉस्पिटल, वडोदरा*\n*बच्चे के जन्म पंजीकरण का फ़ॉर्म*\n\nयह फ़ॉर्म अभी भरकर भेज दीजिए। जन्म की तारीख, समय और वज़न हॉस्पिटल बाद में जोड़ेगा।\n\nफ़ॉर्म खोलने के लिए यहाँ टैप करें:\nhttps://coolboss.github.io/birth-form/parents/\n\n*पहले यह तैयार रखें*\n• माता और पिता के आधार कार्ड\n• शांत जगह और चालू इंटरनेट\n\n*बोलकर कैसे भरें*\n1. फ़ॉर्म गुजराती और English में है। ऊपर \"English\" चुनें और नीचे \"Start\" दबाएँ।\n2. गोल माइक पर एक बार टैप करें। फ़ोन अनुमति माँगे तो \"Allow\" दबाएँ।\n3. 🔴 *माइक लाल होने के बाद ही बोलें।* लाल यानी फ़ोन सुन रहा है। जवाब English में बोलें।\n4. 🟢 *माइक हरा हो तो वह बंद है।* तब बोला हुआ लिखा नहीं जाता। फिर से टैप करें और लाल होने पर बोलें।\n5. आप थोड़ी देर न बोलें तो माइक अपने आप हरा हो जाता है। फ़ोन ख़राब नहीं है, बस फिर से टैप करें।\n6. आपका जवाब नीचे लिखा हुआ दिखेगा। सही हो तो \"Right, next\" दबाएँ। अगले सवाल में माइक अपने आप लाल होगा, तब बोलें।\n7. ग़लत लिखा जाए तो माइक फिर दबाकर दोबारा बोलें, या खाने में टैप करके लिखें।\n8. जवाब पता न हो तो \"Skip, next\" दबाएँ।\n\n*क्या पूछा जाएगा*\nमाता-पिता के पूरे नाम और मोबाइल, पता, पढ़ाई, धर्म, काम, उम्र और बच्चों की संख्या।\n\n*ध्यान रखें*\n• नाम आधार कार्ड के अनुसार ही। जन्म प्रमाणपत्र में यही नाम आएगा।\n• बच्चे का नाम तय न हो तो \"No\" कहें।\n• आधार नंबर कहीं भी न बोलें, न लिखें।\n\n*अंत में भेजना न भूलें*\n1. पूरा फ़ॉर्म पढ़ें। लाल लाइन यानी जवाब बाकी है, उस पर टैप करें।\n2. नीचे के दोनों खानों में टिक करें।\n3. \"Send on WhatsApp\" दबाएँ।\n4. WhatsApp खुले, वहाँ *Send ➤ दबाएँ।* Send दबाए बिना फ़ॉर्म हमें नहीं मिलता।\n\niPhone हो तो लिंक Safari में खोलें।\n\nन हो पाए तो चिंता न करें। हॉस्पिटल में हमारा स्टाफ़ भरने में मदद करेगा। फ़ोन: 97373 12255", "en": "*Madhuvan Hospital, Vadodara*\n*Birth registration form*\n\nPlease fill this form now and send it. The hospital will add the birth date, time and weight later.\n\nTap here to open the form:\nhttps://coolboss.github.io/birth-form/parents/\n\n*Keep ready first*\n• Aadhaar cards of both mother and father\n• A quiet place and working internet\n\n*How to fill it by speaking*\n1. When the form opens, choose \"English\" at the top and press \"Start\" below.\n2. Tap the round microphone once. If the phone asks permission, press \"Allow\".\n3. 🔴 *Speak only after the microphone turns red.* Red means the phone is listening.\n4. 🟢 *When the microphone is green, it is off.* Nothing you say is written. Tap it again and speak after it turns red.\n5. If you do not speak for a while, it turns green by itself. Your phone is not faulty. Just tap it again.\n6. Your answer appears below in writing. If it is right, press \"Right, next\". On the next question the microphone turns red by itself. Speak then.\n7. If it is written wrongly, press the microphone and say it again, or tap the box and type.\n8. If you do not know an answer, press \"Skip, next\".\n\n*What you will be asked*\nFull names and mobile numbers of both parents, address, education, religion, occupation, ages and number of children.\n\n*Please remember*\n• Names exactly as on the Aadhaar cards. The birth certificate will carry these names.\n• If the baby's name is not decided, say \"No\".\n• Do not say or type Aadhaar numbers anywhere.\n\n*Do not forget to send it*\n1. Read the whole form. A red line means an answer is missing. Tap it.\n2. Tick the two boxes at the bottom.\n3. Press \"Send on WhatsApp\".\n4. When WhatsApp opens, *press Send ➤.* We do not get the form until you press Send.\n\nOn an iPhone, open the link in Safari.\n\nIf you find it difficult, do not worry. Our staff will help you fill it at the hospital. Phone: 97373 12255"};
 /* the parents' message back into the form: the opposite of out() */
 function bring(t) {
   var d = Core.read(t), n = {};
@@ -1028,10 +1053,12 @@ app.addEventListener('click', function (e) {
   if (a === 'type') { q.t === 'name' ? v[q.k + '1g'] = ' ' : v[q.k + 'g'] = ' '; stop(); paint(); var f = $('input[data-k]'); f.value = ''; q.t === 'name' ? v[q.k + '1g'] = '' : v[q.k + 'g'] = ''; return f.focus(); }
   if (a === 'new') { v = {}; at = -1; hands = false; back = false; try { box0().removeItem(STORE); } catch (x) {} paint(); return scrollTo(0, 0); }
   if (a === 'office') { location.hash = 'office'; return; }
+  if (b.dataset.il) { IL = b.dataset.il; document.querySelectorAll('[data-il]').forEach(function (x) { var on = x.dataset.il === IL; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); }); return; }
+  if (a === 'gcopy') return navigator.clipboard.writeText(INVITES[IL]).then(function () { G('gerr').textContent = S('કોપી થઈ ગયું. દર્દીની WhatsApp ચેટમાં પેસ્ટ કરો.', 'Copied. Paste it in the patient\'s WhatsApp chat.'); }, function () { G('gerr').textContent = S('કોપી ન થયું.', 'Could not copy.'); });
   if (a === 'give') {
     var no = Core.digits(G('pno').value.replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, ''), 10);
     if (!/^[6-9]/.test(no || '')) { G('gerr').textContent = S('10 આંકડાનો સાચો મોબાઇલ નંબર લખો.', 'Type the correct 10 digit mobile number.'); return; }
-    G('gerr').textContent = ''; open('https://wa.me/91' + no + '?text=' + encodeURIComponent(INVITE), '_blank', 'noopener'); return;
+    G('gerr').textContent = ''; open('https://wa.me/91' + no + '?text=' + encodeURIComponent(INVITES[IL]), '_blank', 'noopener'); return;
   }
   if (a === 'copy') return navigator.clipboard.writeText(message()).then(function () { tell(S('કોપી થઈ ગયું.', 'Copied.')); }, function () { tell(S('કોપી ન થયું.', 'Could not copy.'), 1); });
 });
