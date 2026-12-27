@@ -647,7 +647,7 @@ var Core = (function () {
     return i > start && o ? { s: o, i: i } : null;
   }
   /* "બી અઠ્ઠાવીસ", "B 28", "b twenty eight", "બી-૨૮" -> B-28, the rest of the words as they were */
-  var LET = {}; ('એ=A|બી,બિ,ભી,bee,be=B|સી,સિ,see,sea=C|ડી,ડિ,dee=D|ઈ,ઇ=E|એફ=F|જી=G|એચ=H|આઈ,આઇ=I|જે=J|કે=K|એલ=L|એમ=M|એન=N|ઓ=O|પી,પિ=P|ક્યુ,ક્યૂ=Q|આર=R|એસ=S|ટી,ટિ=T|યુ,યૂ=U|વી,વિ=V|ડબલ્યુ,ડબલ્યૂ=W|એક્સ=X|વાય=Y|ઝેડ=Z').split('|').forEach(function (p) { var a = p.split('='); a[0].split(',').forEach(function (g) { LET[g] = a[1]; }); });
+  var LET = {}; ('બીએ,બીઈ,બીઇ,બીયે,બિએ,બીઅ,ભીએ,બીહ,bi,bie,bea,bii=B|સીએ,સીઈ,સીઇ,સીયે,સિએ,શી,si,sie,cee,ci=C|ડીએ,ડીઈ,ડીઇ,ડીયે,ડિએ,ઢી,di,die=D|ઈએ,ee=E|જીએ,જીઈ,જીઇ,જીયે,gee,ji,jee=G|પીએ,પીઈ,પીઇ,પીયે,પિએ,pi,pee,pie=P|ટીએ,ટીઈ,ટીઇ,ટીયે,ટિએ,ti,tee,tie=T|વીએ,વીઈ,વીઇ,વીયે,vi,vee=V|એફએ,ઍફ,ef=F|એલએ,el=L|એમએ,em=M|એનએ,en=N|એસએ,એશ,es=S|આરએ,ar=R|જેએ,je=J|કેએ,કે.,kay=K|ae,ay,eh,એય,એએ=A|એઈચ,એઇચ,ઍચ,aitch=H|યૂ.,you=U|એ=A|બી,બિ,ભી,bee,be=B|સી,સિ,see,sea=C|ડી,ડિ,dee=D|ઈ,ઇ=E|એફ=F|જી=G|એચ=H|આઈ,આઇ=I|જે=J|કે=K|એલ=L|એમ=M|એન=N|ઓ=O|પી,પિ=P|ક્યુ,ક્યૂ=Q|આર=R|એસ=S|ટી,ટિ=T|યુ,યૂ=U|વી,વિ=V|ડબલ્યુ,ડબલ્યૂ=W|એક્સ=X|વાય=Y|ઝેડ=Z').split('|').forEach(function (p) { var a = p.split('='); a[0].split(',').forEach(function (g) { LET[g] = a[1]; }); });
   function unit(s) {
     var t = tidy(latin(s).replace(/^\s*(ઘર|મકાન|હાઉસ|house)\s+(નંબર|નં|number|no)\.?\s+(?=\S)/i, '').replace(/\s+,\s*/g, ', ').replace(/[\u2010-\u2015\u2212]/g, '-').replace(/(^|\s)(ડેશ|ડૅશ|હાઇફન|હાઈફન|હાયફન|dash|hyphen|minus)(?=\s|$)/gi, ' - ').replace(/(^|\s)(સ્લેશ|સ્લૅશ|ઓબ્લિક|બટા|slash|oblique)(?=\s|$)/gi, ' / ').replace(/\.(?=\s|$)/g, ' ')).replace(/\s*([\-\/])\s*/g, '$1').split(' ').filter(Boolean), o = [], i, r;
     /* pull apart what the phone wrote together: B28, બી૨૮, બીઅઠ્ઠાવીસ, ટ્વેન્ટીએઇટ, twenty-eight */
@@ -826,7 +826,7 @@ if (PARENT) Q = Q.filter(function (q) { return q.p < 4 && q.t !== 'ward'; });
 var PX = { f: ['આધાર કાર્ડ પ્રમાણે જ. જન્મના દાખલામાં આ જ નામ આવશે.', 'Exactly as on the Aadhaar card. The birth certificate will carry this name.'], cn: ['નક્કી ન હોય તો "ના" કહો. નામ પછી પણ ઉમેરી શકાય.', 'If not decided, say no. The name can be added later.'], c: ['નામ, પિતાનું નામ, અટક. સ્પેલિંગ ધ્યાનથી જુઓ.', 'Check the spelling carefully.'], awhere: ['બાળકના જન્મ વખતે તમે ખરેખર જ્યાં રહેતાં હો તે સરનામું.', 'Where you really live at the time of the birth.'], sm: ['વતન કે કાયમી ઘરનું સરનામું જુદું હોય તો "ના" કહો.', 'Say no if your native or permanent home is different.'], kids: ['આ બાળકને ગણીને.', 'Count this baby too.'] };
 PX.m = PX.f;
 if (PARENT) Q.forEach(function (q) { if (PX[q.k]) { q.ex = PX[q.k][0]; q.exE = PX[q.k][1]; } });
-var VER = '26 Dec 2026, 10';
+var VER = '27 Dec 2026, 1';
 var GU = { 'Complaint': 'દાખલ થવાનું કારણ', 'LSCS reason': 'સિઝેરિયનનું કારણ', 'Medicines': 'દવા', 'Admitted': 'દાખલ', 'Discharged': 'રજા', 'Father': 'પિતા', 'Father mobile': 'પિતાનો મોબાઇલ', 'Mother': 'માતા', 'Mother mobile': 'માતાનો મોબાઇલ', 'Child named?': 'બાળકનું નામ નક્કી?', 'Child': 'બાળક', 'Where': 'ક્યાં', 'Village / town': 'ગામ / શહેર', 'Taluka': 'તાલુકો', 'Taluka name': 'તાલુકાનું નામ', 'District': 'જિલ્લો', 'State': 'રાજ્ય', 'Building': 'મકાન, સોસાયટી', 'Locality': 'વિસ્તાર, રોડ', 'House no.': 'ઘર નંબર', 'PIN': 'પિન', 'Ward': 'વોર્ડ', 'Same address?': 'કાયમી એ જ?', 'Mother lives': 'માતા ક્યાં રહે', 'Father education': 'પિતાનું ભણતર', 'Mother education': 'માતાનું ભણતર', 'Father religion': 'પિતાનો ધર્મ', 'Mother religion': 'માતાનો ધર્મ', 'Father work': 'પિતાનું કામ', 'Mother work': 'માતાનું કામ', 'Age at marriage': 'લગ્ન વખતે ઉંમર', 'Age now': 'હાલની ઉંમર', 'Children': 'જીવિત જન્મેલાં બાળકો', 'Birth date': 'જન્મ તારીખ', 'Time': 'સમય', 'Weight, kg': 'વજન, કિલો', 'Weeks': 'અઠવાડિયાં', 'Sex': 'જાતિ', 'Delivery': 'ડિલિવરી', 'Indoor no.': 'ઇન્ડોર નંબર' };
 var PG = ['નામ', 'સરનામું', 'પરિવાર', 'હોસ્પિટલ'], PGE = ['Names', 'Address', 'Family', 'Hospital'];
 if (PARENT) { PG.pop(); PGE.pop(); }
@@ -902,6 +902,9 @@ function freeAnswer(q, alts) {
   }
   keep(); paint(); tell(S('લખાઈ ગયું. બરાબર હોય તો આગળ, નહીં તો માઇક ફરી દબાવીને બોલો.', 'Written. If it is right, go next. If not, tap the microphone and speak again.'));
 }
+/* a clean house number: 12, B-28, B-28A, 12/3, A/402 */
+var NEAT = /^(?:[A-Z]{1,2}[-\/])?\d+[A-Z]?(?:[-\/]\d+[A-Z]?)?$/;
+function neat(k) { if (!/house$/.test(k) || !v[k]) return; var h = Core.house(v[k]); if (NEAT.test(h)) v[k] = h; }
 function heard(q, alts, lang) {
   var raw = alts[0]; if (lang === 'hi-IN') alts = alts.map(function (x) { return Core.fromHindi(x, q.t, q.k); });
   if (q.free) return freeAnswer(q, alts);
@@ -920,7 +923,7 @@ function heard(q, alts, lang) {
     else if (q.t === 'num') { r = Core.num(s); if (r && (+r < q.lo || +r > q.hi)) r = ''; }
     else if (q.t === 'date') r = Core.date(s);
     else if (q.t === 'weight') r = Core.weight(s);
-    else if (q.t === 'plain') r = Core.house(s);
+    else if (q.t === 'plain') { r = Core.house(s); if (/house$/.test(q.k) && !NEAT.test(r)) { var o1 = alts.map(function (x) { return Core.house(Core.tidy(x)); }).filter(function (x) { return NEAT.test(x); })[0]; if (o1) r = o1; } }
     else if (q.t === 'ward') r = Core.closest(s, WARD);
     else if (q.t === 'time') { r = Core.time(s) || ''; }
     else if (q.t === 'opt') { r = Core.choose(s, q.list); r = r ? r.v : ''; }
@@ -957,6 +960,7 @@ function figs(s) { return Core.latin(s).match(/\d+/g) || []; }
 function isBoth() { return Q[at].t === 'both'; }
 /* before the form is shown or sent: whichever language is blank is written from the other one */
 function fill() {
+  ['ahouse', 'phouse'].forEach(neat);
   Core.once(v);
   Q.forEach(function (q) { if (q.t === 'name' || q.t === 'both') enKeys(q).forEach(function (k) {
     var g = k + 'g', p = q.t === 'both';
@@ -1140,6 +1144,8 @@ app.addEventListener('click', function (e) {
   }
   if (a === 'copy') return navigator.clipboard.writeText(message()).then(function () { tell(S('કોપી થઈ ગયું.', 'Copied.')); }, function () { tell(S('કોપી ન થયું.', 'Could not copy.'), 1); });
 });
+/* B 28 typed by hand becomes B-28 */
+app.addEventListener('change', function (e) { var k = e.target.dataset.k; if (!k || !/house$/.test(k)) return; neat(k); e.target.value = v[k] || ''; keep(); });
 /* Hindi letters typed in a box become English and Gujarati when the box is left */
 app.addEventListener('change', function (e) {
   var k = e.target.dataset.k, q = Q[at]; if (!k || !q || !Core.hasHindi(v[k])) return;
